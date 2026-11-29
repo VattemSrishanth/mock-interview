@@ -8,7 +8,11 @@ export default function ProtectedRoute({ children, requireAdmin = false }) {
 
   if (loading) {
     return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4">
+      <div
+        role="status"
+        aria-live="polite"
+        className="min-h-[70vh] flex flex-col items-center justify-center gap-4"
+      >
         <div className="w-12 h-12 rounded-full border-4 border-brand-500/20 border-t-brand-400 animate-spin"></div>
         <p className="text-slate-400 text-sm animate-pulse">Authenticating your secure session...</p>
       </div>
