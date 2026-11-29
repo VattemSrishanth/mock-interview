@@ -39,6 +39,7 @@ export default function WalletCreditBadge({ collapsed = false, className = '' })
       onClick={() => openPricingModal('STARTER_PACK_149')}
       role="button"
       tabIndex={0}
+      aria-label={`${totalCredits} Interview Credits available, click to add credits`}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') openPricingModal('STARTER_PACK_149');
       }}
