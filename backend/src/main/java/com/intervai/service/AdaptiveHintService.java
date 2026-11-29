@@ -49,6 +49,10 @@ public class AdaptiveHintService {
             return "Consider whether you need a level-by-level traversal (BFS with a queue) or a recursive exploration of depth (DFS with a call stack).";
         } else if (question.contains("string") || question.contains("palindrome")) {
             return "Strings exhibit symmetry or character frequency patterns. Consider expanding outward from centers or keeping frequency counters.";
+        } else if (question.contains("design") || question.contains("cache") || question.contains("scale")) {
+            return "Start by defining read-to-write ratio, peak QPS, and latency SLAs before placing caches or shards.";
+        } else if (question.contains("sql") || question.contains("database") || question.contains("index")) {
+            return "Inspect query filter selectivity and join cardinality to decide between composite B-Tree indexes and covering scans.";
         } else {
             return "Break the problem into base cases and recursive steps. Look for redundant computations that could be cached.";
         }
