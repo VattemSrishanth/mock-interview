@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { analyzeSpeechTelemetry, isOptimalPacing, FILLER_WORDS } from './speechTelemetry.js';
+import { analyzeSpeechTelemetry, isOptimalPacing, classifySpeechClarityGrade, FILLER_WORDS } from './speechTelemetry.js';
 
 test('analyzeSpeechTelemetry handles empty or null input gracefully', () => {
   const result = analyzeSpeechTelemetry('', 0);
@@ -74,6 +74,13 @@ test('isOptimalPacing identifies optimal conversational interview range', () => 
   assert.equal(isOptimalPacing(180), false);
   assert.equal(isOptimalPacing(null), false);
   assert.equal(isOptimalPacing(NaN), false);
+});
+
+test('classifySpeechClarityGrade categorizes EXECUTIVE, PROFICIENT, and NEEDS_FOCUS', () => {
+  assert.equal(classifySpeechClarityGrade(1.5, 140), 'EXECUTIVE');
+  assert.equal(classifySpeechClarityGrade(5.0, 110), 'PROFICIENT');
+  assert.equal(classifySpeechClarityGrade(9.0, 200), 'NEEDS_FOCUS');
+  assert.equal(classifySpeechClarityGrade(null, 140), 'CALIBRATING');
 });
 
 
