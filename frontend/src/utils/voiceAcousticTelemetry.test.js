@@ -6,6 +6,7 @@ import {
   computeSpeechPacing,
   extractFillerCrutches,
   computeVocalDeliveryScore,
+  summarizePitchHealth,
 } from './voiceAcousticTelemetry.js';
 
 test('computePitchAutocorrelation handles empty and silent audio buffers', () => {
@@ -104,4 +105,11 @@ test('computeVocalDeliveryScore calculates composite delivery rating', () => {
     fillerDensityPct: 8.0,
   });
   assert.ok(degraded <= 70);
+});
+
+test('summarizePitchHealth classifies STEADY, MODERATE, ERRATIC, and UNKNOWN frames', () => {
+  assert.equal(summarizePitchHealth(null).status, 'UNKNOWN');
+  assert.equal(summarizePitchHealth({ stabilityScore: 90 }).status, 'STEADY');
+  assert.equal(summarizePitchHealth({ stabilityScore: 72 }).status, 'MODERATE');
+  assert.equal(summarizePitchHealth({ stabilityScore: 50 }).status, 'ERRATIC');
 });
