@@ -39,6 +39,8 @@ describe('ProtectedRoute', () => {
 
   it('keeps the route behind the loading state while authentication initializes', () => {
     renderRoute({ loading: true, isAuthenticated: false, isAdmin: false });
+    const statusRegion = screen.getByRole('status');
+    expect(statusRegion.getAttribute('aria-live')).toBe('polite');
     expect(screen.getByText(/authenticating your secure session/i)).toBeTruthy();
   });
 });
