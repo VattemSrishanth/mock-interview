@@ -207,3 +207,16 @@ export function analyzeSpeechTelemetry(text = '', durationSeconds = 0) {
   };
 }
 
+export function classifySpeechClarityGrade(fillerPercentage = 0, wpm = 140) {
+  if (typeof fillerPercentage !== 'number' || typeof wpm !== 'number') {
+    return 'CALIBRATING';
+  }
+  if (fillerPercentage <= 2.5 && isOptimalPacing(wpm)) {
+    return 'EXECUTIVE';
+  }
+  if (fillerPercentage <= 6.0 && wpm >= 95 && wpm <= 185) {
+    return 'PROFICIENT';
+  }
+  return 'NEEDS_FOCUS';
+}
+
