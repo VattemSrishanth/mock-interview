@@ -238,3 +238,16 @@ export function computeVocalDeliveryScore({ wpm, stabilityScore, fillerDensityPc
 
   return Math.max(20, Math.min(99, Math.round(score)));
 }
+
+export function summarizePitchHealth(stabilityResult) {
+  if (!stabilityResult || typeof stabilityResult.stabilityScore !== 'number') {
+    return { status: 'UNKNOWN', summary: 'Insufficient pitch frames captured.' };
+  }
+  if (stabilityResult.stabilityScore >= 85) {
+    return { status: 'STEADY', summary: 'Consistent vocal tone and controlled modulation.' };
+  }
+  if (stabilityResult.stabilityScore >= 65) {
+    return { status: 'MODERATE', summary: 'Mild pitch variation detected; maintain even breath.' };
+  }
+  return { status: 'ERRATIC', summary: 'High vocal jitter detected; slow down phrasing.' };
+}
