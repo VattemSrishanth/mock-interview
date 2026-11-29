@@ -129,5 +129,10 @@ export function calculateMutualPeerScore(rubric) {
   return Math.round(avg * 10) / 10;
 }
 
+export function normalizeRoomCode(roomCode) {
+  if (typeof roomCode !== 'string') return '';
+  return roomCode.replace(/[^a-zA-Z0-9-]/g, '').toUpperCase().trim();
+}
+
 export const peerSignalingService = new PeerSignalingService();
 export default peerSignalingService;
