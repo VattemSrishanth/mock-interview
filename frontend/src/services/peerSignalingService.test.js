@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PeerSignalingService, calculateMutualPeerScore } from './peerSignalingService.js';
+import { PeerSignalingService, calculateMutualPeerScore, normalizeRoomCode } from './peerSignalingService.js';
 
 test('calculateMutualPeerScore computes average across all 4 interview pillars', () => {
   const rubric = {
@@ -29,4 +29,9 @@ test('PeerSignalingService initializes room properties and uppercase code', () =
 
   service.destroy();
   assert.equal(service.roomCode, null);
+});
+
+test('normalizeRoomCode strips invalid symbols and uppercases cleanly', () => {
+  assert.equal(normalizeRoomCode(' room-99!@# '), 'ROOM-99');
+  assert.equal(normalizeRoomCode(null), '');
 });
