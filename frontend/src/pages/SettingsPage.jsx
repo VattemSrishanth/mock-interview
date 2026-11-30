@@ -18,6 +18,24 @@ const roles = [
 const experienceLevels = ['Fresher', 'Junior (1-2 years)', 'Mid-Level (3-5 years)', 'Senior (5+ years)'];
 const difficultyLevels = ['Easy', 'Medium', 'Hard'];
 const questionCounts = [3, 5, 8];
+const paceTargets = [120, 180, 300];
+
+const getSavedPaceTarget = () => {
+  try {
+    const parsed = Number(localStorage.getItem('default-interview-pace-seconds'));
+    return paceTargets.includes(parsed) ? parsed : 180;
+  } catch {
+    return 180;
+  }
+};
+
+const getSavedAutoNarrate = () => {
+  try {
+    return localStorage.getItem('default-auto-narrate') !== 'false';
+  } catch {
+    return true;
+  }
+};
 
 const getSavedDifficulty = () => {
   try {
@@ -48,6 +66,8 @@ export default function SettingsPage() {
   const [experience, setExperience] = useState(user?.experience || 'Fresher');
   const [defaultDifficulty, setDefaultDifficulty] = useState(getSavedDifficulty);
   const [defaultQuestionCount, setDefaultQuestionCount] = useState(getSavedQuestionCount);
+  const [defaultPaceSeconds, setDefaultPaceSeconds] = useState(getSavedPaceTarget);
+  const [defaultAutoNarrate, setDefaultAutoNarrate] = useState(getSavedAutoNarrate);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
   const [saveError, setSaveError] = useState(false);
@@ -69,8 +89,11 @@ export default function SettingsPage() {
       updateUserProfile(updatedUser);
       try {
         const validatedCount = questionCounts.includes(Number(defaultQuestionCount)) ? Number(defaultQuestionCount) : 5;
+        const validatedPace = paceTargets.includes(Number(defaultPaceSeconds)) ? Number(defaultPaceSeconds) : 180;
         localStorage.setItem('default-interview-difficulty', defaultDifficulty);
         localStorage.setItem('default-interview-question-count', String(validatedCount));
+        localStorage.setItem('default-interview-pace-seconds', String(validatedPace));
+        localStorage.setItem('default-auto-narrate', String(defaultAutoNarrate));
       } catch {}
       setMessage('Interview defaults saved. New practice sessions will use them.');
     } catch (error) {
@@ -160,6 +183,21 @@ export default function SettingsPage() {
                 <option value={3}>3 Questions (Quick Sprint)</option>
                 <option value={5}>5 Questions (Standard)</option>
                 <option value={8}>8 Questions (Deep Dive)</option>
+              </select>
+            </label>
+            <label className="block text-xs font-semibold text-slate-300">
+              Response pacing target
+              <select value={defaultPaceSeconds} onChange={(event) => setDefaultPaceSeconds(Number(event.target.value))} className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#151f33] px-3 py-2.5 text-sm text-white focus:border-brand-500 focus:outline-none">
+                <option value={120}>120s (Concise Sprint)</option>
+                <option value={180}>180s (Standard STAR)</option>
+                <option value={300}>300s (System Design Deep Dive)</option>
+              </select>
+            </label>
+            <label className="block text-xs font-semibold text-slate-300">
+              Auto-narrate questions in Live Room
+              <select value={String(defaultAutoNarrate)} onChange={(event) => setDefaultAutoNarrate(event.target.value === 'true')} className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#151f33] px-3 py-2.5 text-sm text-white focus:border-brand-500 focus:outline-none">
+                <option value="true">Enabled (Speak aloud automatically)</option>
+                <option value="false">Disabled (Silent focus mode)</option>
               </select>
             </label>
           </div>
