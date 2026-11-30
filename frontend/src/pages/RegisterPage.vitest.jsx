@@ -225,4 +225,30 @@ describe('RegisterPage - Email Verification & Explicit Login Flow', () => {
     expect(codeInput.value).toBe('123456');
     expect(await screen.findByText(/verification code applied from your email link/i)).toBeTruthy();
   });
+
+  it('toggles password visibility and resets fields via Clear Form button', () => {
+    setSessionCookie('intervai_reg_draft_v1', {
+      name: 'Temp Candidate',
+      email: 'temp@example.com'
+    });
+
+    render(
+      <MemoryRouter>
+        <RegisterPage />
+      </MemoryRouter>
+    );
+
+    const passwordInput = screen.getByPlaceholderText(/••••••••/i);
+    expect(passwordInput.getAttribute('type')).toBe('password');
+
+    fireEvent.click(screen.getByRole('button', { name: /show password/i }));
+    expect(passwordInput.getAttribute('type')).toBe('text');
+
+    fireEvent.click(screen.getByRole('button', { name: /hide password/i }));
+    expect(passwordInput.getAttribute('type')).toBe('password');
+
+    fireEvent.click(screen.getByRole('button', { name: /clear form/i }));
+    expect(screen.getByPlaceholderText(/alex chen/i).value).toBe('');
+    expect(screen.getByPlaceholderText(/alex@example.com/i).value).toBe('');
+  });
 });
