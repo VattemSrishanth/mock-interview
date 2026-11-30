@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { authApi } from '../api/auth';
+import { getSessionCookie, setSessionCookie, deleteSessionCookie } from '../utils/sessionCookie';
 import {
   Bot,
   Mail,
@@ -24,10 +25,18 @@ import {
 const REG_DRAFT_KEY = 'intervai_reg_draft_v1';
 
 const getInitialFormData = () => {
+  // Purge legacy localStorage drafts so stale multi-day browser data never persists
   try {
-    const saved = localStorage.getItem(REG_DRAFT_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem(REG_DRAFT_KEY);
+    }
+  } catch (e) {
+    // Ignore storage cleanup error
+  }
+
+  try {
+    const parsed = getSessionCookie(REG_DRAFT_KEY);
+    if (parsed) {
       return {
         name: parsed.name || '',
         email: parsed.email || '',
@@ -40,7 +49,7 @@ const getInitialFormData = () => {
       };
     }
   } catch (e) {
-    // Ignore storage parse error
+    // Ignore session cookie parse error
   }
   return {
     name: '',
@@ -86,14 +95,17 @@ export default function RegisterPage() {
     return () => clearInterval(timer);
   }, [codeCooldown]);
 
-  // Auto-save form draft (excluding password for security) so user name, email, role, and skills are never lost
+  // Save form draft in a browser session cookie (expires on browser close, excludes password)
   useEffect(() => {
-    try {
-      const { password, ...safeDraft } = formData;
-      localStorage.setItem(REG_DRAFT_KEY, JSON.stringify(safeDraft));
-    } catch (e) {
-      // Ignore quota errors
+    const hasEnteredFields = Boolean(
+      formData.name?.trim() || formData.email?.trim() || formData.verificationCode?.trim()
+    );
+    if (!hasEnteredFields) {
+      deleteSessionCookie(REG_DRAFT_KEY);
+      return;
     }
+    const { password, ...safeDraft } = formData;
+    setSessionCookie(REG_DRAFT_KEY, safeDraft);
   }, [formData]);
 
   // One-click email verification link support (e.g. ?email=...&code=...)
@@ -220,7 +232,8 @@ export default function RegisterPage() {
       });
       clearTimeout(submitTimer);
 
-      // Clear draft from storage on successful registration
+      // Clear session cookie and any legacy storage draft on successful registration
+      deleteSessionCookie(REG_DRAFT_KEY);
       try {
         localStorage.removeItem(REG_DRAFT_KEY);
       } catch (e) {}

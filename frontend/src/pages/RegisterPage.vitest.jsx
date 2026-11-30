@@ -4,6 +4,7 @@ import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/re
 import { MemoryRouter } from 'react-router-dom';
 import RegisterPage from './RegisterPage';
 import { authApi } from '../api/auth';
+import { deleteSessionCookie, setSessionCookie } from '../utils/sessionCookie';
 
 const mockRegister = vi.fn();
 const mockNavigate = vi.fn();
@@ -33,6 +34,8 @@ vi.mock('react-router-dom', async () => {
 describe('RegisterPage - Email Verification & Explicit Login Flow', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    deleteSessionCookie('intervai_reg_draft_v1');
+    localStorage.clear();
   });
 
   afterEach(() => cleanup());
@@ -181,15 +184,19 @@ describe('RegisterPage - Email Verification & Explicit Login Flow', () => {
     });
   });
 
-  it('restores draft form data from localStorage so candidate details are not lost', () => {
+  it('restores draft form data from session cookie and clears legacy localStorage drafts', () => {
     localStorage.setItem(
       'intervai_reg_draft_v1',
       JSON.stringify({
-        name: 'Sarah Connor',
-        email: 'sarah.connor@sky.net',
-        targetRole: 'Full Stack Engineer'
+        name: 'Stale Old Name',
+        email: 'stale@old.com'
       })
     );
+    setSessionCookie('intervai_reg_draft_v1', {
+      name: 'Sarah Connor',
+      email: 'sarah.connor@sky.net',
+      targetRole: 'Full Stack Engineer'
+    });
 
     render(
       <MemoryRouter>
@@ -201,6 +208,7 @@ describe('RegisterPage - Email Verification & Explicit Login Flow', () => {
     const emailInput = screen.getByPlaceholderText(/alex@example.com/i);
     expect(nameInput.value).toBe('Sarah Connor');
     expect(emailInput.value).toBe('sarah.connor@sky.net');
+    expect(localStorage.getItem('intervai_reg_draft_v1')).toBeNull();
   });
 
   it('applies email and verification code when visiting via one-click link params', async () => {
