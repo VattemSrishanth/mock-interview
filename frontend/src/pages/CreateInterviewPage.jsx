@@ -39,6 +39,58 @@ const getDefaultQuestionCount = () => {
   }
 };
 
+const getDefaultPaceSeconds = () => {
+  try {
+    const parsed = Number(localStorage.getItem('default-interview-pace-seconds'));
+    return [120, 180, 300].includes(parsed) ? parsed : 180;
+  } catch {
+    return 180;
+  }
+};
+
+const CURATED_PRESETS = [
+  {
+    id: 'faang-sd',
+    label: 'FAANG System Design',
+    jobRole: 'System Architect',
+    interviewType: 'System Design',
+    difficulty: 'Hard',
+    questionCount: 3,
+    paceSeconds: 300,
+    skills: ['System Design', 'Microservices', 'Kafka', 'PostgreSQL', 'Redis']
+  },
+  {
+    id: 'startup-fs',
+    label: 'Startup Full-Stack',
+    jobRole: 'Full Stack Developer',
+    interviewType: 'Technical',
+    difficulty: 'Medium',
+    questionCount: 5,
+    paceSeconds: 180,
+    skills: ['React', 'TypeScript', 'Node.js', 'REST APIs', 'PostgreSQL']
+  },
+  {
+    id: 'backend-java',
+    label: 'Senior Java / Spring',
+    jobRole: 'Backend Developer',
+    interviewType: 'Technical',
+    difficulty: 'Hard',
+    questionCount: 5,
+    paceSeconds: 180,
+    skills: ['Java', 'Spring Boot', 'PostgreSQL', 'Redis', 'REST APIs']
+  },
+  {
+    id: 'frontend-sprint',
+    label: 'Frontend Sprint',
+    jobRole: 'Frontend Developer',
+    interviewType: 'Mixed',
+    difficulty: 'Easy',
+    questionCount: 3,
+    paceSeconds: 120,
+    skills: ['React', 'JavaScript', 'TypeScript', 'Web Performance']
+  }
+];
+
 const ROLE_SKILLS = {
   'Frontend Developer': ['React', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Web Performance'],
   'Backend Developer': ['Java', 'Spring Boot', 'REST APIs', 'SQL', 'PostgreSQL', 'Redis'],
@@ -111,6 +163,20 @@ export default function CreateInterviewPage() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationStep, setGenerationStep] = useState(0);
   const [error, setError] = useState('');
+  const [paceTargetSeconds, setPaceTargetSeconds] = useState(getDefaultPaceSeconds);
+
+  const applyCuratedPreset = (item) => {
+    setInterviewSource('PRESET');
+    setPaceTargetSeconds(item.paceSeconds);
+    setFormData((prev) => ({
+      ...prev,
+      jobRole: item.jobRole,
+      interviewType: item.interviewType,
+      difficulty: item.difficulty,
+      questionCount: item.questionCount,
+      skills: item.skills
+    }));
+  };
 
   const jobRoles = [
     'Frontend Developer',
@@ -261,6 +327,9 @@ export default function CreateInterviewPage() {
     }, 900);
 
     try {
+      try {
+        localStorage.setItem('default-interview-pace-seconds', String(paceTargetSeconds));
+      } catch {}
       const createdInterview = await interviewApi.create({
         jobRole: formData.jobRole,
         experience: formData.experience,
@@ -317,6 +386,42 @@ export default function CreateInterviewPage() {
 
       {/* Main Form */}
       <form onSubmit={handleStartSimulation} className="space-y-8">
+        {/* Quick Curated Presets */}
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#0d1322] border border-white/5 space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+              <Sparkles className="w-3.5 h-3.5 text-brand-400" />
+              1-Click Curated Presets
+            </span>
+            <span className="text-[11px] font-mono text-slate-500">Auto-calibrates role, depth &amp; pace</span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            {CURATED_PRESETS.map((item) => {
+              const active =
+                interviewSource === 'PRESET' &&
+                formData.jobRole === item.jobRole &&
+                formData.difficulty === item.difficulty &&
+                formData.questionCount === item.questionCount;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => applyCuratedPreset(item)}
+                  className={`p-3 rounded-xl border text-left transition ${
+                    active
+                      ? 'bg-brand-500/10 border-brand-500/40 text-brand-300'
+                      : 'bg-[#151f33] border-white/5 text-slate-300 hover:border-white/20 hover:text-white'
+                  }`}
+                >
+                  <div className="text-xs font-bold truncate">{item.label}</div>
+                  <div className="text-[10px] font-mono text-slate-400 mt-0.5">
+                    {item.difficulty} · {item.questionCount}Q · {Math.round(item.paceSeconds / 60)}m
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
         
         {/* Step 1 Feature: Source Selection Mode */}
         <div className="p-6 rounded-2xl bg-[#0d1322] border border-white/5 space-y-5">
@@ -723,6 +828,36 @@ export default function CreateInterviewPage() {
                   );
                 })}
               </div>
+            </div>
+          </div>
+
+          {/* Response Pacing Budget */}
+          <div className="pt-2">
+            <label className="block text-xs font-semibold text-slate-300 mb-2">
+              Per-Question Pacing Target
+            </label>
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { seconds: 120, label: '2 min · Sprint' },
+                { seconds: 180, label: '3 min · Standard' },
+                { seconds: 300, label: '5 min · Deep Dive' }
+              ].map((opt) => {
+                const selected = paceTargetSeconds === opt.seconds;
+                return (
+                  <button
+                    key={opt.seconds}
+                    type="button"
+                    onClick={() => setPaceTargetSeconds(opt.seconds)}
+                    className={`py-2.5 px-3 rounded-xl border text-xs font-semibold transition ${
+                      selected
+                        ? 'bg-slate-800 border-orange-500/50 text-orange-300'
+                        : 'bg-[#151f33] border-white/5 text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
