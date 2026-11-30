@@ -221,3 +221,45 @@ export function exportInterviewReportCsv(result) {
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
+
+export function buildInterviewHistoryCsv(interviews = []) {
+  if (!Array.isArray(interviews) || interviews.length === 0) return '';
+
+  const escapeCsv = (val) => {
+    if (val == null) return '""';
+    return `"${String(val).replace(/"/g, '""')}"`;
+  };
+
+  const rows = [
+    ['Session ID', 'Target Role', 'Interview Type', 'Difficulty', 'Status', 'Overall Score %', 'Created Date']
+  ];
+
+  interviews.forEach((item) => {
+    rows.push([
+      item.id ?? '',
+      escapeCsv(item.jobRole || ''),
+      escapeCsv(item.interviewType || ''),
+      escapeCsv(item.difficulty || ''),
+      escapeCsv(item.status || ''),
+      item.overallScore != null ? item.overallScore : '',
+      escapeCsv(item.createdAt ? String(item.createdAt).slice(0, 10) : 'Date unavailable')
+    ]);
+  });
+
+  return rows.map((r) => r.join(',')).join('\n');
+}
+
+export function exportInterviewHistoryCsv(interviews = [], dateSlug = new Date().toISOString().slice(0, 10)) {
+  const csvContent = buildInterviewHistoryCsv(interviews);
+  if (!csvContent) return;
+
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `intervai-history-${dateSlug}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
