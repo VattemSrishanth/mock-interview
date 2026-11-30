@@ -113,4 +113,14 @@ describe('LiveInterviewPage', () => {
     await waitFor(() => expect(interviewApi.complete).toHaveBeenCalledWith('42'));
     expect(await screen.findByText('Result page')).toBeTruthy();
   });
+
+  it('mounts KeyboardShortcutsHint in the session toolbar and opens shortcuts dialog', async () => {
+    const user = userEvent.setup();
+    renderLive();
+
+    const shortcutsBtn = await screen.findByRole('button', { name: /toggle keyboard shortcuts/i });
+    await user.click(shortcutsBtn);
+    expect(screen.getByRole('dialog', { name: /interview keyboard shortcuts/i })).toBeTruthy();
+    expect(screen.getByText(/Submit answer/i)).toBeTruthy();
+  });
 });
