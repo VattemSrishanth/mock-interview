@@ -104,5 +104,20 @@ describe('HistoryPage', () => {
     await waitFor(() => expect(screen.queryByText(/failed to delete interview record/i)).toBeNull());
     confirmSpy.mockRestore();
   });
+
+  it('renders KPI metrics strip, supports quick status tabs, and exposes CSV export', async () => {
+    interviewApi.getAll.mockResolvedValueOnce(sampleHistory);
+    const user = userEvent.setup();
+    renderHistory();
+
+    expect(await screen.findByText('Total Sessions')).toBeTruthy();
+    expect(screen.getByText('Average Score')).toBeTruthy();
+    expect(screen.getAllByText('92%').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByRole('button', { name: /export csv/i })).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: 'Completed' }));
+    expect(screen.getByText('Backend Engineer')).toBeTruthy();
+    expect(screen.queryByText('Frontend Developer')).toBeNull();
+  });
 });
 
