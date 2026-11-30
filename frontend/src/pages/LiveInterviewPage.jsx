@@ -28,6 +28,7 @@ import CodeExecutionSandbox from '../components/CodeExecutionSandbox';
 import SpeechTelemetryWidget from '../components/SpeechTelemetryWidget';
 import InterviewerPersonaSelector from '../components/InterviewerPersonaSelector';
 import InterviewTimerBadge from '../components/InterviewTimerBadge';
+import KeyboardShortcutsHint from '../components/KeyboardShortcutsHint';
 import { voiceInterviewerService } from '../services/voiceInterviewerService';
 import { collectFinalizedResults, combineAnswerParts } from '../utils/voiceTranscript';
 
@@ -44,7 +45,21 @@ export default function LiveInterviewPage() {
   const [isRecording, setIsRecording] = useState(false);
   const [isAiSpeaking, setIsAiSpeaking] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(true);
-  const [autoNarrate, setAutoNarrate] = useState(true);
+  const [autoNarrate, setAutoNarrate] = useState(() => {
+    try {
+      return localStorage.getItem('default-auto-narrate') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+  const [targetMaxSeconds] = useState(() => {
+    try {
+      const parsed = Number(localStorage.getItem('default-interview-pace-seconds'));
+      return [120, 180, 300].includes(parsed) ? parsed : 180;
+    } catch {
+      return 180;
+    }
+  });
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [isEvaluating, setIsEvaluating] = useState(false);
   const [currentEvaluation, setCurrentEvaluation] = useState(null);
@@ -602,9 +617,21 @@ export default function LiveInterviewPage() {
           </div>
         </div>
 
-        {/* Right Tools: Timer & Exit */}
+        {/* Right Tools: Timer, Shortcuts & Exit */}
         <div className="flex items-center gap-3">
-          <InterviewTimerBadge elapsedSeconds={elapsedSeconds} isRecording={isRecording} />
+          <InterviewTimerBadge
+            elapsedSeconds={elapsedSeconds}
+            isRecording={isRecording}
+            targetMaxSeconds={targetMaxSeconds}
+          />
+          <KeyboardShortcutsHint
+            shortcuts={[
+              { keys: ['Ctrl', 'Enter'], action: 'Submit answer' },
+              { keys: ['Alt', 'M'], action: 'Toggle voice mic' },
+              { keys: ['Alt', 'S'], action: 'Speak / stop audio' },
+              { keys: ['Alt', 'N'], action: 'Next question' },
+            ]}
+          />
 
           <button
             onClick={() => {
