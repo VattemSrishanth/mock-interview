@@ -19,7 +19,10 @@ import {
   ShieldCheck,
   Clock,
   ExternalLink,
-  Sparkles
+  Sparkles,
+  Eye,
+  EyeOff,
+  RotateCcw
 } from 'lucide-react';
 
 const REG_DRAFT_KEY = 'intervai_reg_draft_v1';
@@ -72,6 +75,7 @@ export default function RegisterPage() {
 
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   // Email Verification Code States
   const [sendingCode, setSendingCode] = useState(false);
@@ -285,26 +289,54 @@ export default function RegisterPage() {
 
           <div className="flex items-center justify-between mb-4">
             <span className="text-[11px] uppercase tracking-wider font-mono text-slate-500 font-semibold">Candidate Credentials</span>
-            <button
-              type="button"
-              onClick={() => {
-                setFormData({
-                  name: 'Alex Chen',
-                  email: 'alex.chen@gmail.com',
-                  password: 'Password123!',
-                  verificationCode: '',
-                  targetRole: 'Full Stack Developer',
-                  experience: 'Fresher',
-                  careerGoal: 'Secure a high-impact engineering role at top tech firms',
-                  skills: ['React', 'JavaScript', 'Java', 'Spring Boot', 'SQL']
-                });
-              }}
-              className="text-[11px] font-medium text-brand-400 hover:text-brand-300 flex items-center gap-1 transition"
-              title="Pre-populate realistic candidate data"
-            >
-              <Sparkles className="w-3 h-3" />
-              <span>Auto-fill Demo Profile</span>
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  deleteSessionCookie(REG_DRAFT_KEY);
+                  try { localStorage.removeItem(REG_DRAFT_KEY); } catch {}
+                  setFormData({
+                    name: '',
+                    email: '',
+                    password: '',
+                    verificationCode: '',
+                    targetRole: 'Frontend Developer',
+                    experience: 'Fresher',
+                    careerGoal: 'Secure a full-time software engineering role',
+                    skills: ['React', 'JavaScript']
+                  });
+                  setCodeSent(false);
+                  setCodeStatus('');
+                  setCodeError('');
+                  setError('');
+                }}
+                className="text-[11px] font-medium text-slate-400 hover:text-white flex items-center gap-1 transition"
+                title="Reset all registration fields and clear session draft"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Clear Form</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFormData({
+                    name: 'Alex Chen',
+                    email: 'alex.chen@gmail.com',
+                    password: 'Password123!',
+                    verificationCode: '',
+                    targetRole: 'Full Stack Developer',
+                    experience: 'Fresher',
+                    careerGoal: 'Secure a high-impact engineering role at top tech firms',
+                    skills: ['React', 'JavaScript', 'Java', 'Spring Boot', 'SQL']
+                  });
+                }}
+                className="text-[11px] font-medium text-brand-400 hover:text-brand-300 flex items-center gap-1 transition"
+                title="Pre-populate realistic candidate data"
+              >
+                <Sparkles className="w-3 h-3" />
+                <span>Auto-fill Demo Profile</span>
+              </button>
+            </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -431,14 +463,22 @@ export default function RegisterPage() {
                   <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     id="reg-password"
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     required
                     minLength={6}
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     placeholder="••••••••"
-                    className="w-full bg-[#151f33] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition"
+                    className="w-full bg-[#151f33] border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
                 </div>
               </div>
 
