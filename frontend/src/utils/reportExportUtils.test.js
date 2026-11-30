@@ -4,6 +4,7 @@ import {
   buildInterviewReportMarkdown,
   buildInterviewReportPayload,
   buildInterviewReportCsv,
+  buildInterviewHistoryCsv,
   buildReportFilename,
   formatReportScore
 } from './reportExportUtils.js';
@@ -118,4 +119,22 @@ test('buildInterviewReportCsv escapes quotes and formats question rows properly'
   assert.ok(csv.includes('"Use a Redis token bucket with Lua scripts for atomicity."'));
   assert.ok(csv.includes('90'));
   assert.ok(csv.includes('Identified race conditions and proposed atomic Lua execution'));
+});
+
+test('buildInterviewHistoryCsv formats archive rows safely', () => {
+  assert.equal(buildInterviewHistoryCsv([]), '');
+
+  const csv = buildInterviewHistoryCsv([
+    {
+      id: 101,
+      jobRole: 'Backend Engineer',
+      interviewType: 'Technical',
+      difficulty: 'Hard',
+      status: 'COMPLETED',
+      overallScore: 92,
+      createdAt: '2026-11-30T10:00:00Z'
+    }
+  ]);
+  assert.ok(csv.includes('Session ID,Target Role,Interview Type,Difficulty,Status,Overall Score %,Created Date'));
+  assert.ok(csv.includes('101,"Backend Engineer","Technical","Hard","COMPLETED",92,"2026-11-30"'));
 });
