@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { interviewApi } from '../api/interview';
 import ScorecardQuickPreviewModal from '../components/ScorecardQuickPreviewModal';
+import { exportInterviewHistoryCsv } from '../utils/reportExportUtils';
 import { 
   History, 
   Search, 
@@ -12,7 +13,8 @@ import {
   ChevronRight,
   X,
   RotateCcw,
-  AlertCircle
+  AlertCircle,
+  Download
 } from 'lucide-react';
 
 export default function HistoryPage() {
@@ -97,6 +99,16 @@ export default function HistoryPage() {
       return timeB - timeA;
     });
 
+  const completedWithScores = interviews.filter(
+    (item) => item.status === 'COMPLETED' && item.overallScore != null && !Number.isNaN(Number(item.overallScore))
+  );
+  const avgHistoryScore = completedWithScores.length > 0
+    ? Math.round(completedWithScores.reduce((sum, item) => sum + Number(item.overallScore), 0) / completedWithScores.length)
+    : null;
+  const bestHistoryScore = completedWithScores.length > 0
+    ? Math.max(...completedWithScores.map((item) => Number(item.overallScore)))
+    : null;
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Title */}
@@ -111,13 +123,48 @@ export default function HistoryPage() {
           </p>
         </div>
 
-        <Link
-          to="/create"
-          className="px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-brand-500/20 transition self-start"
-        >
-          <PlayCircle className="w-4 h-4 stroke-[2.5]" /> Start New Interview
-        </Link>
+        <div className="flex flex-wrap items-center gap-2.5 self-start">
+          {filteredInterviews.length > 0 && (
+            <button
+              type="button"
+              onClick={() => exportInterviewHistoryCsv(filteredInterviews)}
+              className="px-3.5 py-2.5 rounded-xl bg-[#151f33] hover:bg-white/10 border border-white/10 text-slate-200 font-semibold text-xs flex items-center gap-1.5 transition"
+              title="Download filtered archive as CSV"
+            >
+              <Download className="w-3.5 h-3.5 text-brand-400" />
+              <span>Export CSV</span>
+            </button>
+          )}
+          <Link
+            to="/create"
+            className="px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-brand-500/20 transition"
+          >
+            <PlayCircle className="w-4 h-4 stroke-[2.5]" /> Start New Interview
+          </Link>
+        </div>
       </div>
+
+      {/* Summary KPI Strip */}
+      {!loading && interviews.length > 0 && (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="p-4 rounded-2xl bg-[#0d1322] border border-white/5">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Total Sessions</div>
+            <div className="mt-1 text-2xl font-extrabold text-white">{interviews.length}</div>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#0d1322] border border-white/5">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Completed</div>
+            <div className="mt-1 text-2xl font-extrabold text-emerald-400">{completedWithScores.length}</div>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#0d1322] border border-white/5">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Average Score</div>
+            <div className="mt-1 text-2xl font-extrabold text-brand-400">{avgHistoryScore != null ? `${avgHistoryScore}%` : '—'}</div>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#0d1322] border border-white/5">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Best Score</div>
+            <div className="mt-1 text-2xl font-extrabold text-orange-400">{bestHistoryScore != null ? `${bestHistoryScore}%` : '—'}</div>
+          </div>
+        </div>
+      )}
 
       {errorMessage && (
         <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-between gap-3 text-xs text-red-400">
@@ -196,6 +243,30 @@ export default function HistoryPage() {
           </select>
         </div>
       </div>
+
+      {/* Quick Status Tabs */}
+      {!loading && interviews.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            { id: 'ALL', label: 'All Sessions' },
+            { id: 'COMPLETED', label: 'Completed' },
+            { id: 'IN_PROGRESS', label: 'In Progress' }
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setFilterStatus(tab.id)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                filterStatus === tab.id
+                  ? 'bg-brand-500/15 border-brand-500/40 text-brand-300'
+                  : 'bg-[#0d1322] border-white/5 text-slate-400 hover:text-white hover:border-white/15'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Interviews Table / List */}
       <div className="p-6 rounded-2xl bg-[#0d1322] border border-white/5 space-y-4">
