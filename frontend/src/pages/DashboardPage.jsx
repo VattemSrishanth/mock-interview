@@ -110,38 +110,38 @@ export default function DashboardPage({ onOpenCoach }) {
         </div>
       </header>
 
-      {/* Phase 5 Placement Suite Banner */}
+      {/* Enterprise Placement Suite Banner */}
       <section className="mt-5 p-4 rounded-xl border border-orange-500/20 bg-gradient-to-r from-orange-500/10 via-zinc-900 to-zinc-950 flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="text-[10px] font-mono uppercase tracking-wider text-orange-400 block font-bold">
-            Phase 5 Enterprise Suite • Campus Placement Ready
+            Placement Suite • Campus Placement Ready
           </span>
           <h2 className="text-sm font-bold text-white mt-0.5">
-            Target Company Drives, Resume ATS Match & Question Flashcard Deck
+            Target Company Drives, Resume ATS Match &amp; Question Flashcard Deck
           </h2>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <Link
             to="/assessment"
-            className="px-3 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-xs font-semibold text-indigo-300 flex items-center gap-1.5 transition"
+            className="px-3 py-1.5 rounded-lg bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/40 text-xs font-semibold text-orange-300 flex items-center gap-1.5 transition"
           >
-            <Building2 size={13} className="text-indigo-400" /> Assessment Center
+            <Building2 size={13} className="text-orange-400" /> Assessment Center
           </Link>
           <button
             onClick={() => setPlacementModalOpen(true)}
-            className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-white flex items-center gap-1.5 transition"
+            className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-zinc-100 flex items-center gap-1.5 transition"
           >
             <Building2 size={13} className="text-orange-400" /> Company Drives
           </button>
           <button
             onClick={() => setResumeDrawerOpen(true)}
-            className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-white flex items-center gap-1.5 transition"
+            className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-zinc-100 flex items-center gap-1.5 transition"
           >
             <FileText size={13} className="text-emerald-400" /> Resume ATS Match
           </button>
           <button
             onClick={() => setBookmarkDeckOpen(true)}
-            className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-white flex items-center gap-1.5 transition"
+            className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-zinc-100 flex items-center gap-1.5 transition"
           >
             <Bookmark size={13} className="text-amber-400" /> Revision Deck
           </button>
