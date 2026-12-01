@@ -116,7 +116,7 @@ export default function BillingAndReferralsTab() {
       {/* Top Row: Wallet Balance + Campus Referral Card */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Credit Wallet Summary */}
-        <div className="rounded-2xl border border-white/10 bg-[#0d1322] p-6 shadow-xl flex flex-col justify-between">
+        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-400">
@@ -129,25 +129,25 @@ export default function BillingAndReferralsTab() {
             </div>
 
             <div className="mt-5 flex items-baseline gap-3">
-              <span className="text-5xl font-black text-white">
+              <span className="text-5xl font-bold text-white">
                 {wallet?.totalAvailableInterviews ?? 0}
               </span>
-              <span className="text-sm font-medium text-slate-400">
+              <span className="text-sm font-medium text-zinc-400">
                 Mock Credits Available
               </span>
             </div>
 
-            <div className="mt-4 grid grid-cols-3 gap-3 border-t border-white/10 pt-4 text-center">
-              <div className="rounded-xl bg-white/5 p-3">
-                <p className="text-[11px] text-slate-400">Paid Credits</p>
+            <div className="mt-4 grid grid-cols-3 gap-3 border-t border-zinc-800 pt-4 text-center">
+              <div className="rounded-xl bg-zinc-950/70 border border-zinc-800 p-3">
+                <p className="text-[11px] text-zinc-400">Paid Credits</p>
                 <p className="mt-1 text-lg font-bold text-white">{wallet?.creditsBalance ?? 0}</p>
               </div>
-              <div className="rounded-xl bg-white/5 p-3">
-                <p className="text-[11px] text-slate-400">Free Trials</p>
+              <div className="rounded-xl bg-zinc-950/70 border border-zinc-800 p-3">
+                <p className="text-[11px] text-zinc-400">Free Trials</p>
                 <p className="mt-1 text-lg font-bold text-emerald-400">{wallet?.freeInterviewsRemaining ?? 0}</p>
               </div>
-              <div className="rounded-xl bg-white/5 p-3">
-                <p className="text-[11px] text-slate-400">Completed</p>
+              <div className="rounded-xl bg-zinc-950/70 border border-zinc-800 p-3">
+                <p className="text-[11px] text-zinc-400">Completed</p>
                 <p className="mt-1 text-lg font-bold text-orange-400">{wallet?.totalInterviewsCompleted ?? 0}</p>
               </div>
             </div>
@@ -155,7 +155,7 @@ export default function BillingAndReferralsTab() {
 
           <button
             onClick={() => openPricingModal('STARTER_PACK_149')}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold text-black hover:bg-orange-400 transition-colors shadow-lg shadow-orange-500/15"
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold text-zinc-950 hover:bg-orange-400 transition-colors"
           >
             <Plus className="h-4 w-4" />
             <span>Recharge Credits via UPI (Starts at ₹49)</span>
@@ -163,7 +163,7 @@ export default function BillingAndReferralsTab() {
         </div>
 
         {/* Campus Referral Engine Card */}
-        <div className="rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-950/30 via-[#0d1322] to-[#0d1322] p-6 shadow-xl flex flex-col justify-between">
+        <div className="rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-950/25 via-zinc-900 to-zinc-950 p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
@@ -178,14 +178,14 @@ export default function BillingAndReferralsTab() {
             <h3 className="mt-2 text-lg font-bold text-white">
               Give ₹20-₹50 Off, Get Free AI Mock Interviews
             </h3>
-            <p className="mt-1 text-xs text-slate-400 leading-relaxed">
+            <p className="mt-1 text-xs text-zinc-400 leading-relaxed">
               Share your personal referral code with college batchmates. They save instantly on UPI packs, and you automatically earn 1 bonus interview credit on every checkout!
             </p>
 
             {/* Code Copy Box */}
             <div className="mt-4 flex items-center justify-between rounded-xl border border-emerald-500/30 bg-zinc-950/80 px-4 py-3">
               <div>
-                <span className="block text-[10px] uppercase tracking-wider text-slate-500">Your Personal Code</span>
+                <span className="block text-[10px] uppercase tracking-wider text-zinc-500">Your Personal Code</span>
                 <span className="font-mono text-lg font-bold tracking-widest text-emerald-400">
                   {referralCode}
                 </span>
@@ -200,7 +200,7 @@ export default function BillingAndReferralsTab() {
             </div>
 
             {/* Stats Row */}
-            <div className="mt-4 flex items-center gap-4 text-xs text-slate-300">
+            <div className="mt-4 flex items-center gap-4 text-xs text-zinc-300">
               <div className="flex items-center gap-1.5">
                 <Users className="h-4 w-4 text-emerald-400" />
                 <span>
@@ -237,20 +237,20 @@ export default function BillingAndReferralsTab() {
       </div>
 
       {/* Transaction History Ledger */}
-      <div className="rounded-2xl border border-white/10 bg-[#0d1322] p-6 shadow-xl">
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
+      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6">
+        <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
           <div className="flex items-center gap-2">
             <Receipt className="h-5 w-5 text-orange-400" />
-            <h3 className="text-base font-bold text-white">UPI Payment & Invoice Ledger</h3>
+            <h3 className="text-base font-bold text-white">UPI Payment &amp; Invoice Ledger</h3>
           </div>
-          <span className="text-xs text-slate-400">{transactions.length} Transactions</span>
+          <span className="text-xs text-zinc-400">{transactions.length} Transactions</span>
         </div>
 
         {transactions.length === 0 ? (
           <div className="py-12 text-center">
-            <Receipt className="mx-auto h-10 w-10 text-slate-600 mb-3" />
-            <p className="text-sm font-medium text-slate-300">No UPI transactions recorded yet</p>
-            <p className="mt-1 text-xs text-slate-500">
+            <Receipt className="mx-auto h-10 w-10 text-zinc-600 mb-3" />
+            <p className="text-sm font-medium text-zinc-300">No UPI transactions recorded yet</p>
+            <p className="mt-1 text-xs text-zinc-500">
               Your micro-transactions and instant digital receipts will appear here after your first recharge.
             </p>
           </div>
@@ -258,7 +258,7 @@ export default function BillingAndReferralsTab() {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-white/10 text-[10px] uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-zinc-800 text-[10px] uppercase tracking-wider text-zinc-400">
                   <th className="pb-3 pl-2">Date</th>
                   <th className="pb-3">Order Reference</th>
                   <th className="pb-3">Package</th>
@@ -267,19 +267,19 @@ export default function BillingAndReferralsTab() {
                   <th className="pb-3 text-right pr-2">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-zinc-800/80">
                 {transactions.map((tx) => {
                   const netPaise = Math.max(0, (tx.amountPaise || 0) - (tx.discountAmountPaise || 0));
                   const netRupees = Math.round(netPaise / 100);
                   return (
-                    <tr key={tx.id || tx.orderId} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="py-3.5 pl-2 text-slate-400 whitespace-nowrap">
+                    <tr key={tx.id || tx.orderId} className="hover:bg-zinc-800/40 transition-colors">
+                      <td className="py-3.5 pl-2 text-zinc-400 whitespace-nowrap">
                         {formatDate(tx.createdAt)}
                       </td>
-                      <td className="py-3.5 font-mono text-slate-300">
+                      <td className="py-3.5 font-mono text-zinc-300">
                         {tx.orderId}
                         {tx.paymentId && (
-                          <span className="block text-[10px] text-slate-500">UTR: {tx.paymentId}</span>
+                          <span className="block text-[10px] text-zinc-500">UTR: {tx.paymentId}</span>
                         )}
                       </td>
                       <td className="py-3.5 font-medium text-white">
