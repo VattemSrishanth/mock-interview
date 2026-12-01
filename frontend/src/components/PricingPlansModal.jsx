@@ -146,7 +146,7 @@ export default function PricingPlansModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pricing-modal-title"
@@ -154,34 +154,34 @@ export default function PricingPlansModal() {
         if (e.target === e.currentTarget) closePricingModal();
       }}
     >
-      <div className="relative w-full max-w-5xl rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl overflow-hidden my-8">
+      <div className="relative w-full max-w-5xl max-h-[94vh] flex flex-col rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl overflow-hidden my-auto">
         {/* Top Accent Strip */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-400" />
+        <div className="h-1.5 shrink-0 w-full bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-400" />
 
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800/80 bg-zinc-900/50 px-6 py-5">
+        <div className="shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800/80 bg-zinc-900/50 px-5 py-3.5">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-400">
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-orange-400">
               <Zap className="h-3.5 w-3.5" />
               <span>Student-First UPI Micro-Credits</span>
             </div>
-            <h2 id="pricing-modal-title" className="mt-1 text-2xl font-bold text-white">
+            <h2 id="pricing-modal-title" className="mt-0.5 text-xl sm:text-2xl font-bold text-white">
               Unlock Placement-Ready AI Mock Interviews
             </h2>
-            <p className="mt-1 text-sm text-zinc-400">
+            <p className="mt-0.5 text-xs sm:text-sm text-zinc-400">
               Instant UPI top-up via GPay, PhonePe, Paytm & BHIM. Zero subscriptions. Credits never expire.
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 shrink-0">
             {wallet && (
-              <div className="flex items-center gap-2.5 rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500/15 text-orange-400">
-                  <Zap className="h-4 w-4" />
+              <div className="flex items-center gap-2.5 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-500/15 text-orange-400">
+                  <Zap className="h-3.5 w-3.5" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-medium text-zinc-400">Current Balance</p>
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-[10px] font-medium text-zinc-400">Current Balance</p>
+                  <p className="text-xs sm:text-sm font-bold text-white">
                     {wallet.totalAvailableInterviews} {wallet.totalAvailableInterviews === 1 ? 'Credit' : 'Credits'}
                   </p>
                 </div>
@@ -189,7 +189,7 @@ export default function PricingPlansModal() {
             )}
             <button
               onClick={closePricingModal}
-              className="rounded-lg p-2 text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors"
+              className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors"
               aria-label="Close pricing modal"
             >
               <X className="h-5 w-5" />
@@ -197,11 +197,11 @@ export default function PricingPlansModal() {
           </div>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-5 overflow-y-auto">
           {/* Campus Referral Discount Bar */}
           <form
             onSubmit={handleApplyReferral}
-            className="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4"
+            className="mb-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3"
           >
             <div className="flex items-center gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
@@ -262,7 +262,7 @@ export default function PricingPlansModal() {
           )}
 
           {/* 3-Column Pricing Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {activePlans.map((plan) => {
               const discount = getDiscountForTier(plan.id);
               const finalPrice = Math.max(1, plan.amountRupees - discount);
@@ -273,14 +273,14 @@ export default function PricingPlansModal() {
               return (
                 <div
                   key={plan.id}
-                  className={`relative flex flex-col justify-between rounded-2xl border p-6 transition-all ${
+                  className={`relative flex flex-col justify-between rounded-2xl border p-4 sm:p-5 transition-all ${
                     plan.isPopular
                       ? 'border-orange-500/60 bg-gradient-to-b from-orange-500/10 via-zinc-900 to-zinc-950 shadow-lg shadow-orange-500/10'
                       : 'border-zinc-800 bg-zinc-900/40 hover:border-zinc-700'
                   }`}
                 >
                   {plan.tag && (
-                    <div className="mb-4 flex items-center justify-between">
+                    <div className="mb-2.5 flex items-center justify-between">
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                           plan.isPopular
@@ -301,12 +301,12 @@ export default function PricingPlansModal() {
                   )}
 
                   <div>
-                    <h3 className="text-lg font-bold text-white">{plan.name}</h3>
-                    <p className="mt-1.5 text-xs text-zinc-400 min-h-[34px]">{plan.description}</p>
+                    <h3 className="text-base sm:text-lg font-bold text-white">{plan.name}</h3>
+                    <p className="mt-1 text-xs text-zinc-400 leading-snug">{plan.description}</p>
 
                     {/* Price Block */}
-                    <div className="mt-5 flex items-baseline gap-2">
-                      <span className="text-4xl font-extrabold tracking-tight text-white">
+                    <div className="mt-3 flex items-baseline gap-2">
+                      <span className="text-3xl font-extrabold tracking-tight text-white">
                         ₹{finalPrice}
                       </span>
                       {discount > 0 && (
@@ -326,7 +326,7 @@ export default function PricingPlansModal() {
                     )}
 
                     {/* Feature List */}
-                    <ul className="mt-6 space-y-2.5 text-xs text-zinc-300">
+                    <ul className="mt-3.5 space-y-1.5 text-xs text-zinc-300">
                       {plan.features.map((feature, idx) => (
                         <li key={idx} className="flex items-start gap-2">
                           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
@@ -340,7 +340,7 @@ export default function PricingPlansModal() {
                   <button
                     onClick={() => handleSelectPlan(plan.id)}
                     disabled={processingTier !== null}
-                    className={`mt-7 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-all ${
+                    className={`mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
                       plan.isPopular
                         ? 'bg-orange-500 text-white hover:bg-orange-600 shadow-lg shadow-orange-500/20'
                         : 'bg-zinc-800 text-white hover:bg-zinc-700'
@@ -364,7 +364,7 @@ export default function PricingPlansModal() {
           </div>
 
           {/* Trust & UPI Badges Footer */}
-          <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-zinc-800/80 pt-5 text-xs text-zinc-400">
+          <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-zinc-800/80 pt-3.5 text-xs text-zinc-400">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-emerald-400" />
               <span>256-bit HMAC-SHA256 verified UPI settlement • Instant credit unlock</span>

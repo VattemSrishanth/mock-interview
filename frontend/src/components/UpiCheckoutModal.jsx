@@ -83,7 +83,7 @@ export default function UpiCheckoutModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-2 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="upi-checkout-title"
@@ -91,12 +91,12 @@ export default function UpiCheckoutModal() {
         if (e.target === e.currentTarget && !verifying) closeUpiCheckout();
       }}
     >
-      <div className="relative w-full max-w-lg rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl overflow-hidden my-6">
+      <div className="relative w-full max-w-lg max-h-[94vh] flex flex-col rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl overflow-hidden my-auto">
         {/* Accent Strip */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-emerald-400 via-teal-500 to-orange-500" />
+        <div className="h-1.5 shrink-0 w-full bg-gradient-to-r from-emerald-400 via-teal-500 to-orange-500" />
 
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-zinc-800/80 bg-zinc-900/50 px-6 py-4">
+        <div className="shrink-0 flex items-center justify-between border-b border-zinc-800/80 bg-zinc-900/50 px-5 py-3.5">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               <QrCode className="h-5 w-5" />
@@ -122,7 +122,7 @@ export default function UpiCheckoutModal() {
         </div>
 
         {/* Content */}
-        <div className="p-6">
+        <div className="p-4 sm:p-5 overflow-y-auto">
           {successData ? (
             /* Success State */
             <div className="flex flex-col items-center py-8 text-center animate-in fade-in duration-300">
