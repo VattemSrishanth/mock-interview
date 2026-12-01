@@ -128,39 +128,39 @@ export default function SystemDesignCanvas({
   };
 
   return (
-    <div className={`rounded-3xl border border-white/10 bg-slate-900/90 backdrop-blur-xl p-5 shadow-2xl flex flex-col text-slate-100 ${className}`}>
+    <div className={`rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 flex flex-col text-zinc-100 ${className}`}>
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-800">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          <div className="p-2.5 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/20">
             <Layers className="w-5 h-5" />
           </div>
           <div>
             <h3 className="text-base font-bold text-white flex items-center gap-2">
               System Architecture Whiteboard
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30">
                 CANVAS
               </span>
             </h3>
-            <p className="text-xs text-slate-400">Design distributed topologies and analyze fault tolerance live</p>
+            <p className="text-xs text-zinc-400">Design distributed topologies and analyze fault tolerance live</p>
           </div>
         </div>
 
         {/* Preset Selector & Action Buttons */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-800 border border-white/5 text-xs">
-            <span className="text-slate-400 px-2 font-medium">Preset:</span>
+          <div className="flex items-center gap-1.5 p-1 rounded-lg bg-zinc-950 border border-zinc-800 text-xs">
+            <span className="text-zinc-400 px-2 font-medium">Preset:</span>
             <button
               type="button"
               onClick={() => loadPreset('tinyurl')}
-              className="px-2.5 py-1 rounded-lg hover:bg-white/10 text-slate-200 transition-colors"
+              className="px-2.5 py-1 rounded-md hover:bg-zinc-800 text-zinc-200 transition-colors"
             >
               TinyURL
             </button>
             <button
               type="button"
               onClick={() => loadPreset('uber')}
-              className="px-2.5 py-1 rounded-lg hover:bg-white/10 text-slate-200 transition-colors"
+              className="px-2.5 py-1 rounded-md hover:bg-zinc-800 text-zinc-200 transition-colors"
             >
               Uber Dispatch
             </button>
@@ -170,7 +170,7 @@ export default function SystemDesignCanvas({
             type="button"
             onClick={handleRunEvaluation}
             disabled={isEvaluating}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-orange-500 hover:bg-orange-400 text-zinc-950 transition-all disabled:opacity-50"
           >
             <Play className={`w-3.5 h-3.5 ${isEvaluating ? 'animate-spin' : ''}`} />
             {isEvaluating ? 'Evaluating...' : 'Analyze Architecture'}
@@ -179,9 +179,9 @@ export default function SystemDesignCanvas({
       </div>
 
       {/* Palette Toolbar */}
-      <div className="flex flex-wrap items-center gap-2 py-3 border-b border-white/5">
-        <span className="text-xs font-semibold text-slate-400 mr-2 flex items-center gap-1">
-          <Plus className="w-3.5 h-3.5" /> Add Block:
+      <div className="flex flex-wrap items-center gap-2 py-3 border-b border-zinc-800/80">
+        <span className="text-xs font-semibold text-zinc-400 mr-2 flex items-center gap-1">
+          <Plus className="w-3.5 h-3.5 text-orange-400" /> Add Block:
         </span>
         {componentPalette.map((p) => {
           const Icon = p.icon;
@@ -190,9 +190,9 @@ export default function SystemDesignCanvas({
               key={p.type}
               type="button"
               onClick={() => handleAddNode(p)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-white/5 hover:border-indigo-500/30 text-xs transition-all"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-950/80 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 hover:border-orange-500/40 text-xs transition-all"
             >
-              <Icon className="w-3.5 h-3.5 text-indigo-400" />
+              <Icon className="w-3.5 h-3.5 text-orange-400" />
               <span>{p.label}</span>
             </button>
           );
@@ -200,12 +200,12 @@ export default function SystemDesignCanvas({
       </div>
 
       {/* Main Canvas Area */}
-      <div className="relative w-full h-[400px] bg-slate-950/80 rounded-2xl border border-white/5 mt-4 overflow-hidden shadow-inner p-4">
+      <div className="relative w-full h-[400px] bg-zinc-950 rounded-xl border border-zinc-800 mt-4 overflow-hidden shadow-inner p-4">
         {/* Canvas Grid Background pattern */}
         <div
-          className="absolute inset-0 opacity-15 pointer-events-none"
+          className="absolute inset-0 opacity-20 pointer-events-none"
           style={{
-            backgroundImage: 'radial-gradient(circle, #6366f1 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(circle, #fb923c 1px, transparent 1px)',
             backgroundSize: '24px 24px',
           }}
         />
@@ -223,7 +223,7 @@ export default function SystemDesignCanvas({
                   y1={src.y + 35}
                   x2={tgt.x + 60}
                   y2={tgt.y + 35}
-                  stroke="#6366f1"
+                  stroke="#ff5c00"
                   strokeWidth="2"
                   strokeDasharray={e.synchronous ? 'none' : '4 4'}
                   opacity="0.6"
@@ -253,14 +253,14 @@ export default function SystemDesignCanvas({
                 top: `${node.y}px`,
                 width: '140px',
               }}
-              className={`cursor-pointer rounded-2xl p-2.5 border transition-all select-none ${
+              className={`cursor-pointer rounded-xl p-2.5 border transition-all select-none ${
                 isSelected
-                  ? 'bg-indigo-600/30 border-indigo-400 shadow-lg shadow-indigo-500/20 ring-2 ring-indigo-400'
-                  : 'bg-slate-900 border-white/10 hover:border-white/20'
+                  ? 'bg-orange-500/20 border-orange-400 shadow-lg shadow-orange-500/15 ring-2 ring-orange-400/60'
+                  : 'bg-zinc-900 border-zinc-800 hover:border-zinc-600'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-indigo-300">
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-orange-300">
                   {node.instances}x
                 </span>
                 <button
@@ -269,19 +269,20 @@ export default function SystemDesignCanvas({
                     e.stopPropagation();
                     handleRemoveNode(node.id);
                   }}
-                  className="p-1 text-slate-500 hover:text-red-400 rounded transition-colors"
+                  aria-label="Remove node"
+                  className="p-1 text-zinc-500 hover:text-red-400 rounded transition-colors"
                 >
                   <Trash2 className="w-3 h-3" />
                 </button>
               </div>
               <h4 className="text-xs font-bold text-white truncate">{node.label}</h4>
-              <p className="text-[10px] text-slate-400 truncate">{node.technology}</p>
+              <p className="text-[10px] text-zinc-400 truncate">{node.technology}</p>
             </div>
           );
         })}
 
         {nodes.length === 0 && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-500 text-xs">
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-zinc-500 text-xs">
             <Layers className="w-8 h-8 mb-2 opacity-50" />
             <span>Canvas is empty. Select components from the toolbar above to start designing.</span>
           </div>
@@ -290,15 +291,15 @@ export default function SystemDesignCanvas({
 
       {/* Evaluation Results Footer */}
       {evaluationResult && (
-        <div className="mt-4 p-4 rounded-2xl bg-slate-800/60 border border-white/10 space-y-3">
+        <div className="mt-4 p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-semibold text-slate-300">Scalability Rating:</span>
-              <span className="text-sm font-extrabold text-indigo-400">
+              <span className="text-xs font-semibold text-zinc-300">Scalability Rating:</span>
+              <span className="text-sm font-bold text-orange-400">
                 {evaluationResult.scalabilityScore}%
               </span>
-              <span className="text-xs font-semibold text-slate-300 ml-4">High Availability:</span>
-              <span className="text-sm font-extrabold text-emerald-400">
+              <span className="text-xs font-semibold text-zinc-300 ml-4">High Availability:</span>
+              <span className="text-sm font-bold text-emerald-400">
                 {evaluationResult.availabilityScore}%
               </span>
             </div>
@@ -325,10 +326,10 @@ export default function SystemDesignCanvas({
           )}
 
           {evaluationResult.recommendations.length > 0 && (
-            <div className="pt-2 border-t border-white/5 space-y-1">
+            <div className="pt-2 border-t border-zinc-800 space-y-1">
               {evaluationResult.recommendations.map((r, idx) => (
-                <div key={idx} className="flex items-center gap-2 text-xs text-slate-300">
-                  <CheckCircle className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                <div key={idx} className="flex items-center gap-2 text-xs text-zinc-300">
+                  <CheckCircle className="w-3.5 h-3.5 text-orange-400 shrink-0" />
                   <span>{r}</span>
                 </div>
               ))}
