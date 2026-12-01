@@ -52,6 +52,7 @@ describe('RegisterPage - Email Verification & Explicit Login Flow', () => {
     expect(screen.getByRole('button', { name: /send code/i })).toBeTruthy();
     expect(screen.getByPlaceholderText(/enter 6-digit code/i)).toBeTruthy();
     expect(screen.getByPlaceholderText(/••••••••/i)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /auto-fill demo profile/i })).toBeNull();
   });
 
   it('validates email format before sending verification code', async () => {

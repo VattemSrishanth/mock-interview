@@ -289,54 +289,32 @@ export default function RegisterPage() {
 
           <div className="flex items-center justify-between mb-4">
             <span className="text-[11px] uppercase tracking-wider font-mono text-slate-500 font-semibold">Candidate Credentials</span>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  deleteSessionCookie(REG_DRAFT_KEY);
-                  try { localStorage.removeItem(REG_DRAFT_KEY); } catch {}
-                  setFormData({
-                    name: '',
-                    email: '',
-                    password: '',
-                    verificationCode: '',
-                    targetRole: 'Frontend Developer',
-                    experience: 'Fresher',
-                    careerGoal: 'Secure a full-time software engineering role',
-                    skills: ['React', 'JavaScript']
-                  });
-                  setCodeSent(false);
-                  setCodeStatus('');
-                  setCodeError('');
-                  setError('');
-                }}
-                className="text-[11px] font-medium text-slate-400 hover:text-white flex items-center gap-1 transition"
-                title="Reset all registration fields and clear session draft"
-              >
-                <RotateCcw className="w-3 h-3" />
-                <span>Clear Form</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setFormData({
-                    name: 'Alex Chen',
-                    email: 'alex.chen@gmail.com',
-                    password: 'Password123!',
-                    verificationCode: '',
-                    targetRole: 'Full Stack Developer',
-                    experience: 'Fresher',
-                    careerGoal: 'Secure a high-impact engineering role at top tech firms',
-                    skills: ['React', 'JavaScript', 'Java', 'Spring Boot', 'SQL']
-                  });
-                }}
-                className="text-[11px] font-medium text-brand-400 hover:text-brand-300 flex items-center gap-1 transition"
-                title="Pre-populate realistic candidate data"
-              >
-                <Sparkles className="w-3 h-3" />
-                <span>Auto-fill Demo Profile</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                deleteSessionCookie(REG_DRAFT_KEY);
+                try { localStorage.removeItem(REG_DRAFT_KEY); } catch {}
+                setFormData({
+                  name: '',
+                  email: '',
+                  password: '',
+                  verificationCode: '',
+                  targetRole: 'Frontend Developer',
+                  experience: 'Fresher',
+                  careerGoal: 'Secure a full-time software engineering role',
+                  skills: ['React', 'JavaScript']
+                });
+                setCodeSent(false);
+                setCodeStatus('');
+                setCodeError('');
+                setError('');
+              }}
+              className="text-[11px] font-medium text-slate-400 hover:text-white flex items-center gap-1 transition"
+              title="Reset all registration fields and clear session draft"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>Clear Form</span>
+            </button>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
