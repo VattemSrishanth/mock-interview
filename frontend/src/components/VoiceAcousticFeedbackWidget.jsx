@@ -45,22 +45,22 @@ export default function VoiceAcousticFeedbackWidget({
 
   return (
     <div
-      className={`rounded-2xl border border-white/10 bg-slate-900/90 backdrop-blur-xl p-4 shadow-xl transition-all duration-300 text-slate-100 ${className}`}
+      className={`rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 text-zinc-100 ${className}`}
     >
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-white/10">
+      <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          <div className="p-2 rounded-lg bg-orange-500/10 text-orange-400 border border-orange-500/20">
             <Activity className="w-4 h-4 animate-pulse" />
           </div>
           <div>
             <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              Acoustic & Voice Cadence HUD
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              Acoustic &amp; Voice Cadence HUD
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                 LIVE
               </span>
             </h3>
-            <p className="text-[11px] text-slate-400">Real-time speech velocity & pitch inflection analysis</p>
+            <p className="text-[11px] text-zinc-400">Real-time speech velocity &amp; pitch inflection analysis</p>
           </div>
         </div>
 
@@ -68,18 +68,19 @@ export default function VoiceAcousticFeedbackWidget({
           <div
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
               isMicActive
-                ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
-                : 'bg-slate-800 text-slate-400 border-white/5'
+                ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                : 'bg-zinc-950 text-zinc-400 border-zinc-800'
             }`}
           >
-            {isMicActive ? <Mic className="w-3 h-3 text-emerald-400" /> : <MicOff className="w-3 h-3 text-slate-500" />}
+            {isMicActive ? <Mic className="w-3 h-3 text-emerald-400" /> : <MicOff className="w-3 h-3 text-zinc-500" />}
             {isMicActive ? 'Listening' : 'Muted'}
           </div>
 
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="p-1 rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors"
+            aria-label={isExpanded ? 'Collapse cadence HUD' : 'Expand cadence HUD'}
+            className="p-1.5 rounded-lg hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors"
             title={isExpanded ? 'Collapse' : 'Expand'}
           >
             {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -94,7 +95,7 @@ export default function VoiceAcousticFeedbackWidget({
             {/* Speedometer Gauge Card */}
             <div className={`p-3 rounded-xl border ${pacingBg} transition-all`}>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-medium text-slate-300 flex items-center gap-1.5">
+                <span className="text-[11px] font-medium text-zinc-300 flex items-center gap-1.5">
                   <Gauge className="w-3.5 h-3.5" /> Speech Cadence
                 </span>
                 <span className={`text-[11px] font-bold uppercase tracking-wider ${pacingColor}`}>
@@ -104,20 +105,20 @@ export default function VoiceAcousticFeedbackWidget({
 
               <div className="flex items-baseline justify-between">
                 <div>
-                  <span className="text-2xl font-extrabold tracking-tight text-white">{wpm}</span>
-                  <span className="text-xs text-slate-400 ml-1">WPM</span>
+                  <span className="text-2xl font-bold tracking-tight text-white">{wpm}</span>
+                  <span className="text-xs text-zinc-400 ml-1">WPM</span>
                 </div>
-                <div className="text-[10px] text-slate-400">Target: 130–165 WPM</div>
+                <div className="text-[10px] text-zinc-400">Target: 130–165 WPM</div>
               </div>
 
               {/* Progress Bar Gauge */}
-              <div className="w-full bg-slate-800/80 rounded-full h-2 mt-2.5 overflow-hidden p-0.5 border border-white/5">
+              <div className="w-full bg-zinc-950 rounded-full h-2 mt-2.5 overflow-hidden p-0.5 border border-zinc-800">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
                     wpm < 100
                       ? 'bg-amber-400'
                       : wpm <= 165
-                      ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
+                      ? 'bg-emerald-500'
                       : 'bg-red-400'
                   }`}
                   style={{ width: `${meterPct}%` }}
@@ -126,22 +127,22 @@ export default function VoiceAcousticFeedbackWidget({
             </div>
 
             {/* Pitch & Stability Card */}
-            <div className="p-3 rounded-xl border border-white/10 bg-slate-800/50">
+            <div className="p-3 rounded-xl border border-zinc-800 bg-zinc-950/70">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-medium text-slate-300 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-400" /> Pitch & Tone Inflection
+                <span className="text-[11px] font-medium text-zinc-300 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-orange-400" /> Pitch &amp; Tone Inflection
                 </span>
-                <span className="text-[11px] font-semibold text-indigo-300 px-2 py-0.5 rounded-md bg-indigo-500/10 border border-indigo-500/20">
+                <span className="text-[11px] font-mono font-semibold text-orange-300 px-2 py-0.5 rounded-md bg-orange-500/10 border border-orange-500/20">
                   {voiceSteadiness}
                 </span>
               </div>
 
               <div className="flex items-baseline justify-between">
                 <div>
-                  <span className="text-2xl font-extrabold text-white">{pitchHz > 0 ? pitchHz : '--'}</span>
-                  <span className="text-xs text-slate-400 ml-1">Hz</span>
+                  <span className="text-2xl font-bold text-white">{pitchHz > 0 ? pitchHz : '--'}</span>
+                  <span className="text-xs text-zinc-400 ml-1">Hz</span>
                 </div>
-                <div className="text-[11px] font-medium text-slate-300">
+                <div className="text-[11px] font-medium text-zinc-300">
                   Stability: <span className="text-emerald-400 font-bold">{stabilityScore}%</span>
                 </div>
               </div>
@@ -151,7 +152,7 @@ export default function VoiceAcousticFeedbackWidget({
                 {[60, 85, 45, 95, 70, 80, 50, 90, 75, 88].map((val, idx) => (
                   <div
                     key={idx}
-                    className="flex-1 rounded-full bg-indigo-500/40 transition-all duration-200"
+                    className="flex-1 rounded-full bg-orange-500/45 transition-all duration-200"
                     style={{
                       height: isMicActive ? `${(val * (pitchHz > 0 ? 1 : 0.2)) / 10}%` : '20%',
                     }}
@@ -162,9 +163,9 @@ export default function VoiceAcousticFeedbackWidget({
           </div>
 
           {/* Filler Word Tracker */}
-          <div className="p-3 rounded-xl border border-white/5 bg-slate-800/30">
+          <div className="p-3 rounded-xl border border-zinc-800 bg-zinc-950/60">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-medium text-slate-300 flex items-center gap-1.5">
+              <span className="text-[11px] font-medium text-zinc-300 flex items-center gap-1.5">
                 <AlertCircle className="w-3.5 h-3.5 text-amber-400" /> Verbal Filler Crutches
               </span>
               <span
@@ -193,7 +194,7 @@ export default function VoiceAcousticFeedbackWidget({
                 ))}
               </div>
             ) : (
-              <p className="text-[11px] text-slate-400 italic">
+              <p className="text-[11px] text-zinc-400 italic">
                 Clean speech pattern detected. No frequent "um", "uh", or "like" fillers detected.
               </p>
             )}
