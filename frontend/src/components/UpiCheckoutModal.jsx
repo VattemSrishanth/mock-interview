@@ -254,7 +254,7 @@ export default function UpiCheckoutModal() {
 
               {/* Trust Footer */}
               <p className="mt-4 text-center text-[11px] text-zinc-500">
-                🔒 Cryptographically signed via HMAC-SHA256 • Immediate activation upon bank acknowledgement
+                Verified payment settlement • Immediate activation upon bank acknowledgement
               </p>
             </>
           )}

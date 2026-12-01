@@ -367,7 +367,7 @@ export default function PricingPlansModal() {
           <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-zinc-800/80 pt-3.5 text-xs text-zinc-400">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-emerald-400" />
-              <span>256-bit HMAC-SHA256 verified UPI settlement • Instant credit unlock</span>
+              <span>Secured UPI settlement • Instant credit unlock</span>
             </div>
 
             <div className="flex items-center gap-2.5">

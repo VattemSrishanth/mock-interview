@@ -139,7 +139,7 @@ export default function CertificateVerificationPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 p-4 rounded-xl border border-zinc-800 bg-zinc-950/80">
             <div className="space-y-1.5 flex-1 min-w-0">
               <span className="font-mono text-[10px] text-zinc-500 uppercase font-semibold block">
-                Certificate Fingerprint (SHA-256 Hash)
+                Certificate Verification Fingerprint
               </span>
               <code className="text-[11px] font-mono text-orange-400/90 break-all block bg-zinc-900/90 p-2 rounded border border-zinc-800">
                 {cert.signatureHash || 'SIG-VALIDATED'}
