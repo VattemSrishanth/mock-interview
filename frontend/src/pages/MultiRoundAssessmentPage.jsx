@@ -244,29 +244,31 @@ export default function MultiRoundAssessmentPage() {
   const heuristics = detectComplexityHeuristics(code);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-6 lg:p-8 space-y-6">
+    <div className="mx-auto max-w-7xl px-4 py-7 sm:px-7 sm:py-10 space-y-6">
       {/* Page Title & Company Picker */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-800 pb-6">
         <div>
-          <h1 className="text-2xl font-black tracking-tight text-white flex items-center gap-2.5">
-            <Building2 className="w-7 h-7 text-indigo-400" />
-            <span>Virtual Multi-Round Assessment Center</span>
+          <p className="font-mono text-[11px] uppercase tracking-wider flex items-center gap-2 text-orange-400">
+            <Building2 className="w-3.5 h-3.5" /> Assessment Center / Multi-Round Drive
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white mt-2">
+            Virtual Multi-Round Assessment Center
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-sm text-zinc-400 mt-1.5 max-w-2xl">
             Simulate realistic 4-round technical recruitment drives with automated cutoff benchmarking and corporate offers.
           </p>
         </div>
 
         {/* Company Selector */}
-        <div className="flex items-center space-x-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800">
-          <span className="text-xs text-slate-400 pl-2">Target Enterprise:</span>
+        <div className="flex items-center gap-2 bg-zinc-900 p-1.5 rounded-xl border border-zinc-800">
+          <span className="text-xs text-zinc-400 pl-2">Target Enterprise:</span>
           <select
             value={selectedCompany.name}
             onChange={(e) => {
               const comp = TARGET_COMPANIES.find((c) => c.name === e.target.value);
               if (comp) setSelectedCompany(comp);
             }}
-            className="bg-slate-800 border-none text-xs text-slate-100 font-semibold rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-indigo-500"
+            className="bg-zinc-950 border border-zinc-700 text-xs text-zinc-100 font-semibold rounded-lg px-3 py-1.5 focus:outline-none focus:border-orange-500"
           >
             {TARGET_COMPANIES.map((c) => (
               <option key={c.name} value={c.name}>
@@ -291,7 +293,7 @@ export default function MultiRoundAssessmentPage() {
 
       {/* Offer Banner Trigger (if unlocked) */}
       {status === 'OFFER_EXTENDED' && (
-        <div className="p-4 bg-emerald-950/40 border border-emerald-500/40 rounded-2xl flex items-center justify-between shadow-lg">
+        <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
             <span className="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl">
               <Award className="w-6 h-6" />
@@ -303,7 +305,7 @@ export default function MultiRoundAssessmentPage() {
           </div>
           <button
             onClick={() => setOfferModalOpen(true)}
-            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl shadow-md transition flex items-center space-x-1.5"
+            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition flex items-center space-x-1.5"
           >
             <span>View Offer Letter</span>
             <ArrowRight className="w-4 h-4" />
@@ -315,9 +317,9 @@ export default function MultiRoundAssessmentPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: Problem Details (5 Cols) */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <span className="text-xs font-mono text-indigo-400 font-bold uppercase tracking-wider">
+          <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5">
+            <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+              <span className="text-xs font-mono text-orange-400 font-bold uppercase tracking-wider">
                 Stage {currentRoundIndex + 1} of 4
               </span>
               <button
@@ -329,18 +331,18 @@ export default function MultiRoundAssessmentPage() {
               </button>
             </div>
 
-            <h3 className="text-base font-bold text-slate-100 mt-3">{currentProblem.title}</h3>
-            <p className="text-xs text-slate-300 mt-2 leading-relaxed whitespace-pre-line">
+            <h3 className="text-base font-bold text-white mt-3">{currentProblem.title}</h3>
+            <p className="text-xs text-zinc-300 mt-2 leading-relaxed whitespace-pre-line">
               {currentProblem.description}
             </p>
 
             {/* Constraints */}
-            <div className="mt-4 pt-3 border-t border-slate-800">
-              <h4 className="text-[11px] uppercase font-mono text-slate-400 font-semibold mb-2">Technical Constraints</h4>
-              <ul className="space-y-1 text-xs text-slate-300">
+            <div className="mt-4 pt-3 border-t border-zinc-800">
+              <h4 className="text-[11px] uppercase font-mono text-zinc-400 font-semibold mb-2">Technical Constraints</h4>
+              <ul className="space-y-1 text-xs text-zinc-300">
                 {currentProblem.constraints.map((c, i) => (
                   <li key={i} className="flex items-center space-x-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-400 shrink-0" />
                     <span>{c}</span>
                   </li>
                 ))}
@@ -348,10 +350,10 @@ export default function MultiRoundAssessmentPage() {
             </div>
 
             {/* Heuristics Linter Feedback */}
-            <div className="mt-4 p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs">
-              <div className="flex items-center justify-between font-mono text-[11px] text-slate-400 mb-1">
+            <div className="mt-4 p-3 bg-zinc-950 rounded-xl border border-zinc-800 text-xs">
+              <div className="flex items-center justify-between font-mono text-[11px] text-zinc-400 mb-1">
                 <span>Estimated Time: <strong className="text-emerald-400">{heuristics.estimatedTime}</strong></span>
-                <span>Space: <strong className="text-indigo-400">{heuristics.estimatedSpace}</strong></span>
+                <span>Space: <strong className="text-orange-400">{heuristics.estimatedSpace}</strong></span>
               </div>
               {heuristics.warnings.map((w, idx) => (
                 <div key={idx} className="mt-1.5 flex items-start space-x-1.5 text-amber-400 text-[10px]">
@@ -365,16 +367,16 @@ export default function MultiRoundAssessmentPage() {
 
         {/* Right Column: Code Editor & Test Case Benchmarks (7 Cols) */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-lg flex flex-col">
+          <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col">
             {/* Editor Toolbar */}
-            <div className="bg-slate-850 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+            <div className="bg-zinc-900 px-4 py-2.5 border-b border-zinc-800 flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <FileCode className="w-4 h-4 text-indigo-400" />
-                <span className="text-xs font-semibold text-slate-200">Solution Sandbox</span>
+                <FileCode className="w-4 h-4 text-orange-400" />
+                <span className="text-xs font-semibold text-zinc-200">Solution Sandbox</span>
                 <select
                   value={language}
                   onChange={(e) => handleLanguageChange(e.target.value)}
-                  className="bg-slate-800 text-xs text-slate-200 rounded-lg px-2.5 py-1 border border-slate-700"
+                  className="bg-zinc-950 text-xs text-zinc-200 rounded-lg px-2.5 py-1 border border-zinc-700 focus:outline-none focus:border-orange-500"
                 >
                   {SUPPORTED_LANGUAGES.map((l) => (
                     <option key={l.id} value={l.id}>{l.name}</option>
@@ -385,7 +387,7 @@ export default function MultiRoundAssessmentPage() {
               <div className="flex items-center space-x-2">
                 <button
                   onClick={() => handleLanguageChange(language)}
-                  className="p-1.5 text-slate-400 hover:text-slate-200 rounded-lg hover:bg-slate-800 transition"
+                  className="p-1.5 text-zinc-400 hover:text-zinc-200 rounded-lg hover:bg-zinc-800 transition"
                   title="Reset to starter snippet"
                 >
                   <RotateCcw className="w-4 h-4" />
@@ -393,9 +395,9 @@ export default function MultiRoundAssessmentPage() {
                 <button
                   onClick={handleRunCode}
                   disabled={executing}
-                  className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl flex items-center space-x-1.5 transition disabled:opacity-50"
+                  className="px-3.5 py-1.5 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white text-xs font-semibold rounded-lg flex items-center space-x-1.5 transition disabled:opacity-50"
                 >
-                  <Play className="w-3.5 h-3.5 fill-white" />
+                  <Play className="w-3.5 h-3.5 text-orange-400 fill-orange-400" />
                   <span>{executing ? 'Executing...' : 'Run Test Cases'}</span>
                 </button>
               </div>
@@ -407,7 +409,7 @@ export default function MultiRoundAssessmentPage() {
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 rows={14}
-                className="w-full bg-slate-950 text-slate-200 font-mono text-xs p-4 resize-none border-none focus:outline-none focus:ring-0 leading-relaxed"
+                className="w-full bg-zinc-950 text-zinc-200 font-mono text-xs p-4 resize-none border-none focus:outline-none focus:ring-0 leading-relaxed"
                 placeholder="// Write your algorithmic solution here..."
                 spellCheck="false"
               />
@@ -415,17 +417,17 @@ export default function MultiRoundAssessmentPage() {
 
             {/* Benchmark / Test Execution Results */}
             {executionResult && (
-              <div className="bg-slate-950/80 p-4 border-t border-slate-800 text-xs">
+              <div className="bg-zinc-950/90 p-4 border-t border-zinc-800 text-xs">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center space-x-2">
                     <Terminal className="w-4 h-4 text-emerald-400" />
-                    <span className="font-semibold text-slate-200">
+                    <span className="font-semibold text-zinc-200">
                       Test Suite Execution: {executionResult.passedCount} / {executionResult.totalCount} Passed
                     </span>
                   </div>
-                  <div className="text-[11px] font-mono text-slate-400 space-x-3">
+                  <div className="text-[11px] font-mono text-zinc-400 space-x-3">
                     <span>Runtime: <strong className="text-emerald-400">{executionResult.durationMs}ms</strong></span>
-                    <span>Memory: <strong className="text-indigo-400">{executionResult.memoryKb} KB</strong></span>
+                    <span>Memory: <strong className="text-orange-400">{executionResult.memoryKb} KB</strong></span>
                   </div>
                 </div>
 
@@ -435,8 +437,8 @@ export default function MultiRoundAssessmentPage() {
                       key={r.testCaseIndex}
                       className={`p-2.5 rounded-lg border text-[11px] font-mono flex items-center justify-between ${
                         r.passed
-                          ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-300'
-                          : 'bg-rose-950/20 border-rose-500/30 text-rose-300'
+                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                          : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
                       }`}
                     >
                       <div>
@@ -451,13 +453,13 @@ export default function MultiRoundAssessmentPage() {
             )}
 
             {/* Round Submission Footer */}
-            <div className="p-4 bg-slate-900 border-t border-slate-800 flex justify-between items-center">
-              <div className="text-xs text-slate-400">
+            <div className="p-4 bg-zinc-900 border-t border-zinc-800 flex justify-between items-center">
+              <div className="text-xs text-zinc-400">
                 Hint penalty deduction: <span className="font-mono text-rose-400">-{hintPenalty} pts</span>
               </div>
               <button
                 onClick={handleSubmitRound}
-                className="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-emerald-600/20 flex items-center space-x-2 transition"
+                className="px-5 py-2 bg-orange-500 hover:bg-orange-400 text-zinc-950 text-xs font-bold rounded-lg flex items-center space-x-2 transition"
               >
                 <span>Submit Round Solution</span>
                 <Send className="w-3.5 h-3.5" />
