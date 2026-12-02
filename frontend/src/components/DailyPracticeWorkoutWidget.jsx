@@ -58,12 +58,12 @@ export default function DailyPracticeWorkoutWidget() {
 
   if (loading) {
     return (
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 animate-pulse">
-        <div className="h-4 bg-slate-800 rounded w-1/3 mb-4"></div>
-        <div className="h-6 bg-slate-800 rounded w-3/4 mb-4"></div>
+      <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-6 animate-pulse">
+        <div className="h-4 bg-zinc-800 rounded w-1/3 mb-4"></div>
+        <div className="h-6 bg-zinc-800 rounded w-3/4 mb-4"></div>
         <div className="space-y-2">
-          <div className="h-10 bg-slate-800 rounded"></div>
-          <div className="h-10 bg-slate-800 rounded"></div>
+          <div className="h-10 bg-zinc-800 rounded"></div>
+          <div className="h-10 bg-zinc-800 rounded"></div>
         </div>
       </div>
     );
@@ -74,24 +74,24 @@ export default function DailyPracticeWorkoutWidget() {
   const userLevel = calculateUserLevel(streakData.totalXp);
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+    <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-6 relative overflow-hidden">
       {/* Top Banner: Streak & Level */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-800">
         <div className="flex items-center space-x-3">
           <div className="p-2.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-400 flex items-center gap-1.5">
             <Flame className="w-5 h-5 fill-amber-400" />
             <span className="font-bold font-mono text-sm">{streakData.currentStreak} Day Streak</span>
           </div>
-          <span className="text-xs text-slate-400 font-medium">
+          <span className="text-xs text-zinc-400 font-medium">
             Daily Engineering Habit
           </span>
         </div>
 
         <div className="flex items-center space-x-3 text-xs">
-          <div className="flex items-center space-x-1.5 text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+          <div className="flex items-center space-x-1.5 text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20">
             <Sparkles className="w-3.5 h-3.5" />
             <span className="font-semibold">{userLevel.title}</span>
-            <span className="text-slate-400 font-mono">({streakData.totalXp} XP)</span>
+            <span className="text-zinc-400 font-mono">({streakData.totalXp} XP)</span>
           </div>
         </div>
       </div>
@@ -102,7 +102,7 @@ export default function DailyPracticeWorkoutWidget() {
           <BookOpen className="w-3 h-3" />
           <span>{workout.dailyFocusTopic}</span>
         </div>
-        <h3 className="text-sm font-semibold text-slate-100 leading-snug">
+        <h3 className="text-sm font-semibold text-zinc-100 leading-snug">
           {workout.rapidConceptQuestion}
         </h3>
       </div>
@@ -110,14 +110,14 @@ export default function DailyPracticeWorkoutWidget() {
       {/* Options List */}
       <div className="mt-4 space-y-2.5">
         {workout.conceptOptions.map((opt, idx) => {
-          let btnStyle = 'border-slate-800 hover:border-slate-700 bg-slate-950/40 text-slate-300';
+          let btnStyle = 'border-zinc-800 hover:border-orange-500/40 bg-zinc-950/70 text-zinc-300';
           if (isAnswered) {
             if (idx === workout.correctOptionIndex) {
-              btnStyle = 'border-emerald-500 bg-emerald-950/30 text-emerald-200 ring-1 ring-emerald-500/40';
+              btnStyle = 'border-emerald-500 bg-emerald-500/10 text-emerald-200 ring-1 ring-emerald-500/40';
             } else if (idx === selectedOption) {
-              btnStyle = 'border-rose-500 bg-rose-950/30 text-rose-200 ring-1 ring-rose-500/40';
+              btnStyle = 'border-rose-500 bg-rose-500/10 text-rose-200 ring-1 ring-rose-500/40';
             } else {
-              btnStyle = 'border-slate-800/40 bg-slate-950/20 text-slate-500';
+              btnStyle = 'border-zinc-800/50 bg-zinc-950/30 text-zinc-500';
             }
           }
 
@@ -128,7 +128,7 @@ export default function DailyPracticeWorkoutWidget() {
               onClick={() => handleSelectOption(idx)}
               className={`w-full text-left p-3 rounded-xl border text-xs transition-all flex items-start space-x-2.5 ${btnStyle}`}
             >
-              <span className="font-mono font-semibold text-slate-400 shrink-0">
+              <span className="font-mono font-semibold text-zinc-400 shrink-0">
                 {String.fromCharCode(65 + idx)}.
               </span>
               <span className="flex-1 leading-relaxed">{opt}</span>
@@ -147,14 +147,14 @@ export default function DailyPracticeWorkoutWidget() {
       {isAnswered && (
         <div className={`mt-4 p-3.5 rounded-xl border text-xs ${
           isCorrect
-            ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-300'
-            : 'bg-amber-950/20 border-amber-500/30 text-amber-300'
+            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+            : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
         }`}>
           <div className="flex items-center space-x-1.5 font-semibold mb-1">
             <Zap className="w-4 h-4 text-amber-400" />
             <span>{isCorrect ? '+50 XP Earned! Great architectural recall.' : 'Review Architectural Takeaway:'}</span>
           </div>
-          <p className="text-slate-300 leading-relaxed text-[11px]">
+          <p className="text-zinc-300 leading-relaxed text-[11px]">
             {workout.conceptExplanation}
           </p>
         </div>
@@ -162,25 +162,25 @@ export default function DailyPracticeWorkoutWidget() {
 
       {/* Collapsible Quick Code Prompt */}
       {workout.quickCodePrompt && (
-        <div className="mt-4 pt-3 border-t border-slate-800">
+        <div className="mt-4 pt-3 border-t border-zinc-800">
           <button
             onClick={() => setShowCodePrompt(!showCodePrompt)}
-            className="flex items-center justify-between w-full text-xs text-slate-400 hover:text-slate-200 transition"
+            className="flex items-center justify-between w-full text-xs text-zinc-400 hover:text-zinc-200 transition"
           >
             <span className="flex items-center space-x-1.5">
-              <Code2 className="w-4 h-4 text-indigo-400" />
+              <Code2 className="w-4 h-4 text-orange-400" />
               <span className="font-medium">Optional 5-Minute Micro Coding Exercise</span>
             </span>
             {showCodePrompt ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
 
           {showCodePrompt && (
-            <div className="mt-3 bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-2">
-              <p className="font-medium text-slate-200">{workout.quickCodePrompt}</p>
-              <pre className="font-mono text-[11px] text-emerald-400 bg-slate-900 p-2.5 rounded-lg border border-slate-800 overflow-x-auto">
+            <div className="mt-3 bg-zinc-950 p-3 rounded-xl border border-zinc-800 text-xs text-zinc-300 space-y-2">
+              <p className="font-medium text-zinc-200">{workout.quickCodePrompt}</p>
+              <pre className="font-mono text-[11px] text-emerald-400 bg-zinc-900 p-2.5 rounded-lg border border-zinc-800 overflow-x-auto">
                 {workout.codeStarterSnippet}
               </pre>
-              <div className="text-[10px] text-slate-400 font-mono">
+              <div className="text-[10px] text-zinc-400 font-mono">
                 Target Complexity: {workout.targetExpectedComplexity}
               </div>
             </div>
