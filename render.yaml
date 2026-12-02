@@ -36,6 +36,8 @@ services:
     name: intervai-frontend
     runtime: static
     rootDir: frontend
+    # Temporarily hold automatic frontend deployments until resumed
+    autoDeployTrigger: off
     buildCommand: npm install && npm run build
     staticPublishPath: ./dist
     envVars:
