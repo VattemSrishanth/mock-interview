@@ -200,12 +200,12 @@ export default function InterviewResultPage({ onOpenCoach }) {
       <section className="mt-4 rounded-md border border-zinc-800 bg-zinc-900/50 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
           <div>
-            <p className={`${mono} text-indigo-400 flex items-center gap-1.5`}>
-              <Activity size={12} /> Communication & Speech Telemetry
+            <p className={`${mono} text-orange-400 flex items-center gap-1.5`}>
+              <Activity size={12} /> Communication &amp; Speech Telemetry
             </p>
-            <h2 className="mt-1 text-lg font-medium text-white">Delivery Pacing & Articulation Breakdown</h2>
+            <h2 className="mt-1 text-lg font-medium text-white">Delivery Pacing &amp; Articulation Breakdown</h2>
           </div>
-          <span className={`${mono} px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20`}>
+          <span className={`${mono} px-2.5 py-1 rounded bg-orange-500/10 text-orange-300 border border-orange-500/20`}>
             {sessionTelemetry.totalWords} Total Words Analyzed
           </span>
         </div>
@@ -213,7 +213,7 @@ export default function InterviewResultPage({ onOpenCoach }) {
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="rounded border border-zinc-800 bg-zinc-950/60 p-3.5 space-y-1">
             <span className={`${mono} text-zinc-500 flex items-center gap-1`}>
-              <Gauge size={12} className="text-indigo-400" /> Average Pacing
+              <Gauge size={12} className="text-orange-400" /> Average Pacing
             </span>
             <div className="font-mono text-2xl font-bold text-white">
               {sessionTelemetry.wordsPerMinute} <span className="text-xs text-zinc-500 font-normal">WPM</span>
@@ -233,7 +233,7 @@ export default function InterviewResultPage({ onOpenCoach }) {
 
           <div className="rounded border border-zinc-800 bg-zinc-950/60 p-3.5 space-y-1">
             <span className={`${mono} text-zinc-500 flex items-center gap-1`}>
-              <Sparkles size={12} className="text-cyan-400" /> Delivery Time
+              <Sparkles size={12} className="text-orange-400" /> Delivery Time
             </span>
             <div className="font-mono text-2xl font-bold text-white">
               {sessionTelemetry.durationSeconds} <span className="text-xs text-zinc-500 font-normal">seconds</span>
@@ -258,11 +258,11 @@ export default function InterviewResultPage({ onOpenCoach }) {
         )}
 
         {sessionTelemetry.tips?.length > 0 && (
-          <div className="rounded border border-indigo-500/20 bg-indigo-950/20 p-3 space-y-1">
-            <p className={`${mono} text-indigo-300 font-semibold mb-1`}>Communication Coach Observations</p>
+          <div className="rounded border border-orange-500/20 bg-orange-500/10 p-3 space-y-1">
+            <p className={`${mono} text-orange-300 font-semibold mb-1`}>Communication Coach Observations</p>
             {sessionTelemetry.tips.map((tip, idx) => (
-              <p key={idx} className="text-xs text-indigo-200 leading-relaxed flex items-start gap-1.5">
-                <span className="text-indigo-400 font-bold">•</span>
+              <p key={idx} className="text-xs text-zinc-200 leading-relaxed flex items-start gap-1.5">
+                <span className="text-orange-400 font-bold">•</span>
                 <span>{tip}</span>
               </p>
             ))}
