@@ -16,7 +16,7 @@ export default function RecruiterPlacementRecommendation({ result }) {
     if (score >= 70) {
       return {
         decision: 'HIRE / RECOMMEND',
-        badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30',
+        badgeColor: 'bg-orange-500/10 text-orange-400 border-orange-500/30',
         summary: 'Clear conceptual grasp and solid problem-solving composure. Minor opportunities exist in articulating system scale trade-offs.',
         readinessLevel: 'Competitive Engineering Candidate'
       };
@@ -86,7 +86,7 @@ export default function RecruiterPlacementRecommendation({ result }) {
       {/* 7-Day Action Plan */}
       <div className="space-y-3">
         <div className="flex items-center gap-2 text-xs font-semibold text-zinc-200 print:text-zinc-900">
-          <Calendar size={14} className="text-indigo-400" />
+          <Calendar size={14} className="text-orange-400" />
           <span>Recommended 7-Day Placement Acceleration Roadmap</span>
         </div>
 

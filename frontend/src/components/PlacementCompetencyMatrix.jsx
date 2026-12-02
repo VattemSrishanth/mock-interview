@@ -67,10 +67,10 @@ export default function PlacementCompetencyMatrix({ result }) {
               <Radar 
                 name="Campus Benchmark" 
                 dataKey="target" 
-                stroke="#6366f1" 
+                stroke="#a1a1aa" 
                 strokeDasharray="4 4"
-                fill="#6366f1" 
-                fillOpacity={0.05} 
+                fill="#a1a1aa" 
+                fillOpacity={0.06} 
                 strokeWidth={1.5} 
               />
               {/* Candidate live score */}
@@ -86,7 +86,7 @@ export default function PlacementCompetencyMatrix({ result }) {
           </ResponsiveContainer>
           <div className="absolute bottom-2 right-3 flex items-center gap-3 text-[10px] font-mono text-zinc-500 print:text-zinc-600">
             <span className="flex items-center gap-1"><span className="w-2.5 h-0.5 bg-orange-500 inline-block"></span> Candidate</span>
-            <span className="flex items-center gap-1"><span className="w-2.5 h-0.5 bg-indigo-500 inline-block border-t border-dashed"></span> Benchmark</span>
+            <span className="flex items-center gap-1"><span className="w-2.5 h-0.5 bg-zinc-400 inline-block border-t border-dashed"></span> Benchmark</span>
           </div>
         </div>
 

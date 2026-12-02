@@ -14,11 +14,11 @@ export default function PeerBenchmarkCard({ result }) {
     <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 space-y-4 print:border-zinc-300 print:bg-white print-break-inside-avoid">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3 print:border-zinc-300">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+          <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400">
             <Users size={16} />
           </div>
           <div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-indigo-400 block">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-orange-400 block">
               Peer Cohort Analytics
             </span>
             <h3 className="text-sm font-semibold text-white print:text-zinc-950">
