@@ -546,8 +546,8 @@ export default function LiveInterviewPage() {
   if (loading) {
     return (
       <div className="min-h-[80vh] flex flex-col items-center justify-center gap-4">
-        <div className="w-12 h-12 rounded-full border-4 border-brand-500/20 border-t-brand-400 animate-spin" />
-        <p className="text-slate-400 text-sm animate-pulse">Connecting to live AI interview room...</p>
+        <div className="w-12 h-12 rounded-full border-4 border-orange-500/20 border-t-orange-400 animate-spin" />
+        <p className="text-zinc-400 text-sm animate-pulse">Connecting to live AI interview room...</p>
       </div>
     );
   }
@@ -557,17 +557,17 @@ export default function LiveInterviewPage() {
       <div className="max-w-md mx-auto px-4 py-16 text-center space-y-4">
         <AlertCircle className="w-10 h-10 text-red-400 mx-auto" />
         <h2 className="text-lg font-bold text-white">Session Unavailable</h2>
-        <p className="text-xs text-slate-400">{error || 'Interview session missing.'}</p>
+        <p className="text-xs text-zinc-400">{error || 'Interview session missing.'}</p>
         <div className="flex items-center justify-center gap-2">
           <button
             onClick={() => { setInterview(null); setLoading(true); setLoadAttempt((attempt) => attempt + 1); }}
-            className="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-slate-950 text-xs font-semibold"
+            className="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-zinc-950 text-xs font-semibold"
           >
             Retry Loading
           </button>
           <button
             onClick={() => navigate('/dashboard')}
-            className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white text-xs font-semibold"
+            className="px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-white text-xs font-semibold"
           >
             Return to Dashboard
           </button>
@@ -583,21 +583,21 @@ export default function LiveInterviewPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       
       {/* Live Header Bar */}
-      <div className="p-4 rounded-2xl bg-[#0d1322] border border-white/10 flex flex-wrap items-center justify-between gap-4">
+      <div className="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded border border-zinc-700 bg-zinc-900 p-0.5">
-            <div className="w-full h-full bg-[#111827] rounded-[10px] flex items-center justify-center">
-              <Bot className="w-5 h-5 text-brand-400" />
+            <div className="w-full h-full bg-zinc-950 rounded-[10px] flex items-center justify-center">
+              <Bot className="w-5 h-5 text-orange-400" />
             </div>
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-bold text-white">{interview.jobRole}</span>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-slate-300 font-mono">
+              <span className="text-[10px] px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-300 font-mono">
                 {interview.interviewType}
               </span>
             </div>
-            <div className="text-[11px] text-slate-400">
+            <div className="text-[11px] text-zinc-400">
               Question {currentQuestionIndex + 1} of {totalQuestions}
             </div>
           </div>
@@ -605,11 +605,11 @@ export default function LiveInterviewPage() {
 
         {/* Center Progress Bar */}
         <div className="hidden md:flex flex-col items-center w-48">
-          <div className="flex justify-between w-full text-[10px] text-slate-400 mb-1">
+          <div className="flex justify-between w-full text-[10px] text-zinc-400 mb-1">
             <span>Session Progress</span>
-            <span className="text-brand-400 font-mono">{progressPercent}%</span>
+            <span className="text-orange-400 font-mono">{progressPercent}%</span>
           </div>
-          <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
             <div
               className="h-full origin-left bg-orange-500 transition-transform duration-300"
               style={{ width: '100%', transform: `scaleX(${progressPercent / 100})` }}
@@ -639,7 +639,7 @@ export default function LiveInterviewPage() {
                 navigate('/dashboard');
               }
             }}
-            className="p-2 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition"
+            className="p-2 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition"
             title="Exit Session"
           >
             <LogOut className="w-4 h-4" />
@@ -652,30 +652,30 @@ export default function LiveInterviewPage() {
         
         {/* Left Column: AI Interviewer & Question Display (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="p-6 rounded-2xl bg-[#0d1322] border border-white/10 space-y-5">
+          <div className="p-6 rounded-2xl bg-zinc-900/70 border border-zinc-800 space-y-5">
             
             {/* AI Avatar & Audio Visualizer */}
-            <div className="text-center space-y-3 pb-4 border-b border-white/5">
+            <div className="text-center space-y-3 pb-4 border-b border-zinc-800">
               <div className="relative inline-block">
                 <div className={`w-20 h-20 rounded-2xl p-1 bg-gradient-to-tr ${
                   isAiSpeaking 
-                    ? 'from-orange-500 via-brand-400 to-zinc-700 animate-pulse'
-                    : 'from-slate-700 to-slate-800'
+                    ? 'from-orange-500 via-amber-400 to-zinc-700 animate-pulse'
+                    : 'from-zinc-700 to-zinc-800'
                 } mx-auto transition-colors duration-300`}>
-                  <div className="w-full h-full bg-[#111827] rounded-[14px] flex items-center justify-center text-3xl">
+                  <div className="w-full h-full bg-zinc-950 rounded-[14px] flex items-center justify-center text-3xl">
                     {selectedPersona?.avatar ? (
                       <span className={isAiSpeaking ? 'scale-110 transition-transform duration-200' : ''}>
                         {selectedPersona.avatar}
                       </span>
                     ) : (
-                      <Bot className={`w-10 h-10 ${isAiSpeaking ? 'text-brand-400 scale-105' : 'text-slate-400'} transition`} />
+                      <Bot className={`w-10 h-10 ${isAiSpeaking ? 'text-orange-400 scale-105' : 'text-zinc-400'} transition`} />
                     )}
                   </div>
                 </div>
                 {isAiSpeaking && (
                   <span className="absolute -bottom-1 -right-1 flex h-4 w-4">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-4 w-4 bg-brand-500"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-4 w-4 bg-orange-500"></span>
                   </span>
                 )}
               </div>
@@ -683,9 +683,9 @@ export default function LiveInterviewPage() {
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center justify-center gap-1.5">
                   <span>{selectedPersona?.name || 'Interview facilitator'}</span>
-                  <span className="text-[11px] font-normal text-slate-400">({selectedPersona?.title || 'AI Lead'})</span>
+                  <span className="text-[11px] font-normal text-zinc-400">({selectedPersona?.title || 'AI Lead'})</span>
                 </h3>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-zinc-400">
                   {isAiSpeaking ? `Narrating with ${selectedPersona?.name}'s voice...` : isEvaluating ? 'Evaluating your answer...' : `${selectedPersona?.accent || 'Natural AI'} · Ready`}
                 </p>
               </div>
@@ -701,9 +701,9 @@ export default function LiveInterviewPage() {
                     if (isAiSpeaking) stopSpeaking();
                     else if (currentQuestion) speakQuestion(currentQuestion.questionText);
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#151f33] hover:bg-white/10 text-slate-300 hover:text-white text-xs font-medium border border-white/5 flex items-center gap-1.5 transition"
+                  className="px-3 py-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-zinc-300 hover:text-white text-xs font-medium border border-zinc-800 flex items-center gap-1.5 transition"
                 >
-                  {isAiSpeaking ? <VolumeX className="w-3.5 h-3.5 text-rose-400" /> : <Volume2 className="w-3.5 h-3.5 text-brand-400" />}
+                  {isAiSpeaking ? <VolumeX className="w-3.5 h-3.5 text-rose-400" /> : <Volume2 className="w-3.5 h-3.5 text-orange-400" />}
                   <span>{isAiSpeaking ? 'Stop Audio' : 'Speak Question'}</span>
                 </button>
 
@@ -712,8 +712,8 @@ export default function LiveInterviewPage() {
                   onClick={() => setAutoNarrate(!autoNarrate)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
                     autoNarrate
-                      ? 'bg-brand-500/10 border-brand-500/30 text-brand-400'
-                      : 'bg-[#151f33] border-white/5 text-slate-400'
+                      ? 'bg-orange-500/10 border-orange-500/30 text-orange-400'
+                      : 'bg-zinc-950 border-zinc-800 text-zinc-400'
                   }`}
                 >
                   Auto-voice: {autoNarrate ? 'ON' : 'OFF'}
@@ -721,8 +721,8 @@ export default function LiveInterviewPage() {
               </div>
 
               {/* Interviewer Persona Selector */}
-              <div className="pt-3 border-t border-white/5 w-full text-left">
-                <div className="text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-1.5 text-center">
+              <div className="pt-3 border-t border-zinc-800 w-full text-left">
+                <div className="text-[10px] uppercase font-bold tracking-wider text-zinc-400 mb-1.5 text-center">
                   Interviewer Persona
                 </div>
                 <InterviewerPersonaSelector
@@ -743,10 +743,10 @@ export default function LiveInterviewPage() {
             {/* Question Details */}
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-brand-400 font-semibold uppercase tracking-wider text-[10px]">
+                <span className="text-orange-400 font-semibold uppercase tracking-wider text-[10px]">
                   Topic: {currentQuestion?.targetSkill || currentQuestion?.category || 'Core Competency'}
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-slate-400 border border-white/10 font-mono">
+                <span className="text-[10px] px-2 py-0.5 rounded bg-zinc-950 text-zinc-400 border border-zinc-800 font-mono">
                   {currentQuestion?.difficulty || interview.difficulty}
                 </span>
               </div>
@@ -799,14 +799,14 @@ export default function LiveInterviewPage() {
           </section>
           
           {/* Live Code Execution Sandbox (Monaco + Piston) */}
-          <div className="rounded-2xl border border-indigo-500/30 bg-[#0d1322] overflow-hidden shadow-lg transition-all">
+          <div className="rounded-2xl border border-orange-500/30 bg-zinc-900/70 overflow-hidden shadow-lg transition-all">
             <button
               type="button"
               onClick={() => setShowCodeSandbox(!showCodeSandbox)}
-              className="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.03] transition-colors"
+              className="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-zinc-900 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                <div className="w-8 h-8 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400">
                   <Code2 className="w-4 h-4" />
                 </div>
                 <div>
@@ -817,19 +817,19 @@ export default function LiveInterviewPage() {
                       High-Speed Live Sandbox
                     </span>
                   </h4>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-zinc-400">
                     Write, compile, and run code in Python, JavaScript, TypeScript, and Java with sub-second execution
                   </p>
                 </div>
               </div>
-              <div className="text-xs text-indigo-400 font-semibold flex items-center gap-1.5 bg-indigo-500/10 hover:bg-indigo-500/20 px-3 py-1.5 rounded-lg border border-indigo-500/20 transition">
+              <div className="text-xs text-orange-400 font-semibold flex items-center gap-1.5 bg-orange-500/10 hover:bg-orange-500/20 px-3 py-1.5 rounded-lg border border-orange-500/20 transition">
                 <span>{showCodeSandbox ? 'Collapse Sandbox' : 'Open Code Sandbox'}</span>
                 {showCodeSandbox ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </div>
             </button>
 
             {showCodeSandbox && (
-              <div className="p-4 border-t border-indigo-500/20 bg-slate-950/70">
+              <div className="p-4 border-t border-orange-500/20 bg-zinc-950/70">
                 <CodeExecutionSandbox
                   currentQuestion={currentQuestion}
                   onInsertIntoAnswer={handleInsertCodeIntoAnswer}
@@ -839,9 +839,9 @@ export default function LiveInterviewPage() {
           </div>
 
           {/* Answer Text Area Card */}
-          <div className="p-6 rounded-2xl bg-[#0d1322] border border-white/10 space-y-4">
+          <div className="p-6 rounded-2xl bg-zinc-900/70 border border-zinc-800 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+              <h3 className="text-xs font-bold text-zinc-400 uppercase tracking-wider flex items-center gap-2">
                 <span>Your Answer Formulation</span>
                 {isRecording && (
                   <span className="flex items-center gap-1 text-[11px] text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20 font-mono animate-pulse">
@@ -883,7 +883,7 @@ export default function LiveInterviewPage() {
                   }
                 }}
                 placeholder="Type your response here. Use the microphone to add a separate speech transcript. Tip: Structure your answer clearly with concrete examples."
-                className="w-full bg-[#151f33] border border-white/10 rounded-xl p-4 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition resize-none leading-relaxed"
+                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-orange-500 transition resize-none leading-relaxed"
               />
               <div className="absolute right-3 bottom-3 text-[11px] text-zinc-500 font-mono flex items-center gap-2">
                 <span className="hidden sm:inline opacity-75">
@@ -900,19 +900,19 @@ export default function LiveInterviewPage() {
             </div>
 
             {(speechStatus || spokenAnswer || interimTranscript) && (
-              <div className="rounded-xl bg-black/20 border border-white/5 p-3 space-y-2" aria-live="polite">
-                {speechStatus && <p className="text-xs text-slate-400">{speechStatus}</p>}
+              <div className="rounded-xl bg-zinc-950/60 border border-zinc-800 p-3 space-y-2" aria-live="polite">
+                {speechStatus && <p className="text-xs text-zinc-400">{speechStatus}</p>}
                 {spokenAnswer && (
-                  <p className="text-xs text-slate-300 whitespace-pre-wrap">
+                  <p className="text-xs text-zinc-300 whitespace-pre-wrap">
                     <span className="text-orange-300 font-semibold">Recognized speech: </span>{spokenAnswer}
                   </p>
                 )}
                 {interimTranscript && (
-                  <p className="text-xs text-slate-500 italic">Hearing: {interimTranscript}</p>
+                  <p className="text-xs text-zinc-500 italic">Hearing: {interimTranscript}</p>
                 )}
                 {answerText && spokenAnswer && typedAnswer && (
-                  <p className="text-xs text-slate-400 whitespace-pre-wrap border-t border-white/5 pt-2">
-                    <span className="text-slate-300 font-semibold">Combined answer preview: </span>{answerText}
+                  <p className="text-xs text-zinc-400 whitespace-pre-wrap border-t border-zinc-800 pt-2">
+                    <span className="text-zinc-300 font-semibold">Combined answer preview: </span>{answerText}
                   </p>
                 )}
               </div>
@@ -932,11 +932,11 @@ export default function LiveInterviewPage() {
                   type="button"
                   onClick={clearAnswerParts}
                   disabled={!answerText || isEvaluating || isRecording}
-                  className="text-xs text-slate-400 hover:text-white disabled:opacity-30 transition px-2 py-1"
+                  className="text-xs text-zinc-400 hover:text-white disabled:opacity-30 transition px-2 py-1"
                 >
                   Clear input
                 </button>
-                <span className="text-slate-600">&bull;</span>
+                <span className="text-zinc-600">&bull;</span>
                 <button
                   type="button"
                   onClick={handleSkipQuestion}
@@ -951,7 +951,7 @@ export default function LiveInterviewPage() {
                 type="button"
                 onClick={handleSubmitAnswer}
                 disabled={!answerText.trim() || isEvaluating}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 disabled:opacity-40 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-brand-500/25 transition active:scale-98"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 disabled:opacity-40 text-zinc-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition active:scale-98"
               >
                 {isEvaluating ? (
                   <>
@@ -980,13 +980,13 @@ export default function LiveInterviewPage() {
 
             return (
               <div className="p-6 rounded-xl bg-zinc-900 border border-zinc-800 space-y-5 fade-enter">
-                <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
                   <div className="flex items-center gap-2">
-                    <Award className="w-5 h-5 text-brand-400" />
+                    <Award className="w-5 h-5 text-orange-400" />
                     <span className="text-sm font-bold text-white">{isProviderEvaluation ? 'AI Provider Evaluation' : 'Practice Guidance'}</span>
                   </div>
                   {isProviderEvaluation && evalScore != null
-                    ? <div className="text-lg font-extrabold text-brand-400 bg-brand-500/10 px-3 py-1 rounded-xl border border-brand-500/20">{evalScore} / 100</div>
+                    ? <div className="text-lg font-extrabold text-orange-400 bg-orange-500/10 px-3 py-1 rounded-xl border border-orange-500/20">{evalScore} / 100</div>
                     : <span className="text-xs text-amber-300">No quality score generated</span>}
                 </div>
 
@@ -994,24 +994,24 @@ export default function LiveInterviewPage() {
 
                 {/* Dimensional Metrics */}
                 {isProviderEvaluation && <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-center text-xs">
-                  <div className="p-2.5 rounded-lg bg-black/30 border border-white/5">
-                    <div className="text-[10px] text-slate-400">Technical Knowledge</div>
+                  <div className="p-2.5 rounded-lg bg-zinc-950/60 border border-zinc-800">
+                    <div className="text-[10px] text-zinc-400">Technical Knowledge</div>
                     <div className="text-sm font-bold text-white mt-1">{feedbackObj.technicalKnowledge}%</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-black/30 border border-white/5">
-                    <div className="text-[10px] text-slate-400">Communication</div>
+                  <div className="p-2.5 rounded-lg bg-zinc-950/60 border border-zinc-800">
+                    <div className="text-[10px] text-zinc-400">Communication</div>
                     <div className="text-sm font-bold text-zinc-300 mt-1">{feedbackObj.communication}%</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-black/30 border border-white/5">
-                    <div className="text-[10px] text-slate-400">Relevance</div>
+                  <div className="p-2.5 rounded-lg bg-zinc-950/60 border border-zinc-800">
+                    <div className="text-[10px] text-zinc-400">Relevance</div>
                     <div className="text-sm font-bold text-cyan-300 mt-1">{feedbackObj.relevance}%</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-black/30 border border-white/5">
-                    <div className="text-[10px] text-slate-400">Clarity</div>
-                    <div className="text-sm font-bold text-brand-400 mt-1">{feedbackObj.clarity}%</div>
+                  <div className="p-2.5 rounded-lg bg-zinc-950/60 border border-zinc-800">
+                    <div className="text-[10px] text-zinc-400">Clarity</div>
+                    <div className="text-sm font-bold text-orange-400 mt-1">{feedbackObj.clarity}%</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-black/30 border border-white/5">
-                    <div className="text-[10px] text-slate-400">Confidence</div>
+                  <div className="p-2.5 rounded-lg bg-zinc-950/60 border border-zinc-800">
+                    <div className="text-[10px] text-zinc-400">Confidence</div>
                     <div className="text-sm font-bold text-amber-300 mt-1">{feedbackObj.confidence}%</div>
                   </div>
                 </div>}
@@ -1052,9 +1052,9 @@ export default function LiveInterviewPage() {
                   )}
 
                   {modelAnswer && (
-                    <div className="p-3 rounded-xl bg-slate-900/80 border border-white/10 text-slate-300 space-y-1">
+                    <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 text-zinc-300 space-y-1">
                       <span className="font-semibold text-white">Ideal Model Answer Concept:</span>
-                      <p className="italic text-slate-400">{modelAnswer}</p>
+                      <p className="italic text-zinc-400">{modelAnswer}</p>
                     </div>
                   )}
                 </div>
@@ -1086,11 +1086,11 @@ export default function LiveInterviewPage() {
                         </button>
                       </div>
 
-                      <div className="p-3.5 rounded-lg bg-black/50 border border-white/5 text-xs text-white leading-relaxed">
+                      <div className="p-3.5 rounded-lg bg-zinc-950/70 border border-zinc-800 text-xs text-white leading-relaxed">
                         <p className="font-semibold text-amber-300 mb-1 flex items-center gap-1.5">
                           <span>Interviewer challenges:</span>
                         </p>
-                        <p className="italic text-slate-200">"{followUpQ}"</p>
+                        <p className="italic text-zinc-200">"{followUpQ}"</p>
                       </div>
 
                       {/* If follow-up answered or already evaluated */}
@@ -1128,10 +1128,10 @@ export default function LiveInterviewPage() {
                               }
                             }}
                             placeholder="Defend your architectural choices or address the follow-up scenario here..."
-                            className="w-full bg-[#151f33] border border-white/10 rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition resize-none leading-relaxed font-mono"
+                            className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 transition resize-none leading-relaxed font-mono"
                           />
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] text-slate-500 font-mono">
+                            <span className="text-[10px] text-zinc-500 font-mono">
                               {typedFollowUp.trim().split(/\s+/).filter(Boolean).length} words &bull; Ctrl+Enter to submit
                             </span>
                             <div className="flex items-center gap-2">
@@ -1139,7 +1139,7 @@ export default function LiveInterviewPage() {
                                 type="button"
                                 onClick={handleSubmitFollowUp}
                                 disabled={!typedFollowUp.trim() || isEvaluatingFollowUp}
-                                className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition shadow-lg shadow-amber-500/20"
+                                className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-zinc-950 font-bold text-xs flex items-center gap-1.5 transition shadow-lg shadow-amber-500/20"
                               >
                                 {isEvaluatingFollowUp ? (
                                   <>
@@ -1166,7 +1166,7 @@ export default function LiveInterviewPage() {
                   <button
                     type="button"
                     onClick={handleNextQuestion}
-                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-brand-500/25 transition active:scale-98"
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-zinc-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition active:scale-98"
                   >
                     <span>
                       {currentQuestionIndex + 1 < totalQuestions ? 'Next Question' : 'Finish & View Comprehensive Scorecard'}
