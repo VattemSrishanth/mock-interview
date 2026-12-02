@@ -25,11 +25,11 @@ import {
 const SkillChart = React.memo(function SkillChart({ data }) {
   return <ResponsiveContainer width="100%" height="100%">
     <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-      <CartesianGrid strokeDasharray="3 3" stroke="#1f293d" vertical={false} />
-      <XAxis dataKey="skill" stroke="#64748b" fontSize={11} tickLine={false} />
-      <YAxis stroke="#64748b" domain={[0, 100]} fontSize={11} tickLine={false} />
-      <Tooltip contentStyle={{ backgroundColor: '#0d1322', borderColor: '#1f293d', borderRadius: '8px', color: '#fff', fontSize: '12px' }} />
-      <Bar dataKey="score" fill="#a855f7" radius={[6, 6, 0, 0]} />
+      <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
+      <XAxis dataKey="skill" stroke="#71717a" fontSize={11} tickLine={false} />
+      <YAxis stroke="#71717a" domain={[0, 100]} fontSize={11} tickLine={false} />
+      <Tooltip contentStyle={{ backgroundColor: '#09090b', borderColor: '#27272a', borderRadius: '8px', color: '#fff', fontSize: '12px' }} />
+      <Bar dataKey="score" fill="#fb923c" radius={[6, 6, 0, 0]} />
     </BarChart>
   </ResponsiveContainer>;
 });
@@ -37,12 +37,12 @@ const SkillChart = React.memo(function SkillChart({ data }) {
 const TrendChart = React.memo(function TrendChart({ data }) {
   return <ResponsiveContainer width="100%" height="100%">
     <AreaChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-      <defs><linearGradient id="scoreGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#6366f1" stopOpacity={0.4} /><stop offset="95%" stopColor="#6366f1" stopOpacity={0} /></linearGradient></defs>
-      <CartesianGrid strokeDasharray="3 3" stroke="#1f293d" vertical={false} />
-      <XAxis dataKey="session" stroke="#64748b" fontSize={11} tickLine={false} />
-      <YAxis stroke="#64748b" domain={[40, 100]} fontSize={11} tickLine={false} />
-      <Tooltip contentStyle={{ backgroundColor: '#0d1322', borderColor: '#1f293d', borderRadius: '8px', color: '#fff', fontSize: '12px' }} />
-      <Area type="monotone" dataKey="score" stroke="#6366f1" strokeWidth={2.5} fillOpacity={1} fill="url(#scoreGrad)" />
+      <defs><linearGradient id="scoreGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#ff5c00" stopOpacity={0.35} /><stop offset="95%" stopColor="#ff5c00" stopOpacity={0} /></linearGradient></defs>
+      <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
+      <XAxis dataKey="session" stroke="#71717a" fontSize={11} tickLine={false} />
+      <YAxis stroke="#71717a" domain={[40, 100]} fontSize={11} tickLine={false} />
+      <Tooltip contentStyle={{ backgroundColor: '#09090b', borderColor: '#27272a', borderRadius: '8px', color: '#fff', fontSize: '12px' }} />
+      <Area type="monotone" dataKey="score" stroke="#ff5c00" strokeWidth={2.5} fillOpacity={1} fill="url(#scoreGrad)" />
     </AreaChart>
   </ResponsiveContainer>;
 });
@@ -132,22 +132,24 @@ export default function AnalyticsPage() {
   if (loading) {
     return (
       <div className="min-h-[80vh] flex flex-col items-center justify-center gap-4">
-        <div className="w-10 h-10 rounded-full border-2 border-brand-500/20 border-t-brand-400 animate-spin" />
-        <p className="text-slate-400 text-sm animate-pulse">Calculating performance metrics...</p>
+        <div className="w-10 h-10 rounded-full border-2 border-orange-500/20 border-t-orange-400 animate-spin" />
+        <p className="text-zinc-400 text-sm animate-pulse">Calculating performance metrics...</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Title */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-zinc-800 pb-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
-            <BarChart3 className="w-7 h-7 text-brand-400" />
-            Performance & Readiness Analytics
+          <p className="font-mono text-[11px] uppercase tracking-wider flex items-center gap-2 text-orange-400 mb-2">
+            <BarChart3 className="w-3.5 h-3.5" /> Performance Telemetry / Analytics
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+            Performance &amp; Readiness Analytics
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-zinc-400 mt-1">
             In-depth skill proficiency, score trajectory, and hiring bar benchmarks
           </p>
         </div>
@@ -156,17 +158,17 @@ export default function AnalyticsPage() {
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0d1322] px-3 py-2 text-xs font-semibold text-slate-300 hover:border-white/25 hover:text-white transition"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-300 hover:border-zinc-600 hover:text-white transition"
             >
-              <Download className="w-3.5 h-3.5 text-brand-400" />
+              <Download className="w-3.5 h-3.5 text-orange-400" />
               Export JSON
             </button>
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0d1322] px-3 py-2 text-xs font-semibold text-slate-300 hover:border-white/25 hover:text-white transition"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-300 hover:border-zinc-600 hover:text-white transition"
             >
-              <Download className="w-3.5 h-3.5 text-indigo-400" />
+              <Download className="w-3.5 h-3.5 text-amber-400" />
               Export CSV
             </button>
           </div>
@@ -174,18 +176,18 @@ export default function AnalyticsPage() {
       </div>
 
       {completedInterviews === 0 ? (
-        <div className="p-10 rounded-2xl bg-[#0d1322] border border-white/10 text-center space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 text-brand-400 flex items-center justify-center mx-auto">
+        <div className="p-10 rounded-2xl bg-zinc-900/70 border border-zinc-800 text-center space-y-4">
+          <div className="w-14 h-14 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center mx-auto">
             <BarChart3 className="w-7 h-7" />
           </div>
           <h2 className="text-lg font-bold text-white">No Completed Mock Interviews Yet</h2>
-          <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-zinc-400 max-w-md mx-auto">
             Complete a mock interview to see available provider-backed scores across five dimensions, skill charts, and progress over time.
           </p>
           <div className="pt-2">
             <Link
               to="/create"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-slate-950 font-bold text-xs shadow-lg shadow-brand-500/20 transition active:scale-95"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 font-bold text-xs transition active:scale-95"
             >
               <PlayCircle className="w-4 h-4" /> Start First Mock Simulation
             </Link>
@@ -195,32 +197,32 @@ export default function AnalyticsPage() {
         <>
           {/* Top Metric Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-[#0d1322] border border-white/5">
-              <div className="text-xs text-slate-400 mb-1">Average Score</div>
-              <div className="text-3xl font-black text-brand-400">{avgScore}%</div>
+            <div className="p-5 rounded-2xl bg-zinc-900/70 border border-zinc-800">
+              <div className="text-xs text-zinc-400 mb-1">Average Score</div>
+              <div className="text-3xl font-bold text-orange-400">{avgScore}%</div>
               <div className="text-[11px] text-emerald-400 mt-1">
                 {avgScore >= 80 ? 'Tier 1 Strong Hire' : 'Solid progress'}
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#0d1322] border border-white/5">
-              <div className="text-xs text-slate-400 mb-1">Total Evaluated Questions</div>
-              <div className="text-3xl font-black text-white">{totalQuestions}</div>
-              <div className="text-[11px] text-indigo-400 mt-1">Evaluated across rubrics</div>
+            <div className="p-5 rounded-2xl bg-zinc-900/70 border border-zinc-800">
+              <div className="text-xs text-zinc-400 mb-1">Total Evaluated Questions</div>
+              <div className="text-3xl font-bold text-white">{totalQuestions}</div>
+              <div className="text-[11px] text-orange-400 mt-1">Evaluated across rubrics</div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#0d1322] border border-white/5">
-              <div className="text-xs text-slate-400 mb-1">Completed Interviews</div>
-              <div className="text-3xl font-black text-white">{completedInterviews}</div>
-              <div className="text-[11px] text-slate-400 mt-1">Simulations recorded</div>
+            <div className="p-5 rounded-2xl bg-zinc-900/70 border border-zinc-800">
+              <div className="text-xs text-zinc-400 mb-1">Completed Interviews</div>
+              <div className="text-3xl font-bold text-white">{completedInterviews}</div>
+              <div className="text-[11px] text-zinc-400 mt-1">Simulations recorded</div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#0d1322] border border-white/5">
-              <div className="text-xs text-slate-400 mb-1">Current Readiness Index</div>
-              <div className="text-3xl font-black text-indigo-400">
+            <div className="p-5 rounded-2xl bg-zinc-900/70 border border-zinc-800">
+              <div className="text-xs text-zinc-400 mb-1">Current Readiness Index</div>
+              <div className="text-3xl font-bold text-amber-400">
                 {readinessLabel}
               </div>
-              <div className="text-[11px] text-slate-400 mt-1">Product Tech Company Bar</div>
+              <div className="text-[11px] text-zinc-400 mt-1">Product Tech Company Bar</div>
             </div>
           </div>
 
@@ -228,13 +230,13 @@ export default function AnalyticsPage() {
       <div className="grid lg:grid-cols-2 gap-6">
         
         {/* Skill Proficiency Bar Chart */}
-        <div className="p-6 rounded-2xl bg-[#0d1322] border border-white/5 space-y-4">
+        <div className="p-6 rounded-2xl bg-zinc-900/70 border border-zinc-800 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-sm font-bold text-white">Skill Proficiency Scores</h3>
-              <p className="text-[11px] text-slate-400">Evaluated average score by technical area</p>
+              <p className="text-[11px] text-zinc-400">Evaluated average score by technical area</p>
             </div>
-            <Zap className="w-4 h-4 text-brand-400" />
+            <Zap className="w-4 h-4 text-orange-400" />
           </div>
 
           <div className="h-64 w-full pt-4">
@@ -243,13 +245,13 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Progression Over Time Area Chart */}
-        <div className="p-6 rounded-2xl bg-[#0d1322] border border-white/5 space-y-4">
+        <div className="p-6 rounded-2xl bg-zinc-900/70 border border-zinc-800 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-sm font-bold text-white">Score Trajectory Progression</h3>
-              <p className="text-[11px] text-slate-400">Score improvement across chronological sessions</p>
+              <p className="text-[11px] text-zinc-400">Score improvement across chronological sessions</p>
             </div>
-            <TrendingUp className="w-4 h-4 text-indigo-400" />
+            <TrendingUp className="w-4 h-4 text-orange-400" />
           </div>
 
           <div className="h-64 w-full pt-4">
@@ -261,14 +263,14 @@ export default function AnalyticsPage() {
 
       {/* Strengths & Focus Areas Matrix */}
       <div className="grid md:grid-cols-2 gap-6">
-        <div className="p-6 rounded-2xl bg-[#0d1322] border border-emerald-500/20 space-y-3">
+        <div className="p-6 rounded-2xl bg-zinc-900/70 border border-emerald-500/20 space-y-3">
           <h3 className="text-sm font-bold text-white flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             Top Validated Strengths
           </h3>
-          <div className="space-y-2 text-xs text-slate-300">
+          <div className="space-y-2 text-xs text-zinc-300">
             {topStrengths.map((s, i) => (
-              <div key={i} className="flex items-center gap-2 p-2 rounded-lg bg-emerald-500/5 border border-emerald-500/10">
+              <div key={i} className="flex items-center gap-2 p-2.5 rounded-lg bg-emerald-500/5 border border-emerald-500/15">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                 <span>{s}</span>
               </div>
@@ -276,14 +278,14 @@ export default function AnalyticsPage() {
           </div>
         </div>
 
-        <div className="p-6 rounded-2xl bg-[#0d1322] border border-amber-500/20 space-y-3">
+        <div className="p-6 rounded-2xl bg-zinc-900/70 border border-amber-500/20 space-y-3">
           <h3 className="text-sm font-bold text-white flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-amber-400" />
             Priority Focus Areas
           </h3>
-          <div className="space-y-2 text-xs text-slate-300">
+          <div className="space-y-2 text-xs text-zinc-300">
             {weakestAreas.map((w, i) => (
-              <div key={i} className="flex items-center gap-2 p-2 rounded-lg bg-amber-500/5 border border-amber-500/10">
+              <div key={i} className="flex items-center gap-2 p-2.5 rounded-lg bg-amber-500/5 border border-amber-500/15">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
                 <span>{w}</span>
               </div>
