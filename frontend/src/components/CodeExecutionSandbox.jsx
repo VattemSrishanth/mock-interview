@@ -631,11 +631,11 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
   };
 
   return (
-    <div className="bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl flex flex-col transition-all">
+    <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col transition-all">
       {/* Top Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-slate-950/80 border-b border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-zinc-950 border-b border-zinc-800">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 text-indigo-400 font-semibold text-sm">
+          <div className="flex items-center gap-2 text-orange-400 font-semibold text-sm">
             <Code2 className="w-4 h-4" />
             <span>Interactive Code Sandbox</span>
           </div>
@@ -643,7 +643,7 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
           <select
             value={language}
             onChange={(e) => handleLanguageChange(e.target.value)}
-            className="bg-slate-800 text-slate-200 text-xs font-medium rounded-lg px-2.5 py-1.5 border border-slate-700 focus:outline-none focus:border-indigo-500"
+            className="bg-zinc-900 text-zinc-200 text-xs font-medium rounded-lg px-2.5 py-1.5 border border-zinc-700 focus:outline-none focus:border-orange-500"
           >
             {LANGUAGES.map(lang => (
               <option key={lang.id} value={lang.id}>{lang.label}</option>
@@ -651,7 +651,7 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
           </select>
 
           {currentQuestion?.targetSkill && (
-            <span className="hidden md:inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+            <span className="hidden md:inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-orange-500/10 text-orange-300 border border-orange-500/20">
               Skill: {currentQuestion.targetSkill}
             </span>
           )}
@@ -663,9 +663,9 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
               type="button"
               onClick={handleLoadQuestionTemplate}
               title="Load question-tailored boilerplate code"
-              className="text-xs px-2.5 py-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/15 text-indigo-300 hover:bg-indigo-500/25 transition-colors flex items-center gap-1.5 font-medium"
+              className="text-xs px-2.5 py-1.5 rounded-lg border border-orange-500/35 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20 transition-colors flex items-center gap-1.5 font-medium"
             >
-              <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+              <Sparkles className="w-3.5 h-3.5 text-orange-400" />
               <span className="hidden sm:inline">Question Boilerplate</span>
             </button>
           )}
@@ -675,8 +675,8 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
             onClick={() => setShowStdin(!showStdin)}
             className={`text-xs px-2.5 py-1.5 rounded-lg border transition-colors flex items-center gap-1.5 font-medium ${
               showStdin 
-                ? 'bg-indigo-600/20 border-indigo-500 text-indigo-300' 
-                : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-800'
+                ? 'bg-orange-500/15 border-orange-500/50 text-orange-300' 
+                : 'bg-zinc-900 border-zinc-700 text-zinc-300 hover:bg-zinc-800'
             }`}
           >
             <Terminal className="w-3.5 h-3.5" />
@@ -687,7 +687,7 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
             type="button"
             onClick={handleReset}
             title="Reset code template"
-            className="text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors flex items-center gap-1.5 font-medium"
+            className="text-xs px-2.5 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors flex items-center gap-1.5 font-medium"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Reset</span>
@@ -697,7 +697,7 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
             type="button"
             onClick={handleCopyCode}
             title="Copy code"
-            className="text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors flex items-center gap-1.5 font-medium"
+            className="text-xs px-2.5 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors flex items-center gap-1.5 font-medium"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
             <span className="hidden sm:inline">{copied ? 'Copied' : 'Copy'}</span>
@@ -708,9 +708,9 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
               type="button"
               onClick={handleInsert}
               title="Insert into your interview response"
-              className="text-xs px-3 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 transition-colors flex items-center gap-1.5 font-semibold"
+              className="text-xs px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition-colors flex items-center gap-1.5 font-semibold"
             >
-              {inserted ? <Check className="w-3.5 h-3.5 text-cyan-400" /> : <CornerDownLeft className="w-3.5 h-3.5" />}
+              {inserted ? <Check className="w-3.5 h-3.5 text-amber-400" /> : <CornerDownLeft className="w-3.5 h-3.5" />}
               <span>{inserted ? 'Inserted!' : 'Insert in Answer'}</span>
             </button>
           )}
@@ -719,7 +719,7 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
             type="button"
             onClick={handleRunCode}
             disabled={isRunning}
-            className="text-xs px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center gap-1.5 shadow-lg shadow-emerald-900/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="text-xs px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center gap-1.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isRunning ? (
               <>
@@ -738,9 +738,9 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
 
       {/* Stdin Drawer (if opened) */}
       {showStdin && (
-        <div className="bg-slate-950 px-4 py-2.5 border-b border-slate-800/80 flex flex-col gap-1.5">
-          <div className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase flex items-center gap-1.5">
-            <Terminal className="w-3 h-3 text-indigo-400" />
+        <div className="bg-zinc-950 px-4 py-2.5 border-b border-zinc-800 flex flex-col gap-1.5">
+          <div className="text-[11px] font-semibold tracking-wider text-zinc-400 uppercase flex items-center gap-1.5">
+            <Terminal className="w-3 h-3 text-orange-400" />
             <span>Standard Input (stdin)</span>
           </div>
           <textarea
@@ -748,7 +748,7 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
             value={stdin}
             onChange={(e) => setStdin(e.target.value)}
             placeholder="Type any stdin input here (passed to your program during execution)..."
-            className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs font-mono text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
+            className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-xs font-mono text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-orange-500"
           />
         </div>
       )}
@@ -756,7 +756,7 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
       {/* Editor & Console Split View */}
       <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[350px]">
         {/* Left: Monaco Editor (7 cols) */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-slate-800 relative bg-[#1e1e1e]">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-zinc-800 relative bg-[#1e1e1e]">
           <Editor
             height="350px"
             language={currentLangMeta.monaco}
@@ -778,19 +778,19 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
         </div>
 
         {/* Right: Execution Terminal / Output Console (5 cols) */}
-        <div className="lg:col-span-5 bg-slate-950 flex flex-col h-[350px]">
+        <div className="lg:col-span-5 bg-zinc-950 flex flex-col h-[350px]">
           {/* Terminal Header */}
-          <div className="flex items-center justify-between px-3.5 py-2.5 bg-slate-900/90 border-b border-slate-800">
+          <div className="flex items-center justify-between px-3.5 py-2.5 bg-zinc-900 border-b border-zinc-800">
             <div className="flex items-center gap-2">
-              <Terminal className="w-3.5 h-3.5 text-slate-400" />
-              <span className="text-xs font-semibold text-slate-300">Terminal Output</span>
+              <Terminal className="w-3.5 h-3.5 text-zinc-400" />
+              <span className="text-xs font-semibold text-zinc-300">Terminal Output</span>
             </div>
 
             {result && (
               <div className="flex items-center gap-2 text-[11px]">
                 {result.executionTimeMs > 0 && (
-                  <span className="flex items-center gap-1 text-slate-400 font-mono">
-                    <Clock className="w-3 h-3 text-slate-500" />
+                  <span className="flex items-center gap-1 text-zinc-400 font-mono">
+                    <Clock className="w-3 h-3 text-zinc-500" />
                     {result.executionTimeMs}ms
                   </span>
                 )}
@@ -812,34 +812,34 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
           {/* Terminal Body */}
           <div className="flex-1 p-3.5 font-mono text-xs overflow-y-auto leading-relaxed select-text">
             {isRunning ? (
-              <div className="flex items-center gap-2 text-slate-400 h-full justify-center">
-                <Loader2 className="w-4 h-4 animate-spin text-indigo-400" />
+              <div className="flex items-center gap-2 text-zinc-400 h-full justify-center">
+                <Loader2 className="w-4 h-4 animate-spin text-orange-400" />
                 <span>Executing code in isolated high-speed compiler sandbox...</span>
               </div>
             ) : result ? (
               <div>
                 {result.output ? (
                   <pre className={`whitespace-pre-wrap ${
-                    result.status === 'SUCCESS' ? 'text-slate-200' : 'text-rose-300'
+                    result.status === 'SUCCESS' ? 'text-zinc-200' : 'text-rose-300'
                   }`}>
                     {result.output}
                   </pre>
                 ) : (
-                  <span className="text-slate-500 italic">Program completed with no console output.</span>
+                  <span className="text-zinc-500 italic">Program completed with no console output.</span>
                 )}
 
                 {result.exitCode !== null && result.exitCode !== undefined && (
-                  <div className="mt-3 pt-2 border-t border-slate-800/80 text-[10px] text-slate-500 flex items-center justify-between font-mono">
+                  <div className="mt-3 pt-2 border-t border-zinc-800 text-[10px] text-zinc-500 flex items-center justify-between font-mono">
                     <span>Exit code: {result.exitCode}</span>
                     {result.version && <span>Runtime: {result.language} {result.version}</span>}
                   </div>
                 )}
               </div>
             ) : (
-              <div className="text-slate-500 italic flex flex-col items-center justify-center h-full text-center px-4">
-                <Play className="w-6 h-6 text-slate-700 mb-2" />
+              <div className="text-zinc-500 italic flex flex-col items-center justify-center h-full text-center px-4">
+                <Play className="w-6 h-6 text-zinc-700 mb-2" />
                 <p>Click <strong className="text-emerald-400">Run Code</strong> to execute your solution live in the sandbox.</p>
-                <p className="text-[11px] text-slate-600 mt-1">Supports stdin, multi-language runtimes, and instant stdout/stderr reporting.</p>
+                <p className="text-[11px] text-zinc-600 mt-1">Supports stdin, multi-language runtimes, and instant stdout/stderr reporting.</p>
               </div>
             )}
           </div>
