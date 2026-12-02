@@ -86,9 +86,9 @@ export default function ModelAnswerComparisonModal({ isOpen, onClose, question, 
             </div>
 
             {/* Model Gold-Standard Answer */}
-            <div className="flex flex-col rounded-xl border border-indigo-500/30 bg-indigo-950/10 overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-3 border-b border-indigo-500/20 bg-indigo-950/30 text-xs">
-                <span className="font-semibold text-indigo-300 flex items-center gap-1.5">
+            <div className="flex flex-col rounded-xl border border-orange-500/30 bg-orange-500/[0.04] overflow-hidden">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-orange-500/20 bg-orange-500/10 text-xs">
+                <span className="font-semibold text-orange-300 flex items-center gap-1.5">
                   <CheckCircle2 size={14} className="text-emerald-400" /> Model Reference Answer
                 </span>
                 <button 

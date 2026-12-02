@@ -13,8 +13,8 @@ export default function ProtectedRoute({ children, requireAdmin = false }) {
         aria-live="polite"
         className="min-h-[70vh] flex flex-col items-center justify-center gap-4"
       >
-        <div className="w-12 h-12 rounded-full border-4 border-brand-500/20 border-t-brand-400 animate-spin"></div>
-        <p className="text-slate-400 text-sm animate-pulse">Authenticating your secure session...</p>
+        <div className="w-12 h-12 rounded-full border-4 border-orange-500/20 border-t-orange-400 animate-spin"></div>
+        <p className="text-zinc-400 text-sm animate-pulse">Authenticating your secure session...</p>
       </div>
     );
   }
