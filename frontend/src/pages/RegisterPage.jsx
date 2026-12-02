@@ -265,21 +265,21 @@ export default function RegisterPage() {
       <div className="w-full max-w-lg">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-500 to-indigo-600 p-0.5 shadow-lg shadow-brand-500/20 mb-4">
-            <div className="w-full h-full bg-[#0d1322] rounded-[14px] flex items-center justify-center">
-              <Bot className="w-6 h-6 text-brand-400" />
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 p-0.5 shadow-lg shadow-orange-500/20 mb-4">
+            <div className="w-full h-full bg-zinc-950 rounded-[14px] flex items-center justify-center">
+              <Bot className="w-6 h-6 text-orange-400" />
             </div>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
             Create Your Candidate Profile
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-2">
+          <p className="text-xs sm:text-sm text-zinc-400 mt-2">
             AI personalized mock interviews mapped to your target career path
           </p>
         </div>
 
         {/* Card */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#0d1322] border border-white/10 shadow-2xl">
+        <div className="p-6 sm:p-8 rounded-2xl bg-zinc-900/70 border border-zinc-800 shadow-2xl">
           {error && (
             <div className="mb-5 p-3 rounded-xl bg-red-500/10 border border-red-500/25 flex items-center gap-2 text-xs text-red-400">
               <AlertCircle className="w-4 h-4 shrink-0" />
@@ -288,7 +288,7 @@ export default function RegisterPage() {
           )}
 
           <div className="flex items-center justify-between mb-4">
-            <span className="text-[11px] uppercase tracking-wider font-mono text-slate-500 font-semibold">Candidate Credentials</span>
+            <span className="text-[11px] uppercase tracking-wider font-mono text-zinc-500 font-semibold">Candidate Credentials</span>
             <button
               type="button"
               onClick={() => {
@@ -309,7 +309,7 @@ export default function RegisterPage() {
                 setCodeError('');
                 setError('');
               }}
-              className="text-[11px] font-medium text-slate-400 hover:text-white flex items-center gap-1 transition"
+              className="text-[11px] font-medium text-zinc-400 hover:text-white flex items-center gap-1 transition"
               title="Reset all registration fields and clear session draft"
             >
               <RotateCcw className="w-3 h-3" />
@@ -319,9 +319,9 @@ export default function RegisterPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="reg-name" className="block text-xs font-semibold text-slate-300 mb-1.5">Full Name</label>
+              <label htmlFor="reg-name" className="block text-xs font-semibold text-zinc-300 mb-1.5">Full Name</label>
               <div className="relative">
-                <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <User className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   id="reg-name"
                   type="text"
@@ -329,19 +329,19 @@ export default function RegisterPage() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. Alex Chen"
-                  className="w-full bg-[#151f33] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-orange-500 transition"
                 />
               </div>
             </div>
 
             {/* Email Address & Verification Code Sender */}
             <div>
-              <label htmlFor="reg-email" className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label htmlFor="reg-email" className="block text-xs font-semibold text-zinc-300 mb-1.5">
                 Email Address
               </label>
               <div className="flex gap-2">
                 <div className="relative flex-1">
-                  <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     id="reg-email"
                     type="email"
@@ -354,17 +354,17 @@ export default function RegisterPage() {
                       setCodeError('');
                     }}
                     placeholder="alex@example.com"
-                    className="w-full bg-[#151f33] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-orange-500 transition"
                   />
                 </div>
                 <button
                   type="button"
                   disabled={sendingCode || codeCooldown > 0}
                   onClick={handleSendCode}
-                  className="px-3.5 py-2.5 rounded-xl bg-indigo-600/30 hover:bg-indigo-600/50 disabled:opacity-50 text-indigo-200 border border-indigo-500/40 text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition"
+                  className="px-3.5 py-2.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 disabled:opacity-50 text-orange-300 border border-orange-500/30 text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition"
                 >
                   {sendingCode ? (
-                    <div className="w-3.5 h-3.5 border-2 border-indigo-200 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-3.5 h-3.5 border-2 border-orange-300 border-t-transparent rounded-full animate-spin" />
                   ) : codeCooldown > 0 ? (
                     <>
                       <Clock className="w-3.5 h-3.5" />
@@ -380,7 +380,7 @@ export default function RegisterPage() {
               </div>
 
               {sendingCode && (
-                <p className="mt-1.5 text-[11px] text-indigo-300 flex items-center gap-1 animate-pulse">
+                <p className="mt-1.5 text-[11px] text-orange-300 flex items-center gap-1 animate-pulse">
                   <Sparkles className="w-3 h-3 shrink-0" />
                   <span>Connecting to authentication server (free tier cloud containers take ~30s to wake up)...</span>
                 </p>
@@ -416,11 +416,11 @@ export default function RegisterPage() {
 
             {/* 6-Digit Email Verification Code Input */}
             <div>
-              <label htmlFor="reg-code" className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label htmlFor="reg-code" className="block text-xs font-semibold text-zinc-300 mb-1.5">
                 6-Digit Email Verification Code
               </label>
               <div className="relative">
-                <KeyRound className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <KeyRound className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   id="reg-code"
                   type="text"
@@ -429,16 +429,16 @@ export default function RegisterPage() {
                   value={formData.verificationCode}
                   onChange={(e) => setFormData({ ...formData, verificationCode: e.target.value.replace(/\D/g, '') })}
                   placeholder="Enter 6-digit code"
-                  className="w-full bg-[#151f33] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 tracking-widest font-mono focus:outline-none focus:border-brand-500 transition"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-zinc-500 tracking-widest font-mono focus:outline-none focus:border-orange-500 transition"
                 />
               </div>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="reg-password" className="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+                <label htmlFor="reg-password" className="block text-xs font-semibold text-zinc-300 mb-1.5">Password</label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     id="reg-password"
                     type={showPassword ? 'text' : 'password'}
@@ -447,13 +447,13 @@ export default function RegisterPage() {
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     placeholder="••••••••"
-                    className="w-full bg-[#151f33] border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-10 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-orange-500 transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white transition"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -461,13 +461,13 @@ export default function RegisterPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">Target Role</label>
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Target Role</label>
                 <div className="relative">
-                  <Briefcase className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Briefcase className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <select
                     value={formData.targetRole}
                     onChange={(e) => setFormData({ ...formData, targetRole: e.target.value })}
-                    className="w-full bg-[#151f33] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500 transition appearance-none"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white focus:outline-none focus:border-orange-500 transition appearance-none"
                   >
                     <option value="Frontend Developer">Frontend Developer</option>
                     <option value="Backend Developer">Backend Developer</option>
@@ -481,13 +481,13 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Experience Level</label>
+              <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Experience Level</label>
               <div className="relative">
-                <GraduationCap className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <GraduationCap className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <select
                   value={formData.experience}
                   onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
-                  className="w-full bg-[#151f33] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500 transition appearance-none"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white focus:outline-none focus:border-orange-500 transition appearance-none"
                 >
                   <option value="Fresher">Fresher (0-1 yrs)</option>
                   <option value="Junior">Junior (1-2 yrs)</option>
@@ -499,10 +499,10 @@ export default function RegisterPage() {
 
             {/* Skills selection */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-2">
+              <label className="block text-xs font-semibold text-zinc-300 mb-2">
                 Primary Technical Skills (Click to toggle)
               </label>
-              <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1 bg-black/20 rounded-xl border border-white/5">
+              <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1 bg-zinc-950/60 rounded-xl border border-zinc-800">
                 {availableSkills.map((skill) => {
                   const selected = formData.skills.includes(skill);
                   return (
@@ -512,8 +512,8 @@ export default function RegisterPage() {
                       onClick={() => toggleSkill(skill)}
                       className={`px-2.5 py-1 rounded-lg text-xs font-medium transition flex items-center gap-1 ${
                         selected
-                          ? 'bg-brand-500 text-slate-950 shadow-sm'
-                          : 'bg-[#151f33] text-slate-300 hover:text-white border border-white/5'
+                          ? 'bg-orange-500 text-zinc-950 shadow-sm'
+                          : 'bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800'
                       }`}
                     >
                       {selected && <Check className="w-3 h-3 stroke-[3]" />}
@@ -527,10 +527,10 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-brand-500 hover:bg-brand-600 disabled:opacity-50 text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-98 shadow-lg shadow-brand-500/20 mt-4"
+              className="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-400 disabled:opacity-50 text-zinc-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-98 shadow-lg shadow-orange-500/20 mt-4"
             >
               {loading ? (
-                <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-zinc-950 border-t-transparent rounded-full animate-spin" />
               ) : (
                 <>
                   <span>Create Account & Verify</span>
@@ -540,9 +540,9 @@ export default function RegisterPage() {
             </button>
           </form>
 
-          <div className="mt-6 text-center text-xs text-slate-400">
+          <div className="mt-6 text-center text-xs text-zinc-400">
             Already have an account?{' '}
-            <Link to="/login" className="text-brand-400 hover:underline font-semibold">
+            <Link to="/login" className="text-orange-400 hover:underline font-semibold">
               Sign in
             </Link>
           </div>
