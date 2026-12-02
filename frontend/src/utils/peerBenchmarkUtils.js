@@ -56,7 +56,7 @@ export function formatPercentileHeadline(percentile, roleName = 'Engineering') {
   if (percentile >= 75) {
     return {
       badge: `Top ${topPercent}% Placement Ready`,
-      badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30',
+      badgeColor: 'bg-orange-500/10 text-orange-400 border-orange-500/30',
       description: `Scored higher than ${percentile}% of campus candidates. Strong competitiveness for tier-1 & tier-2 placements.`
     };
   }
