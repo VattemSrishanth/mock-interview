@@ -14,7 +14,7 @@ describe('placementTrackUtils — Campus Placement Tracks and Rubrics', () => {
     assert.match(getTierBadgeClass('TIER_1_PRODUCT'), /emerald/);
     assert.match(getTierBadgeClass('TIER_2_GROWTH'), /amber/);
     assert.match(getTierBadgeClass('TIER_3_ENTERPRISE'), /blue/);
-    assert.match(getTierBadgeClass('UNKNOWN_TIER'), /slate/);
+    assert.match(getTierBadgeClass('UNKNOWN_TIER'), /zinc/);
 
     assert.equal(getTierLabel('TIER_1_PRODUCT'), 'Tier-1 FAANG / Product');
     assert.equal(getTierLabel('UNKNOWN_TIER'), 'Standard Engineering Track');
