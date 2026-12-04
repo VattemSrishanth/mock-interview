@@ -47,16 +47,16 @@ export default function Navbar({ onOpenCoach }) {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to={isAuthenticated ? '/dashboard' : '/'} className="flex items-center gap-3 group">
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-indigo-600 p-0.5 shadow-lg shadow-brand-500/20 group-hover:shadow-brand-500/40 transition duration-300">
-              <div className="w-full h-full bg-[#0d1322] rounded-[10px] flex items-center justify-center">
-                <Bot className="w-5 h-5 text-brand-400 group-hover:scale-110 transition duration-300" />
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-500 p-0.5 shadow-lg shadow-orange-500/20 group-hover:shadow-orange-500/40 transition duration-300">
+              <div className="w-full h-full bg-zinc-950 rounded-[10px] flex items-center justify-center">
+                <Bot className="w-5 h-5 text-orange-400 group-hover:scale-110 transition duration-300" />
               </div>
             </div>
             <div>
-              <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
-                Interview <span className="text-brand-400">AI</span>
+              <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent">
+                Interview <span className="text-orange-400">AI</span>
               </span>
-              <span className="hidden sm:inline-block ml-2 px-1.5 py-0.5 text-[10px] uppercase font-semibold tracking-wider text-brand-400 bg-brand-500/10 border border-brand-500/20 rounded">
+              <span className="hidden sm:inline-block ml-2 px-1.5 py-0.5 text-[10px] uppercase font-semibold tracking-wider text-orange-400 bg-orange-500/10 border border-orange-500/20 rounded">
                 PRO AI
               </span>
             </div>
@@ -74,11 +74,11 @@ export default function Navbar({ onOpenCoach }) {
                     to={link.path}
                     className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                       active
-                        ? 'bg-brand-500/15 text-brand-400 border border-brand-500/30 shadow-sm shadow-brand-500/10'
-                        : 'text-slate-300 hover:text-white hover:bg-white/5'
+                        ? 'bg-orange-500/15 text-orange-400 border border-orange-500/30 shadow-sm shadow-orange-500/10'
+                        : 'text-zinc-300 hover:text-white hover:bg-zinc-900'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${active ? 'text-brand-400' : 'text-slate-400'}`} />
+                    <Icon className={`w-4 h-4 ${active ? 'text-orange-400' : 'text-zinc-400'}`} />
                     {link.name}
                   </Link>
                 );
@@ -99,14 +99,14 @@ export default function Navbar({ onOpenCoach }) {
                 {/* AI Coach Trigger */}
                 <button
                   onClick={onOpenCoach}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-gradient-to-r from-indigo-500/20 to-purple-500/20 hover:from-indigo-500/30 hover:to-purple-500/30 text-indigo-300 border border-indigo-500/30 transition shadow-sm"
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-orange-300 border border-orange-500/30 transition shadow-sm"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-brand-400" />
+                  <MessageSquare className="w-3.5 h-3.5 text-orange-400" />
                   <span>AI Career Coach</span>
                 </button>
 
                 {/* User Pill & Logout */}
-                <div className="flex items-center gap-2 pl-2 border-l border-white/10">
+                <div className="flex items-center gap-2 pl-2 border-l border-zinc-800">
                   <Link
                     to="/profile"
                     className="flex items-center gap-2 hover:opacity-80 transition group"
@@ -115,17 +115,17 @@ export default function Navbar({ onOpenCoach }) {
                     <img
                       src={user?.avatarUrl || `https://api.dicebear.com/7.x/bottts/svg?seed=${user?.name || 'User'}`}
                       alt={user?.name}
-                      className="w-8 h-8 rounded-full border border-brand-500/40 bg-slate-800 group-hover:border-brand-400"
+                      className="w-8 h-8 rounded-full border border-orange-500/40 bg-zinc-900 group-hover:border-orange-400"
                     />
                     <div className="hidden lg:block text-left">
-                      <p className="text-xs font-semibold text-white group-hover:text-brand-300 leading-tight transition">{user?.name}</p>
-                      <p className="text-[10px] text-slate-400 capitalize">{user?.targetRole || 'Candidate'}</p>
+                      <p className="text-xs font-semibold text-white group-hover:text-orange-300 leading-tight transition">{user?.name}</p>
+                      <p className="text-[10px] text-zinc-400 capitalize">{user?.targetRole || 'Candidate'}</p>
                     </div>
                   </Link>
                   <button
                     onClick={handleLogout}
                     title="Sign Out"
-                    className="p-1.5 text-slate-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition"
+                    className="p-1.5 text-zinc-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition"
                   >
                     <LogOut className="w-4 h-4" />
                   </button>
@@ -135,21 +135,21 @@ export default function Navbar({ onOpenCoach }) {
               <div className="flex items-center gap-3">
                 <Link
                   to="/inbox"
-                  className="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg flex items-center gap-1.5 transition"
+                  className="px-3 py-1.5 text-xs font-medium text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg flex items-center gap-1.5 transition"
                   title="Open Candidate Verification Mailbox"
                 >
-                  <Mail className="w-3.5 h-3.5 text-indigo-400" />
+                  <Mail className="w-3.5 h-3.5 text-orange-400" />
                   <span>Mailbox</span>
                 </Link>
                 <Link
                   to="/login"
-                  className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition"
+                  className="px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white transition"
                 >
                   Sign In
                 </Link>
                 <Link
                   to="/register"
-                  className="px-4 py-2 text-sm font-semibold rounded-lg bg-brand-500 hover:bg-brand-600 text-slate-950 shadow-lg shadow-brand-500/25 transition active:scale-95"
+                  className="px-4 py-2 text-sm font-semibold rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 shadow-lg shadow-orange-500/20 transition active:scale-95"
                 >
                   Get Started Free
                 </Link>
@@ -162,14 +162,14 @@ export default function Navbar({ onOpenCoach }) {
             {isAuthenticated && (
               <button
                 onClick={onOpenCoach}
-                className="p-2 text-indigo-400 bg-indigo-500/10 rounded-lg border border-indigo-500/20"
+                className="p-2 text-orange-400 bg-orange-500/10 rounded-lg border border-orange-500/20"
               >
                 <MessageSquare className="w-4 h-4" />
               </button>
             )}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5"
+              className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -179,18 +179,18 @@ export default function Navbar({ onOpenCoach }) {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-white/5 bg-zinc-950 px-4 pt-2 pb-4 space-y-2">
+        <div className="md:hidden border-b border-zinc-800 bg-zinc-950 px-4 pt-2 pb-4 space-y-2">
           {isAuthenticated ? (
             <>
-              <div className="flex items-center gap-3 pb-3 mb-2 border-b border-white/10">
+              <div className="flex items-center gap-3 pb-3 mb-2 border-b border-zinc-800">
                 <img
                   src={user?.avatarUrl || `https://api.dicebear.com/7.x/bottts/svg?seed=${user?.name}`}
                   alt={user?.name}
-                  className="w-10 h-10 rounded-full border border-brand-500/40"
+                  className="w-10 h-10 rounded-full border border-orange-500/40"
                 />
                 <div>
                   <p className="text-sm font-semibold text-white">{user?.name}</p>
-                  <p className="text-xs text-slate-400">{user?.email}</p>
+                  <p className="text-xs text-zinc-400">{user?.email}</p>
                 </div>
               </div>
               {navLinks.map((link) => {
@@ -200,9 +200,9 @@ export default function Navbar({ onOpenCoach }) {
                     key={link.path}
                     to={link.path}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5"
+                    className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:bg-zinc-900"
                   >
-                    <Icon className="w-4 h-4 text-brand-400" />
+                    <Icon className="w-4 h-4 text-orange-400" />
                     {link.name}
                   </Link>
                 );
@@ -223,14 +223,14 @@ export default function Navbar({ onOpenCoach }) {
               <Link
                 to="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block text-center w-full py-2.5 rounded-lg border border-white/10 text-white font-medium text-sm"
+                className="block text-center w-full py-2.5 rounded-lg border border-zinc-800 text-white font-medium text-sm"
               >
                 Sign In
               </Link>
               <Link
                 to="/register"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block text-center w-full py-2.5 rounded-lg bg-brand-500 text-slate-950 font-semibold text-sm"
+                className="block text-center w-full py-2.5 rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 font-semibold text-sm"
               >
                 Get Started Free
               </Link>
