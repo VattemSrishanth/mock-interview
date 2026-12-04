@@ -97,8 +97,8 @@ export default function PublicInterviewReportPage() {
     return (
       <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
         <div className="text-center space-y-3">
-          <div className="w-10 h-10 rounded-full border-2 border-brand-500/20 border-t-brand-400 animate-spin mx-auto" />
-          <p className="text-sm text-slate-400">Loading shared interview report...</p>
+          <div className="w-10 h-10 rounded-full border-2 border-orange-500/20 border-t-orange-400 animate-spin mx-auto" />
+          <p className="text-sm text-zinc-400">Loading shared interview report...</p>
         </div>
       </div>
     );
@@ -137,7 +137,7 @@ export default function PublicInterviewReportPage() {
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5 text-sm font-extrabold">
               <span className="text-white">Interv</span>
-              <span className="text-brand-400">AI</span>
+              <span className="text-orange-400">AI</span>
             </div>
             <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 border-l border-zinc-700 pl-3">
               Public Performance Report
@@ -191,7 +191,7 @@ export default function PublicInterviewReportPage() {
         <header className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 sm:p-8">
           <div className="grid gap-6 lg:grid-cols-[1fr_220px]">
             <div>
-              <p className={`${mono} flex items-center gap-2 text-brand-400`}>
+              <p className={`${mono} flex items-center gap-2 text-orange-400`}>
                 <Flag size={12} /> Interview Performance Dossier
               </p>
               <h1 className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
@@ -209,7 +209,7 @@ export default function PublicInterviewReportPage() {
                 {completedDate && <span>{completedDate}</span>}
                 {durationMin && <span>{durationMin} min session</span>}
                 {result.interviewSource && result.interviewSource !== 'PRESET' && (
-                  <span className="text-brand-400 font-semibold">
+                  <span className="text-orange-400 font-semibold">
                     • {result.interviewSource === 'RESUME' ? 'RESUME-DRIVEN' : result.interviewSource === 'JOB_DESCRIPTION' ? 'JD-TARGETED' : 'RESUME & JD MATCH'}
                   </span>
                 )}
@@ -217,7 +217,7 @@ export default function PublicInterviewReportPage() {
               {result.skills?.length > 0 && (
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {result.skills.map((skill, idx) => (
-                    <span key={idx} className="px-2.5 py-1 rounded bg-[#151f33] text-brand-400 text-xs font-mono border border-brand-500/20">
+                    <span key={idx} className="px-2.5 py-1 rounded bg-zinc-950 text-orange-400 text-xs font-mono border border-orange-500/20">
                       {skill}
                     </span>
                   ))}
@@ -266,11 +266,11 @@ export default function PublicInterviewReportPage() {
                     <div key={key}>
                       <div className="mb-1.5 flex items-center justify-between text-xs">
                         <span className="text-zinc-300">{label}</span>
-                        <span className="font-mono tabular-nums text-brand-400">{score}</span>
+                        <span className="font-mono tabular-nums text-orange-400">{score}</span>
                       </div>
                       <div className="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-brand-500 rounded-full transition-all duration-700"
+                          className="h-full bg-orange-500 rounded-full transition-all duration-700"
                           style={{ width: `${Math.max(0, Math.min(100, score))}%` }}
                         />
                       </div>
@@ -285,7 +285,7 @@ export default function PublicInterviewReportPage() {
         {/* Summary feedback */}
         {result.summaryFeedback && (
           <div className="mt-5 rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
-            <p className={`${mono} text-brand-400`}>AI Assessment Summary</p>
+            <p className={`${mono} text-orange-400`}>AI Assessment Summary</p>
             <p className="mt-2 text-sm leading-6 text-zinc-300">{result.summaryFeedback}</p>
           </div>
         )}
@@ -318,19 +318,19 @@ export default function PublicInterviewReportPage() {
           <section className="mt-5 rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
               <div>
-                <p className={`${mono} text-indigo-400 flex items-center gap-1.5`}>
+                <p className={`${mono} text-orange-400 flex items-center gap-1.5`}>
                   <Activity size={12} /> Communication & Speech Telemetry
                 </p>
                 <h2 className="mt-1 text-lg font-medium text-white">Delivery Pacing & Articulation</h2>
               </div>
-              <span className={`${mono} px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20`}>
+              <span className={`${mono} px-2.5 py-1 rounded bg-orange-500/10 text-orange-300 border border-orange-500/20`}>
                 {sessionTelemetry.totalWords} Words Analyzed
               </span>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="rounded border border-zinc-800 bg-zinc-950/60 p-3.5 space-y-1">
                 <span className={`${mono} text-zinc-500 flex items-center gap-1`}>
-                  <Gauge size={12} className="text-indigo-400" /> Average Pacing
+                  <Gauge size={12} className="text-orange-400" /> Average Pacing
                 </span>
                 <div className="font-mono text-2xl font-bold text-white">
                   {sessionTelemetry.wordsPerMinute} <span className="text-xs text-zinc-500 font-normal">WPM</span>
@@ -380,7 +380,7 @@ export default function PublicInterviewReportPage() {
                 <article key={question.id || index} className="grid gap-4 p-5 lg:grid-cols-[150px_1fr]">
                   <div>
                     <span className={mono + ' text-zinc-500'}>Question {String(index + 1).padStart(2, '0')}</span>
-                    <div className="mt-2 font-mono text-lg tabular-nums text-brand-400">
+                    <div className="mt-2 font-mono text-lg tabular-nums text-orange-400">
                       {hasScore ? `${feedback.score}/100` : '—'}
                     </div>
                     {question.targetSkill && (
@@ -400,11 +400,11 @@ export default function PublicInterviewReportPage() {
                       </div>
                     </div>
                     {notes.length > 0 && (
-                      <div className="mt-2 border-l border-brand-500/50 pl-3">
+                      <div className="mt-2 border-l border-orange-500/50 pl-3">
                         <p className={`${mono} text-zinc-600`}>AI Feedback</p>
                         <ul className="mt-1 space-y-1 text-xs text-zinc-400">
                           {notes.map((note, i) => (
-                            <li key={i} className="flex gap-2"><span className="text-brand-500">›</span>{note}</li>
+                            <li key={i} className="flex gap-2"><span className="text-orange-500">›</span>{note}</li>
                           ))}
                         </ul>
                       </div>
@@ -457,7 +457,7 @@ export default function PublicInterviewReportPage() {
             <Link to="/" className="text-xs text-zinc-400 hover:text-white transition">
               Visit IntervAI
             </Link>
-            <Link to="/register" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-slate-950 text-xs font-bold transition">
+            <Link to="/register" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-zinc-950 text-xs font-bold transition">
               Start Practicing Free
               <ExternalLink className="w-3 h-3" />
             </Link>
