@@ -24,7 +24,7 @@ export const COMPANY_TIER_CONFIG = {
 };
 
 export function getTierBadgeClass(tier) {
-  return COMPANY_TIER_CONFIG[tier]?.badgeClass || 'bg-slate-800 text-slate-300 border-slate-700';
+  return COMPANY_TIER_CONFIG[tier]?.badgeClass || 'bg-zinc-900 text-zinc-300 border-zinc-700';
 }
 
 export function getTierLabel(tier) {

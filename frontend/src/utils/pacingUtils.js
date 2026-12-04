@@ -65,8 +65,8 @@ export function evaluateResponsePacing(
   return {
     stage: 'INTRODUCTORY',
     label: 'Introductory',
-    badgeClass: 'text-slate-300 border-white/5 bg-[#151f33]',
-    barClass: 'bg-brand-400',
+    badgeClass: 'text-zinc-300 border-zinc-800 bg-zinc-900/80',
+    barClass: 'bg-orange-400',
     progressPercent,
     mins,
     secs,
