@@ -67,7 +67,7 @@ export default function CertificateVerificationPage() {
     <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col justify-between py-10 px-4 sm:px-6">
       <div className="max-w-3xl mx-auto w-full space-y-6">
         {/* Certificate Container */}
-        <div className="relative rounded-2xl border-2 border-indigo-500/30 bg-gradient-to-b from-zinc-900/90 to-zinc-950 p-6 sm:p-10 shadow-2xl overflow-hidden space-y-8">
+        <div className="relative rounded-2xl border-2 border-orange-500/30 bg-gradient-to-b from-zinc-900/90 to-zinc-950 p-6 sm:p-10 shadow-2xl overflow-hidden space-y-8">
           {/* Subtle Ambient Glow */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -106,7 +106,7 @@ export default function CertificateVerificationPage() {
 
             <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-4 space-y-1">
               <span className="font-mono text-[10px] text-zinc-500 uppercase flex items-center gap-1.5">
-                <Briefcase size={12} className="text-indigo-400" /> Assessed Role & Track
+                <Briefcase size={12} className="text-orange-400" /> Assessed Role & Track
               </span>
               <p className="text-base font-bold text-white">
                 {cert.jobRole} · <span className="text-sm font-normal text-zinc-400">{cert.interviewType}</span>

@@ -43,15 +43,15 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-500 to-indigo-600 p-0.5 shadow-lg shadow-brand-500/20 mb-4">
-            <div className="w-full h-full bg-[#0d1322] rounded-[14px] flex items-center justify-center">
-              <Bot className="w-6 h-6 text-brand-400" />
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 p-0.5 shadow-lg shadow-orange-500/20 mb-4">
+            <div className="w-full h-full bg-zinc-950 rounded-[14px] flex items-center justify-center">
+              <Bot className="w-6 h-6 text-orange-400" />
             </div>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-            Sign In to Interview <span className="text-brand-400">AI</span>
+            Sign In to Interview <span className="text-orange-400">AI</span>
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-2">
+          <p className="text-xs sm:text-sm text-zinc-400 mt-2">
             Continue your interview preparation and performance tracking
           </p>
         </div>
