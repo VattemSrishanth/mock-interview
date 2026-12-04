@@ -62,8 +62,8 @@ export default function ShareInterviewModal({ interviewId, isOpen, onClose }) {
         {/* Header */}
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
-              <Share2 className="w-5 h-5 text-brand-400" />
+            <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+              <Share2 className="w-5 h-5 text-orange-400" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-white">Share Interview Report</h3>
@@ -120,7 +120,7 @@ export default function ShareInterviewModal({ interviewId, isOpen, onClose }) {
             {shareStatus?.isPubliclyShared && shareStatus?.shareToken && (
               <div className="space-y-3">
                 <div className="flex items-center gap-2 p-3 rounded-xl bg-zinc-950 border border-zinc-700/50">
-                  <Link2 className="w-4 h-4 text-brand-400 flex-shrink-0" />
+                  <Link2 className="w-4 h-4 text-orange-400 flex-shrink-0" />
                   <input
                     type="text"
                     readOnly
@@ -129,7 +129,7 @@ export default function ShareInterviewModal({ interviewId, isOpen, onClose }) {
                   />
                   <button
                     onClick={handleCopy}
-                    className="flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-slate-950 text-[11px] font-bold transition active:scale-95"
+                    className="flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 text-[11px] font-bold transition active:scale-95"
                     title="Copy public link to clipboard"
                   >
                     {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
@@ -149,7 +149,7 @@ export default function ShareInterviewModal({ interviewId, isOpen, onClose }) {
                     href={getFullShareUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-brand-400 hover:text-brand-300 transition"
+                    className="inline-flex items-center gap-1.5 text-orange-400 hover:text-orange-300 transition"
                   >
                     <ExternalLink className="w-3 h-3" />
                     Open public report in new tab
