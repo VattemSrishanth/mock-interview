@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   User,
@@ -19,6 +19,17 @@ export default function RecruiterPipelineDrawer({
   onAdvanceStage,
 }) {
   const [isAdvancing, setIsAdvancing] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen || !candidate) return;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, candidate, onClose]);
 
   if (!isOpen || !candidate) return null;
 
