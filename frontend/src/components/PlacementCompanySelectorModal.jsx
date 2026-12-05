@@ -23,7 +23,15 @@ export default function PlacementCompanySelectorModal({ isOpen, onClose, onSelec
         console.error('Failed to load placement companies', err);
       })
       .finally(() => setLoading(false));
-  }, [isOpen]);
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
