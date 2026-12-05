@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, FileText, Sparkles, CheckCircle2, AlertTriangle, ArrowRight, BookOpen, Layers } from 'lucide-react';
 import { placementApi } from '../api/placement';
 
@@ -7,6 +7,17 @@ export default function ResumeAlignmentDrawer({ isOpen, onClose, onLaunchTrack }
   const [targetRole, setTargetRole] = useState('Full Stack Developer');
   const [analyzing, setAnalyzing] = useState(false);
   const [result, setResult] = useState(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
