@@ -1,8 +1,28 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, CheckCircle2, AlertCircle, Sparkles, BookOpen, Layers, Lightbulb, Copy, Check } from 'lucide-react';
 
 export default function ModelAnswerComparisonModal({ isOpen, onClose, question, questionIndex }) {
   const [copiedSection, setCopiedSection] = useState(null);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen || !question) return;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, question, onClose]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   if (!isOpen || !question) return null;
 
@@ -12,14 +32,22 @@ export default function ModelAnswerComparisonModal({ isOpen, onClose, question, 
   const score = feedback.score ?? question.score ?? null;
 
   const handleCopy = (text, section) => {
-    navigator.clipboard.writeText(text);
+    navigator.clipboard?.writeText(text);
     setCopiedSection(section);
-    setTimeout(() => setCopiedSection(null), 1500);
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = setTimeout(() => setCopiedSection(null), 1500);
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl overflow-hidden">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Answer comparison for question ${questionIndex + 1}`}
+        className="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl overflow-hidden"
+      >
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-900/60">
           <div className="flex items-center gap-3">
@@ -36,7 +64,9 @@ export default function ModelAnswerComparisonModal({ isOpen, onClose, question, 
             </div>
           </div>
           <button 
+            type="button"
             onClick={onClose}
+            aria-label="Close comparison modal"
             className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
           >
             <X size={18} />

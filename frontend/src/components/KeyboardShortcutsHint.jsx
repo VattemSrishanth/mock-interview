@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Keyboard, X } from 'lucide-react';
 
 const DEFAULT_SHORTCUTS = [
@@ -13,6 +13,17 @@ const DEFAULT_SHORTCUTS = [
  */
 export default function KeyboardShortcutsHint({ shortcuts = DEFAULT_SHORTCUTS }) {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open]);
 
   return (
     <div className="relative inline-block">
