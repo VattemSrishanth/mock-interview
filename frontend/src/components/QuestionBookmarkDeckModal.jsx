@@ -10,7 +10,14 @@ export default function QuestionBookmarkDeckModal({ isOpen, onClose }) {
   useEffect(() => {
     if (!isOpen) return;
     setDeck(getStoredBookmarks());
-  }, [isOpen]);
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
