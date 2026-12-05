@@ -1,9 +1,20 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X, Award, ExternalLink, Download, FileDown, CheckCircle, AlertTriangle, Calendar, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { exportInterviewReportJson, exportInterviewReportMarkdown } from '../utils/reportExportUtils';
 
 export default function ScorecardQuickPreviewModal({ isOpen, onClose, interview }) {
+  useEffect(() => {
+    if (!isOpen || !interview) return;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, interview, onClose]);
+
   if (!isOpen || !interview) return null;
 
   const score = interview.overallScore;
@@ -11,7 +22,13 @@ export default function ScorecardQuickPreviewModal({ isOpen, onClose, interview 
   const dateStr = interview.completedAt ? new Date(interview.completedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : 'Completed';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Scorecard preview for ${interview.jobRole || 'Technical Interview'}`}
+      onClick={onClose}
+    >
       <div 
         className="relative w-full max-w-2xl rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl overflow-hidden p-6 space-y-5"
         onClick={(e) => e.stopPropagation()}
@@ -32,7 +49,9 @@ export default function ScorecardQuickPreviewModal({ isOpen, onClose, interview 
             </div>
           </div>
           <button 
+            type="button"
             onClick={onClose}
+            aria-label="Close scorecard preview"
             className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
           >
             <X size={18} />
