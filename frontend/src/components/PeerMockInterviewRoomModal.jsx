@@ -44,11 +44,32 @@ export default function PeerMockInterviewRoomModal({
   const [isSubmittingRubric, setIsSubmittingRubric] = useState(false);
   const [rubricSubmitted, setRubricSubmitted] = useState(false);
 
+  const copyTimerRef = React.useRef(null);
+
   useEffect(() => {
     if (room?.sharedCodeSnapshot && room.sharedCodeSnapshot !== code) {
       setCode(room.sharedCodeSnapshot);
     }
   }, [room?.sharedCodeSnapshot]);
+
+  useEffect(() => {
+    if (!isOpen || !room) return;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, room, onClose]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   if (!isOpen || !room) return null;
 
@@ -58,9 +79,12 @@ export default function PeerMockInterviewRoomModal({
 
   const handleCopyCode = () => {
     if (room?.roomCode) {
-      navigator.clipboard.writeText(room.roomCode);
+      navigator.clipboard?.writeText(room.roomCode);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
     }
   };
 
