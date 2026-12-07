@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Lightbulb, Lock, Unlock, ChevronRight, AlertTriangle, Check, Copy, X } from 'lucide-react';
 
 const HINT_TIERS = [
@@ -17,13 +17,36 @@ export default function AdaptiveHintLadderDrawer({
   isLoading = false
 }) {
   const [copiedSnippet, setCopiedSnippet] = useState(false);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   if (!isOpen) return null;
 
   const handleCopy = (text) => {
-    navigator.clipboard.writeText(text);
+    navigator.clipboard?.writeText(text);
     setCopiedSnippet(true);
-    setTimeout(() => setCopiedSnippet(false), 2000);
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = setTimeout(() => setCopiedSnippet(false), 2000);
   };
 
   return (
