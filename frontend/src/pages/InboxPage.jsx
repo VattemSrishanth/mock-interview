@@ -68,7 +68,7 @@ export default function InboxPage() {
 
   const handleCopyCode = (code) => {
     if (!code) return;
-    navigator.clipboard.writeText(code);
+    navigator.clipboard?.writeText(code);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
