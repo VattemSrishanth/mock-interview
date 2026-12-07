@@ -229,7 +229,7 @@ export default function RecruiterPortalPage() {
           </span>
           <button
             type="button"
-            onClick={() => navigator.clipboard.writeText(inviteResult.inviteUrl)}
+            onClick={() => navigator.clipboard?.writeText(inviteResult.inviteUrl)}
             className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 font-semibold transition"
           >
             <Copy className="w-3.5 h-3.5" /> Copy Link
