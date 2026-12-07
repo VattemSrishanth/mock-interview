@@ -585,7 +585,7 @@ export default function ProfilePage() {
                         {shareUrl && (
                           <button
                             onClick={() => {
-                              navigator.clipboard.writeText(shareUrl);
+                              navigator.clipboard?.writeText(shareUrl);
                               setCopiedId(item.id);
                               setTimeout(() => setCopiedId(null), 1500);
                             }}
