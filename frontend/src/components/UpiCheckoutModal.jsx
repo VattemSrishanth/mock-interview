@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   X,
   Copy,
@@ -25,6 +25,21 @@ export default function UpiCheckoutModal() {
   const [verifying, setVerifying] = useState(false);
   const [successData, setSuccessData] = useState(null);
   const [error, setError] = useState(null);
+  const copyTimerRef = useRef(null);
+  const redirectTimerRef = useRef(null);
+
+  useEffect(() => {
+    setSuccessData(null);
+    setVerifying(false);
+    setError(null);
+  }, [activeOrder?.orderId]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -43,9 +58,10 @@ export default function UpiCheckoutModal() {
 
   const handleCopyVpa = async () => {
     try {
-      await navigator.clipboard.writeText(upiId);
+      await navigator.clipboard?.writeText(upiId);
       setCopiedVpa(true);
-      setTimeout(() => setCopiedVpa(false), 2000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedVpa(false), 2000);
     } catch (err) {
       console.error('Failed to copy UPI VPA:', err);
     }
@@ -72,7 +88,8 @@ export default function UpiCheckoutModal() {
       });
 
       setSuccessData(updatedWallet);
-      setTimeout(() => {
+      if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
+      redirectTimerRef.current = setTimeout(() => {
         handlePaymentSuccess(updatedWallet);
       }, 1800);
     } catch (err) {
