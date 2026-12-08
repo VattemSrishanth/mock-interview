@@ -30,6 +30,7 @@ export default function InterviewLobbyPage() {
   const [micSuccess, setMicSuccess] = useState(false);
   const [micVolume, setMicVolume] = useState(0);
   const micTesterRef = React.useRef(null);
+  const micTimerRef = React.useRef(null);
   const [speakerTesting, setSpeakerTesting] = useState(false);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState('');
@@ -53,6 +54,9 @@ export default function InterviewLobbyPage() {
 
   useEffect(() => {
     return () => {
+      if (micTimerRef.current) {
+        clearTimeout(micTimerRef.current);
+      }
       if (micTesterRef.current) {
         micTesterRef.current.stop();
       }
@@ -62,6 +66,9 @@ export default function InterviewLobbyPage() {
   const testMicrophone = async () => {
     setMicTesting(true);
     try {
+      if (micTimerRef.current) {
+        clearTimeout(micTimerRef.current);
+      }
       if (micTesterRef.current) {
         micTesterRef.current.stop();
       }
@@ -74,11 +81,12 @@ export default function InterviewLobbyPage() {
       micTesterRef.current = tester;
       await tester.start();
       setMicSuccess(true);
-      setTimeout(() => {
+      micTimerRef.current = setTimeout(() => {
         if (micTesterRef.current) {
           micTesterRef.current.stop();
         }
         setMicTesting(false);
+        micTimerRef.current = null;
       }, 3000);
     } catch (e) {
       console.warn("Microphone test error or fallback:", e);
