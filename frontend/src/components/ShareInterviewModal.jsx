@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { shareApi } from '../api/share';
 import {
   Share2, Link2, Copy, Check, ExternalLink, Globe, Lock, RefreshCw, X, QrCode, Linkedin, MessageCircle
@@ -12,16 +12,46 @@ export default function ShareInterviewModal({ interviewId, isOpen, onClose }) {
   const [toggling, setToggling] = useState(false);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
+  const copyTimerRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen || !interviewId) return;
+    let active = true;
     setLoading(true);
     setError('');
     shareApi.getShareStatus(interviewId)
-      .then(setShareStatus)
-      .catch(() => setError('Could not load sharing status.'))
-      .finally(() => setLoading(false));
+      .then((res) => {
+        if (active) setShareStatus(res);
+      })
+      .catch(() => {
+        if (active) setError('Could not load sharing status.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [isOpen, interviewId]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleToggle = async () => {
     setToggling(true);
@@ -43,9 +73,12 @@ export default function ShareInterviewModal({ interviewId, isOpen, onClose }) {
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(getFullShareUrl());
+      await navigator.clipboard?.writeText(getFullShareUrl());
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setError('Could not copy to clipboard.');
     }
@@ -54,7 +87,13 @@ export default function ShareInterviewModal({ interviewId, isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Share Interview Report"
+      onClick={onClose}
+    >
       <div
         className="relative w-full max-w-md mx-4 rounded-2xl bg-zinc-900 border border-zinc-700/50 shadow-2xl p-6 space-y-5"
         onClick={(e) => e.stopPropagation()}
