@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Building2, 
   Play, 
@@ -94,24 +94,49 @@ export default function MultiRoundAssessmentPage() {
   // Offer modal state
   const [offerModalOpen, setOfferModalOpen] = useState(false);
   const [offerData, setOfferData] = useState(null);
+  const runTimerRef = useRef(null);
+  const pipelineSeqRef = useRef(0);
+
+  const resetPipelineState = () => {
+    setRoundResults([]);
+    setCurrentRoundIndex(0);
+    setCumulativeScore(0);
+    setStatus('IN_PROGRESS');
+    setExecutionResult(null);
+    setUnlockedHintLevel(0);
+    setHintPenalty(0);
+    setHints({});
+    setOfferData(null);
+    setOfferModalOpen(false);
+  };
 
   useEffect(() => {
     initPipeline();
   }, [selectedCompany]);
 
+  useEffect(() => {
+    return () => {
+      if (runTimerRef.current) {
+        clearTimeout(runTimerRef.current);
+      }
+    };
+  }, []);
+
   const initPipeline = async () => {
+    const seq = ++pipelineSeqRef.current;
+    if (runTimerRef.current) {
+      clearTimeout(runTimerRef.current);
+      runTimerRef.current = null;
+    }
+    setExecuting(false);
+
     try {
       const res = await assessmentApi.startPipeline('Vattem Srishanth', selectedCompany.name, selectedCompany.role);
+      if (seq !== pipelineSeqRef.current) return;
       setPipelineData(res);
-      setRoundResults([]);
-      setCurrentRoundIndex(0);
-      setCumulativeScore(0);
-      setStatus('IN_PROGRESS');
-      setUnlockedHintLevel(0);
-      setHintPenalty(0);
-      setHints({});
-      setOfferData(null);
+      resetPipelineState();
     } catch (e) {
+      if (seq !== pipelineSeqRef.current) return;
       // Local mock fallback
       setPipelineData({
         pipelineId: 'PIPE-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
@@ -120,10 +145,7 @@ export default function MultiRoundAssessmentPage() {
         targetRole: selectedCompany.role,
         cutoffThreshold: selectedCompany.cutoff
       });
-      setRoundResults([]);
-      setCurrentRoundIndex(0);
-      setCumulativeScore(0);
-      setStatus('IN_PROGRESS');
+      resetPipelineState();
     }
   };
 
@@ -135,12 +157,17 @@ export default function MultiRoundAssessmentPage() {
   };
 
   const handleRunCode = () => {
+    if (executing) return;
     setExecuting(true);
-    setTimeout(() => {
+    if (runTimerRef.current) {
+      clearTimeout(runTimerRef.current);
+    }
+    runTimerRef.current = setTimeout(() => {
       const currentProblem = ROUND_PROBLEMS[currentRoundIndex] || ROUND_PROBLEMS[0];
       const result = evaluateExecution(code, language, currentProblem.testCases);
       setExecutionResult(result);
       setExecuting(false);
+      runTimerRef.current = null;
     }, 400);
   };
 
