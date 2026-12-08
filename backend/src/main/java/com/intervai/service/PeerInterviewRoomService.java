@@ -70,6 +70,10 @@ public class PeerInterviewRoomService {
     }
 
     public PeerInterviewRoomDto joinRoom(String roomCode, Long peerUserId, String peerUserName) {
+        if (roomCode == null || roomCode.isBlank()) {
+            throw new BadRequestException("Peer room code is required.");
+        }
+        evictExpiredRooms();
         String code = roomCode.toUpperCase().trim();
         PeerInterviewRoomDto room = roomStore.get(code);
         if (room == null) {
@@ -97,6 +101,9 @@ public class PeerInterviewRoomService {
     }
 
     public PeerInterviewRoomDto getRoom(String roomCode) {
+        if (roomCode == null || roomCode.isBlank()) {
+            throw new BadRequestException("Peer room code is required.");
+        }
         String code = roomCode.toUpperCase().trim();
         PeerInterviewRoomDto room = roomStore.get(code);
         if (room == null) {
@@ -107,7 +114,7 @@ public class PeerInterviewRoomService {
 
     public PeerInterviewRoomDto updateCodeSnapshot(String roomCode, String updatedCode) {
         PeerInterviewRoomDto room = getRoom(roomCode);
-        room.setSharedCodeSnapshot(updatedCode);
+        room.setSharedCodeSnapshot(updatedCode != null ? updatedCode : "");
         if (room.getStatus() == PeerSessionStatus.READY) {
             room.setStatus(PeerSessionStatus.IN_PROGRESS);
         }
@@ -115,14 +122,31 @@ public class PeerInterviewRoomService {
     }
 
     public PeerInterviewRoomDto submitPeerEvaluation(String roomCode, Long reviewerUserId, PeerRubricEvaluationDto rubric) {
+        if (rubric == null) {
+            throw new BadRequestException("Peer rubric evaluation payload is required.");
+        }
         PeerInterviewRoomDto room = getRoom(roomCode);
 
-        double avg = (rubric.getProblemSolvingScore() + rubric.getTechnicalAccuracyScore()
-                + rubric.getCommunicationScore() + rubric.getCodeQualityScore()) / 4.0;
+        boolean isHost = Objects.equals(room.getHostUserId(), reviewerUserId);
+        boolean isPeer = Objects.equals(room.getPeerUserId(), reviewerUserId);
+        if (!isHost && !isPeer) {
+            throw new BadRequestException("Only joined room participants may submit peer evaluations.");
+        }
+
+        int problemSolving = clampScore(rubric.getProblemSolvingScore());
+        int techAccuracy = clampScore(rubric.getTechnicalAccuracyScore());
+        int communication = clampScore(rubric.getCommunicationScore());
+        int codeQuality = clampScore(rubric.getCodeQualityScore());
+        rubric.setProblemSolvingScore(problemSolving);
+        rubric.setTechnicalAccuracyScore(techAccuracy);
+        rubric.setCommunicationScore(communication);
+        rubric.setCodeQualityScore(codeQuality);
+
+        double avg = (problemSolving + techAccuracy + communication + codeQuality) / 4.0;
         rubric.setOverallAverageScore(Math.round(avg * 10.0) / 10.0);
         rubric.setReviewerUserId(reviewerUserId);
 
-        if (Objects.equals(room.getHostUserId(), reviewerUserId)) {
+        if (isHost) {
             room.setHostEvaluation(rubric);
         } else {
             room.setPeerEvaluation(rubric);
@@ -138,19 +162,27 @@ public class PeerInterviewRoomService {
     }
 
     public PeerSignalingPayloadDto routeSignaling(String roomCode, PeerSignalingPayloadDto signal) {
+        if (roomCode == null || roomCode.isBlank() || signal == null) {
+            throw new BadRequestException("Valid room code and signaling payload are required.");
+        }
         String code = roomCode.toUpperCase().trim();
         List<PeerSignalingPayloadDto> queue = signalBuffer.get(code);
         if (queue != null) {
-            signal.setTimestamp(System.currentTimeMillis());
-            queue.add(signal);
-            if (queue.size() > 50) {
-                queue.remove(0);
+            synchronized (queue) {
+                signal.setTimestamp(System.currentTimeMillis());
+                queue.add(signal);
+                if (queue.size() > 50) {
+                    queue.remove(0);
+                }
             }
         }
         return signal;
     }
 
     public List<PeerSignalingPayloadDto> pollSignals(String roomCode, String recipientId) {
+        if (roomCode == null || roomCode.isBlank()) {
+            return Collections.emptyList();
+        }
         String code = roomCode.toUpperCase().trim();
         List<PeerSignalingPayloadDto> queue = signalBuffer.get(code);
         if (queue == null) {
@@ -161,6 +193,10 @@ public class PeerInterviewRoomService {
                     .filter(s -> recipientId == null || recipientId.equalsIgnoreCase(s.getTargetId()) || "ALL".equalsIgnoreCase(s.getTargetId()))
                     .collect(Collectors.toList());
         }
+    }
+
+    private int clampScore(int score) {
+        return Math.max(0, Math.min(10, score));
     }
 
     public List<PeerInterviewRoomDto> listActiveRooms() {
