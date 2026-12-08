@@ -18,6 +18,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -27,6 +28,8 @@ import java.util.regex.Pattern;
 public class CodeExecutionService {
 
     private static final String PISTON_API_URL = "https://emkc.org/api/v2/piston/execute";
+    private static final long LOCAL_COMPILE_TIMEOUT_SECONDS = 20L;
+    private static final long LOCAL_RUN_TIMEOUT_SECONDS = 20L;
     private static final Map<String, String> LANGUAGE_MAP = Map.ofEntries(
             Map.entry("python", "python"),
             Map.entry("py", "python"),
@@ -201,17 +204,33 @@ public class CodeExecutionService {
                     ProcessBuilder compilePb = new ProcessBuilder("javac", fileName);
                     compilePb.directory(tempDir.toFile());
                     Process compileProc = compilePb.start();
-                    boolean compDone = compileProc.waitFor(8, TimeUnit.SECONDS);
+                    CompletableFuture<String> compileErrFuture = readStreamAsync(compileProc.getErrorStream());
+                    boolean compDone = compileProc.waitFor(LOCAL_COMPILE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
 
-                    if (!compDone || compileProc.exitValue() != 0) {
-                        String compErr = new String(compileProc.getErrorStream().readAllBytes(), StandardCharsets.UTF_8);
+                    if (!compDone) {
+                        compileProc.destroyForcibly();
+                        String compErr = "Java compilation timed out after " + (LOCAL_COMPILE_TIMEOUT_SECONDS * 1000L) + "ms";
                         return CodeExecutionResponse.builder()
                                 .language("java")
                                 .version("Java 21 (OpenJDK)")
                                 .stdout("")
                                 .stderr(compErr)
                                 .output(compErr)
-                                .exitCode(compileProc.exitValue() != 0 ? compileProc.exitValue() : 1)
+                                .exitCode(124)
+                                .executionTimeMs(System.currentTimeMillis() - start)
+                                .status("COMPILE_ERROR")
+                                .build();
+                    }
+
+                    if (compileProc.exitValue() != 0) {
+                        String compErr = compileErrFuture.get(2, TimeUnit.SECONDS);
+                        return CodeExecutionResponse.builder()
+                                .language("java")
+                                .version("Java 21 (OpenJDK)")
+                                .stdout("")
+                                .stderr(compErr)
+                                .output(compErr)
+                                .exitCode(compileProc.exitValue())
                                 .executionTimeMs(System.currentTimeMillis() - start)
                                 .status("COMPILE_ERROR")
                                 .build();
@@ -234,33 +253,35 @@ public class CodeExecutionService {
             pb.directory(tempDir.toFile());
             Process process = pb.start();
 
-            // Feed stdin if provided
-            if (StringUtils.hasText(stdin)) {
-                try (var os = process.getOutputStream()) {
+            // Drain stdout and stderr asynchronously to avoid OS pipe buffer deadlocks
+            CompletableFuture<String> stdoutFuture = readStreamAsync(process.getInputStream());
+            CompletableFuture<String> stderrFuture = readStreamAsync(process.getErrorStream());
+
+            // Feed stdin if provided (ignore broken pipe if subprocess already exited)
+            try (var os = process.getOutputStream()) {
+                if (StringUtils.hasText(stdin)) {
                     os.write(stdin.getBytes(StandardCharsets.UTF_8));
                     os.flush();
                 }
-            } else {
-                process.getOutputStream().close();
-            }
+            } catch (Exception ignored) {}
 
-            boolean finished = process.waitFor(8, TimeUnit.SECONDS);
+            boolean finished = process.waitFor(LOCAL_RUN_TIMEOUT_SECONDS, TimeUnit.SECONDS);
             if (!finished) {
                 process.destroyForcibly();
                 return CodeExecutionResponse.builder()
                         .language(language)
                         .version(versionLabel)
                         .stdout("")
-                        .stderr("Execution timed out after 8000ms")
-                        .output("Timed Out (8s limit exceeded)")
+                        .stderr("Execution timed out after " + (LOCAL_RUN_TIMEOUT_SECONDS * 1000L) + "ms")
+                        .output("Timed Out (" + LOCAL_RUN_TIMEOUT_SECONDS + "s limit exceeded)")
                         .exitCode(124)
                         .executionTimeMs(System.currentTimeMillis() - start)
                         .status("TIMEOUT")
                         .build();
             }
 
-            String stdout = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
-            String stderr = new String(process.getErrorStream().readAllBytes(), StandardCharsets.UTF_8);
+            String stdout = stdoutFuture.get(2, TimeUnit.SECONDS);
+            String stderr = stderrFuture.get(2, TimeUnit.SECONDS);
             int exitCode = process.exitValue();
             String output = StringUtils.hasText(stderr) ? (StringUtils.hasText(stdout) ? stdout + "\n" + stderr : stderr) : stdout;
             String status = exitCode == 0 ? "SUCCESS" : "RUNTIME_ERROR";
@@ -323,6 +344,16 @@ public class CodeExecutionService {
 
         RESOLVED_PYTHON_CMD = "python";
         return RESOLVED_PYTHON_CMD;
+    }
+
+    private static CompletableFuture<String> readStreamAsync(java.io.InputStream inputStream) {
+        return CompletableFuture.supplyAsync(() -> {
+            try (inputStream) {
+                return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
+            } catch (Exception ex) {
+                return "";
+            }
+        });
     }
 
     private CodeExecutionResponse parsePistonResponse(String responseBody, String language, long elapsed) {
