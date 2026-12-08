@@ -98,4 +98,18 @@ describe('ShareInterviewModal', () => {
       expect(screen.getByText('Could not load sharing status.')).toBeDefined();
     });
   });
+
+  it('dismisses the share dialog cleanly when Escape is pressed', async () => {
+    getShareStatusMock.mockResolvedValueOnce({ isPubliclyShared: false, shareToken: null });
+    const onClose = vi.fn();
+
+    render(<ShareInterviewModal interviewId={42} isOpen onClose={onClose} />);
+
+    await waitFor(() => {
+      expect(screen.getByRole('dialog', { name: 'Share Interview Report' })).toBeDefined();
+    });
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
 });
