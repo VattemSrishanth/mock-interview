@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Zap,
   Gift,
@@ -24,6 +24,15 @@ export default function BillingAndReferralsTab() {
   const [referralStats, setReferralStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [copiedCode, setCopiedCode] = useState(false);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -55,9 +64,12 @@ export default function BillingAndReferralsTab() {
 
   const handleCopyCode = async () => {
     try {
-      await navigator.clipboard.writeText(referralCode);
+      await navigator.clipboard?.writeText(referralCode);
       setCopiedCode(true);
-      setTimeout(() => setCopiedCode(false), 2000);
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = setTimeout(() => setCopiedCode(false), 2000);
     } catch (err) {
       console.error('Copy failed:', err);
     }
