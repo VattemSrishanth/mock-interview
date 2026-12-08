@@ -92,4 +92,13 @@ describe('dailyWorkoutUtils — Streak Calculation & User XP Ranking', () => {
     assert.equal(calculateXpToNextLevel(1500), 0);
     assert.equal(calculateXpToNextLevel(-20), 150);
   });
+
+  it('applies custom earnedXp rewards and falls back cleanly for invalid values', () => {
+    const base = { currentStreak: 1, longestStreak: 1, lastCompletedDate: '2026-12-07', totalWorkoutsCompleted: 1, totalXp: 100 };
+    const custom = calculateStreakUpdate(base, '2026-12-08', 85);
+    assert.equal(custom.data.totalXp, 185);
+
+    const fallback = calculateStreakUpdate(base, '2026-12-08', -10);
+    assert.equal(fallback.data.totalXp, 150);
+  });
 });
