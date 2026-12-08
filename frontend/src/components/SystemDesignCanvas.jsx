@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Layers,
   Server,
@@ -26,6 +26,15 @@ export default function SystemDesignCanvas({
   const [selectedNodeId, setSelectedNodeId] = useState(null);
   const [evaluationResult, setEvaluationResult] = useState(null);
   const [isEvaluating, setIsEvaluating] = useState(false);
+  const evalTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (evalTimerRef.current) {
+        clearTimeout(evalTimerRef.current);
+      }
+    };
+  }, []);
 
   const componentPalette = [
     { type: 'LOAD_BALANCER', label: 'Load Balancer', icon: Network, tech: 'NGINX / HAProxy' },
@@ -76,6 +85,7 @@ export default function SystemDesignCanvas({
   };
 
   const handleRunEvaluation = () => {
+    if (isEvaluating) return;
     setIsEvaluating(true);
     // Instant client-side heuristic evaluation
     const spofs = [];
@@ -104,7 +114,10 @@ export default function SystemDesignCanvas({
 
     const score = Math.max(40, Math.min(98, 85 - spofs.length * 15 + (hasCache ? 8 : 0) + (hasLB ? 7 : 0)));
 
-    setTimeout(() => {
+    if (evalTimerRef.current) {
+      clearTimeout(evalTimerRef.current);
+    }
+    evalTimerRef.current = setTimeout(() => {
       setEvaluationResult({
         scalabilityScore: score,
         availabilityScore: Math.max(50, 100 - spofs.length * 18),
@@ -112,6 +125,7 @@ export default function SystemDesignCanvas({
         recommendations: recs,
       });
       setIsEvaluating(false);
+      evalTimerRef.current = null;
       if (onEvaluate) {
         onEvaluate({ nodes, edges, score, spofs });
       }
@@ -120,6 +134,11 @@ export default function SystemDesignCanvas({
 
   const loadPreset = (key) => {
     if (ARCHITECTURE_PRESETS[key]) {
+      if (evalTimerRef.current) {
+        clearTimeout(evalTimerRef.current);
+        evalTimerRef.current = null;
+      }
+      setIsEvaluating(false);
       setNodes(ARCHITECTURE_PRESETS[key].nodes);
       setEdges(ARCHITECTURE_PRESETS[key].edges);
       setSelectedNodeId(null);
