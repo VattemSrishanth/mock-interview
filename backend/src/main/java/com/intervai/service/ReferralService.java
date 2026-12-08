@@ -34,7 +34,7 @@ public class ReferralService {
      */
     @Transactional(readOnly = true)
     public ReferralValidationDto validateReferralCode(Long currentUserId, ValidateReferralRequest request) {
-        if (request.getReferralCode() == null || request.getReferralCode().trim().isEmpty()) {
+        if (request == null || request.getReferralCode() == null || request.getReferralCode().trim().isEmpty()) {
             return ReferralValidationDto.builder()
                     .valid(false)
                     .discountPaise(0L)
@@ -68,7 +68,7 @@ public class ReferralService {
         }
 
         UserCreditWallet referrer = referrerOpt.get();
-        String referrerName = maskName(referrer.getUser().getName());
+        String referrerName = maskName(referrer.getUser() != null ? referrer.getUser().getName() : null);
 
         long discountPaise = 2000L; // default ₹20 discount
         PricingPlanTier tier = request.getPlanTier();
