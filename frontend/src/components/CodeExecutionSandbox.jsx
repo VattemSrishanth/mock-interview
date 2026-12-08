@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Editor from '@monaco-editor/react';
 import { 
   Play, 
@@ -547,6 +547,15 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
   const [result, setResult] = useState(null);
   const [copied, setCopied] = useState(false);
   const [inserted, setInserted] = useState(false);
+  const copyTimerRef = useRef(null);
+  const insertTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (insertTimerRef.current) clearTimeout(insertTimerRef.current);
+    };
+  }, []);
 
   // Auto-sync code template if user hasn't written custom code and question changes
   useEffect(() => {
@@ -611,9 +620,10 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
 
   const handleCopyCode = async () => {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard?.writeText(code);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       // ignore
     }
@@ -627,7 +637,8 @@ export default function CodeExecutionSandbox({ onInsertIntoAnswer, currentQuesti
       : codeSnippet;
     onInsertIntoAnswer(formatted);
     setInserted(true);
-    setTimeout(() => setInserted(false), 2500);
+    if (insertTimerRef.current) clearTimeout(insertTimerRef.current);
+    insertTimerRef.current = setTimeout(() => setInserted(false), 2500);
   };
 
   return (
