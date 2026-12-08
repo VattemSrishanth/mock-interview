@@ -37,9 +37,14 @@ export const getStreakData = () => {
   }
 };
 
-export const calculateStreakUpdate = (currentData, todayIsoDate = new Date().toISOString().split('T')[0]) => {
+export const calculateStreakUpdate = (
+  currentData,
+  todayIsoDate = new Date().toISOString().split('T')[0],
+  earnedXp = 50
+) => {
   const data = { ...currentData };
   const lastDate = data.lastCompletedDate;
+  const safeXp = Number.isFinite(Number(earnedXp)) && Number(earnedXp) > 0 ? Number(earnedXp) : 50;
 
   if (lastDate === todayIsoDate) {
     // Already completed today
@@ -68,14 +73,14 @@ export const calculateStreakUpdate = (currentData, todayIsoDate = new Date().toI
 
   data.lastCompletedDate = todayIsoDate;
   data.totalWorkoutsCompleted = (data.totalWorkoutsCompleted || 0) + 1;
-  data.totalXp = (data.totalXp || 0) + 50;
+  data.totalXp = (data.totalXp || 0) + safeXp;
 
   return { updated: true, data };
 };
 
 export const recordWorkoutCompletion = (earnedXp = 50) => {
   const current = getStreakData();
-  const { updated, data } = calculateStreakUpdate(current);
+  const { updated, data } = calculateStreakUpdate(current, undefined, earnedXp);
   if (updated) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
