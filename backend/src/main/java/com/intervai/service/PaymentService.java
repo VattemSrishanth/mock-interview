@@ -50,13 +50,13 @@ public class PaymentService {
      */
     @Transactional
     public PaymentOrderResponse createUpiOrder(Long userId, CreateOrderRequest request) {
+        if (request == null || request.getPlanTier() == null) {
+            throw new BadRequestException("Pricing plan tier is required");
+        }
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + userId));
 
         PricingPlanTier tier = request.getPlanTier();
-        if (tier == null) {
-            throw new BadRequestException("Pricing plan tier is required");
-        }
 
         Long baseAmountPaise = tier.getAmountPaise();
         Long discountPaise = 0L;
@@ -131,7 +131,13 @@ public class PaymentService {
      */
     @Transactional
     public WalletSummaryDto verifyPayment(Long userId, VerifyPaymentRequest request) {
-        PaymentTransaction transaction = transactionRepository.findByOrderId(request.getOrderId())
+        if (request == null || request.getOrderId() == null || request.getOrderId().isBlank()) {
+            throw new BadRequestException("Order ID is required to verify payment");
+        }
+        if (request.getPaymentId() == null || request.getPaymentId().isBlank()) {
+            throw new BadRequestException("Payment reference ID is required");
+        }
+        PaymentTransaction transaction = transactionRepository.findByOrderId(request.getOrderId().trim())
                 .orElseThrow(() -> new ResourceNotFoundException("Payment transaction not found for order: " + request.getOrderId()));
 
         if (!transaction.getUser().getId().equals(userId)) {
