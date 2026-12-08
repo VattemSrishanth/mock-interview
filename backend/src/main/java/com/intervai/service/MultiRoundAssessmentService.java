@@ -5,6 +5,7 @@ import com.intervai.dto.MultiRoundAssessmentDto;
 import com.intervai.entity.AssessmentPipelineStatus;
 import com.intervai.entity.AssessmentRoundType;
 import com.intervai.entity.PlacementCompanyTier;
+import com.intervai.exception.BadRequestException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -57,6 +58,9 @@ public class MultiRoundAssessmentService {
     }
 
     public MultiRoundAssessmentDto recordRoundResult(String pipelineId, AssessmentRoundResultDto result) {
+        if (result == null) {
+            throw new BadRequestException("Assessment round result payload is required.");
+        }
         return submitRoundResult(
                 pipelineId,
                 result.getRoundType(),
@@ -69,15 +73,26 @@ public class MultiRoundAssessmentService {
 
     public MultiRoundAssessmentDto submitRoundResult(String pipelineId, AssessmentRoundType roundType, int score,
                                                       String keyStrengths, String areasForImprovement, List<String> roundTags) {
+        if (pipelineId == null || pipelineId.isBlank()) {
+            throw new BadRequestException("Pipeline id is required.");
+        }
         MultiRoundAssessmentDto pipeline = getPipeline(pipelineId);
-        
+
+        if (pipeline.getStatus() == AssessmentPipelineStatus.ROUND_FAILED
+                || pipeline.getStatus() == AssessmentPipelineStatus.OFFER_EXTENDED
+                || pipeline.getStatus() == AssessmentPipelineStatus.REJECTED
+                || pipeline.getRoundResults().size() >= pipeline.getTotalRounds()) {
+            throw new BadRequestException("Assessment pipeline is already closed for further round submissions.");
+        }
+
+        int boundedScore = Math.max(0, Math.min(100, score));
         int requiredCutoff = (int) Math.round(pipeline.getCutoffThreshold());
-        boolean passed = score >= requiredCutoff;
-        
+        boolean passed = boundedScore >= requiredCutoff;
+
         AssessmentRoundResultDto roundResult = new AssessmentRoundResultDto(
                 roundType,
                 pipeline.getRoundResults().size() + 1,
-                score,
+                boundedScore,
                 requiredCutoff,
                 passed,
                 keyStrengths != null ? keyStrengths : "Solid demonstration of problem-solving approach and technical baseline.",
