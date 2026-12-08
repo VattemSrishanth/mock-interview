@@ -1,6 +1,7 @@
 package com.intervai.service;
 
 import com.intervai.dto.*;
+import com.intervai.exception.BadRequestException;
 import com.intervai.exception.ResourceNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -24,13 +25,17 @@ public class RecruiterTalentPipelineService {
     public List<CandidateApplicationDto> listApplications(RecruiterPipelineStage stage, String targetCompany, Double minScore) {
         return applicationStore.values().stream()
                 .filter(app -> stage == null || app.getStage() == stage)
-                .filter(app -> targetCompany == null || targetCompany.isBlank() || app.getTargetCompany().equalsIgnoreCase(targetCompany.trim()))
+                .filter(app -> targetCompany == null || targetCompany.isBlank()
+                        || (app.getTargetCompany() != null && app.getTargetCompany().equalsIgnoreCase(targetCompany.trim())))
                 .filter(app -> minScore == null || app.getOverallScore() >= minScore)
                 .sorted(Comparator.comparing(CandidateApplicationDto::getOverallScore).reversed())
                 .collect(Collectors.toList());
     }
 
     public CandidateApplicationDto getApplication(String applicationId) {
+        if (applicationId == null || applicationId.isBlank()) {
+            throw new BadRequestException("Candidate application id is required.");
+        }
         CandidateApplicationDto app = applicationStore.get(applicationId);
         if (app == null) {
             throw new ResourceNotFoundException("Candidate application not found: " + applicationId);
@@ -39,6 +44,9 @@ public class RecruiterTalentPipelineService {
     }
 
     public CandidateApplicationDto advanceStage(String applicationId, RecruiterPipelineStage nextStage) {
+        if (nextStage == null) {
+            throw new BadRequestException("Next pipeline stage is required.");
+        }
         CandidateApplicationDto app = getApplication(applicationId);
         app.setStage(nextStage);
         app.setLastEvaluatedAt(LocalDateTime.now());
@@ -47,7 +55,9 @@ public class RecruiterTalentPipelineService {
     }
 
     public CandidateShortlistDto createShortlist(String shortlistName, String recruiterName, List<String> applicationIds) {
-        List<CandidateApplicationDto> list = applicationIds.stream()
+        List<String> safeIds = applicationIds != null ? applicationIds : Collections.emptyList();
+        List<CandidateApplicationDto> list = safeIds.stream()
+                .filter(Objects::nonNull)
                 .map(applicationStore::get)
                 .filter(Objects::nonNull)
                 .collect(Collectors.toList());
@@ -86,6 +96,9 @@ public class RecruiterTalentPipelineService {
     }
 
     public CampusBatchInviteDto validateBatchInvite(String token) {
+        if (token == null || token.isBlank()) {
+            throw new BadRequestException("Campus invitation token is required.");
+        }
         CampusBatchInviteDto batch = batchInviteStore.get(token.toUpperCase().trim());
         if (batch == null || (batch.getExpiresAt() != null && batch.getExpiresAt().isBefore(LocalDateTime.now()))) {
             throw new ResourceNotFoundException("Invalid or expired campus invitation token: " + token);
