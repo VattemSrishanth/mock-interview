@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { authApi } from '../api/auth';
 import { interviewApi } from '../api/interview';
@@ -45,6 +45,15 @@ export default function ProfilePage() {
   const [credentials, setCredentials] = useState([]);
   const [loadingCredentials, setLoadingCredentials] = useState(false);
   const [copiedId, setCopiedId] = useState(null);
+  const successTimerRef = useRef(null);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (successTimerRef.current) clearTimeout(successTimerRef.current);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const jobRoles = [
     'Frontend Developer',
@@ -138,7 +147,8 @@ export default function ProfilePage() {
 
       updateUserProfile(updatedUser);
       setSuccessMessage('Profile and interview preferences updated successfully!');
-      setTimeout(() => setSuccessMessage(''), 4000);
+      if (successTimerRef.current) clearTimeout(successTimerRef.current);
+      successTimerRef.current = setTimeout(() => setSuccessMessage(''), 4000);
     } catch (err) {
       setErrorMessage(err.response?.data?.message || 'Failed to update profile settings.');
     } finally {
@@ -587,7 +597,8 @@ export default function ProfilePage() {
                             onClick={() => {
                               navigator.clipboard?.writeText(shareUrl);
                               setCopiedId(item.id);
-                              setTimeout(() => setCopiedId(null), 1500);
+                              if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+                              copyTimerRef.current = setTimeout(() => setCopiedId(null), 1500);
                             }}
                             className="text-zinc-400 hover:text-white flex items-center gap-1 transition text-[11px]"
                           >
