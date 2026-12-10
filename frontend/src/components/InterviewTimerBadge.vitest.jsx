@@ -38,4 +38,22 @@ describe('InterviewTimerBadge and KeyboardShortcutsHint Components', () => {
     fireEvent.click(closeBtn);
     expect(screen.queryByRole('dialog')).toBeNull();
   });
+
+  it('closes keyboard shortcuts dialog on Escape and clamps non-finite timer props', () => {
+    render(
+      <>
+        <InterviewTimerBadge elapsedSeconds={Infinity} isRecording={false} />
+        <KeyboardShortcutsHint />
+      </>
+    );
+
+    expect(screen.getByText('00:00')).toBeDefined();
+    expect(screen.getByText('Introductory')).toBeDefined();
+
+    fireEvent.click(screen.getByRole('button', { name: /Toggle keyboard shortcuts/i }));
+    expect(screen.getByRole('dialog', { name: /Interview keyboard shortcuts/i })).toBeDefined();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
 });
