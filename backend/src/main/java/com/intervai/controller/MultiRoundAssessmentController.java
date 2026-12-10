@@ -36,12 +36,18 @@ public class MultiRoundAssessmentController {
     }
 
     @PostMapping("/pipeline/start")
-    public ResponseEntity<MultiRoundAssessmentDto> startPipeline(@RequestBody Map<String, String> request) {
-        String candidateName = request.getOrDefault("candidateName", "Candidate");
-        String targetCompany = request.getOrDefault("targetCompany", "Google");
-        String roleTitle = request.getOrDefault("roleTitle", "Software Development Engineer");
+    public ResponseEntity<MultiRoundAssessmentDto> startPipeline(
+            @RequestBody(required = false) Map<String, String> request) {
+        Map<String, String> safeRequest = request != null ? request : Map.of();
+        String candidateName = nonBlankOrDefault(safeRequest.get("candidateName"), "Candidate");
+        String targetCompany = nonBlankOrDefault(safeRequest.get("targetCompany"), "Google");
+        String roleTitle = nonBlankOrDefault(safeRequest.get("roleTitle"), "Software Development Engineer");
         MultiRoundAssessmentDto pipeline = assessmentService.createPipeline(candidateName, targetCompany, roleTitle);
         return ResponseEntity.ok(pipeline);
+    }
+
+    private static String nonBlankOrDefault(String value, String fallback) {
+        return value != null && !value.isBlank() ? value.trim() : fallback;
     }
 
     @GetMapping("/pipeline/{pipelineId}")
@@ -82,8 +88,9 @@ public class MultiRoundAssessmentController {
     }
 
     @PostMapping("/workout/validate")
-    public ResponseEntity<Map<String, Object>> validateWorkout(@RequestBody Map<String, Integer> payload) {
-        int selected = payload.getOrDefault("selectedOption", -1);
+    public ResponseEntity<Map<String, Object>> validateWorkout(
+            @RequestBody(required = false) Map<String, Integer> payload) {
+        int selected = payload != null ? payload.getOrDefault("selectedOption", -1) : -1;
         boolean correct = workoutService.validateAnswer(selected);
         return ResponseEntity.ok(Map.of(
                 "correct", correct,
