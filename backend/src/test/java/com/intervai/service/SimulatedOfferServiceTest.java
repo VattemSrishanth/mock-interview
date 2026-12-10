@@ -3,6 +3,7 @@ package com.intervai.service;
 import com.intervai.dto.MultiRoundAssessmentDto;
 import com.intervai.dto.SimulatedOfferDto;
 import com.intervai.entity.PlacementCompanyTier;
+import com.intervai.exception.BadRequestException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -51,5 +52,21 @@ class SimulatedOfferServiceTest {
         assertEquals("Qualified Candidate", offer.getCandidateName());
         assertEquals(PlacementCompanyTier.TIER_2_GROWTH, offer.getCompanyTier());
         assertEquals(74.5, offer.getPercentileScore());
+    }
+
+    @Test
+    void generateOffer_RejectsNullPipelineAndDefaultsBlankCompanyName() {
+        assertThrows(BadRequestException.class, () -> service.generateOffer(null, "Srishanth"));
+
+        MultiRoundAssessmentDto pipeline = new MultiRoundAssessmentDto();
+        pipeline.setCompanyTier(PlacementCompanyTier.TIER_3_ENTERPRISE);
+        pipeline.setCompanyName("   ");
+        pipeline.setCumulativeScore(62.0);
+
+        SimulatedOfferDto offer = service.generateOffer(pipeline, "  Srishanth  ");
+        assertEquals("Srishanth", offer.getCandidateName());
+        assertEquals("Technology Partner", offer.getCompanyName());
+        assertEquals(85000000L, offer.getTotalCompensationPaise());
+        assertEquals(60.0, offer.getPercentileScore());
     }
 }
