@@ -4,6 +4,7 @@ import com.intervai.dto.UpdateProfileRequest;
 import com.intervai.dto.UserDto;
 import com.intervai.entity.Skill;
 import com.intervai.entity.User;
+import com.intervai.exception.BadRequestException;
 import com.intervai.exception.ResourceNotFoundException;
 import com.intervai.repository.InterviewRepository;
 import com.intervai.repository.SkillRepository;
@@ -14,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -35,20 +37,33 @@ public class UserService {
 
     @Transactional
     public UserDto updateUserProfile(Long userId, UpdateProfileRequest request) {
+        if (request == null) {
+            throw new BadRequestException("Profile update request cannot be null");
+        }
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + userId));
 
-        user.setName(request.getName());
-        if (request.getTargetRole() != null) user.setTargetRole(request.getTargetRole());
-        if (request.getExperience() != null) user.setExperience(request.getExperience());
-        if (request.getCareerGoal() != null) user.setCareerGoal(request.getCareerGoal());
-        if (request.getAvatarUrl() != null) user.setAvatarUrl(request.getAvatarUrl());
+        if (request.getName() != null && !request.getName().isBlank()) {
+            user.setName(request.getName().trim());
+        }
+        if (request.getTargetRole() != null) user.setTargetRole(request.getTargetRole().trim());
+        if (request.getExperience() != null) user.setExperience(request.getExperience().trim());
+        if (request.getCareerGoal() != null) user.setCareerGoal(request.getCareerGoal().trim());
+        if (request.getAvatarUrl() != null) user.setAvatarUrl(request.getAvatarUrl().trim());
 
         if (request.getSkills() != null) {
             Set<Skill> updatedSkills = new HashSet<>();
+            Set<String> seenSkills = new HashSet<>();
             for (String skillName : request.getSkills()) {
-                Skill skill = skillRepository.findByNameIgnoreCase(skillName.trim())
-                        .orElseGet(() -> skillRepository.save(Skill.builder().name(skillName.trim()).category("General").build()));
+                if (skillName == null || skillName.isBlank()) {
+                    continue;
+                }
+                String trimmed = skillName.trim();
+                if (!seenSkills.add(trimmed.toLowerCase(Locale.ROOT))) {
+                    continue;
+                }
+                Skill skill = skillRepository.findByNameIgnoreCase(trimmed)
+                        .orElseGet(() -> skillRepository.save(Skill.builder().name(trimmed).category("General").build()));
                 updatedSkills.add(skill);
             }
             user.setSkills(updatedSkills);
@@ -94,13 +109,13 @@ public class UserService {
         Double avgScore = interviewRepository.findAverageScoreByUserId(user.getId());
         Integer bestScore = interviewRepository.findMaxScoreByUserId(user.getId());
 
-        List<String> roles = user.getRoles().stream()
-                .map(r -> r.getName().name())
-                .collect(Collectors.toList());
+        List<String> roles = user.getRoles() != null
+                ? user.getRoles().stream().map(r -> r.getName().name()).collect(Collectors.toList())
+                : List.of();
 
-        List<String> skills = user.getSkills().stream()
-                .map(Skill::getName)
-                .collect(Collectors.toList());
+        List<String> skills = user.getSkills() != null
+                ? user.getSkills().stream().map(Skill::getName).collect(Collectors.toList())
+                : List.of();
 
         return UserDto.builder()
                 .id(user.getId())
@@ -113,7 +128,7 @@ public class UserService {
                 .interviewStreak(user.getInterviewStreak() != null ? user.getInterviewStreak() : 0)
                 .roles(roles)
                 .skills(skills)
-                .totalInterviews(totalInterviews)
+                .totalInterviews(totalInterviews != null ? totalInterviews : 0L)
                 .averageScore(avgScore != null ? Math.round(avgScore * 10.0) / 10.0 : 0.0)
                 .bestScore(bestScore != null ? bestScore : 0)
                 .createdAt(user.getCreatedAt())
