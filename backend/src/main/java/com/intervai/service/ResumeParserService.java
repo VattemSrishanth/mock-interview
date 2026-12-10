@@ -225,7 +225,8 @@ public class ResumeParserService {
         String lower = text.toLowerCase();
         List<String> found = new ArrayList<>();
         for (String skill : COMMON_SKILLS) {
-            Pattern pattern = Pattern.compile("\\b" + Pattern.quote(skill.toLowerCase()) + "\\b");
+            // Use identifier lookarounds instead of \b so skills with symbols (C++, C#, .NET, Node.js) match reliably
+            Pattern pattern = Pattern.compile("(?<![a-z0-9_])" + Pattern.quote(skill.toLowerCase(Locale.ROOT)) + "(?![a-z0-9_])");
             if (pattern.matcher(lower).find()) {
                 found.add(skill);
             }
@@ -241,11 +242,14 @@ public class ResumeParserService {
         if (lower.contains("machine learning") || lower.contains("deep learning") || lower.contains("pytorch") || lower.contains("tensorflow")) {
             return "Machine Learning Engineer";
         }
-        if (lower.contains("devops") || lower.contains("kubernetes") || lower.contains("terraform") || lower.contains("ci/cd")) {
+        if (lower.contains("devops") || lower.contains("kubernetes") || lower.contains("terraform")) {
             return "DevOps Engineer";
         }
-        if (lower.contains("react") && (lower.contains("java") || lower.contains("node") || lower.contains("spring") || lower.contains("python"))) {
+        if (lower.contains("full stack") || (lower.contains("react") && (lower.contains("java") || lower.contains("node") || lower.contains("spring") || lower.contains("python")))) {
             return "Full Stack Developer";
+        }
+        if (lower.contains("ci/cd")) {
+            return "DevOps Engineer";
         }
         if (lower.contains("react") || lower.contains("vue") || lower.contains("angular") || lower.contains("css") || lower.contains("frontend")) {
             return "Frontend Developer";
