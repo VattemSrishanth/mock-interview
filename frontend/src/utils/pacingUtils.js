@@ -6,14 +6,19 @@
 export const DEFAULT_TARGET_MAX_SECONDS = 180;
 export const DEFAULT_OPTIMAL_START_SECONDS = 60;
 
+const finiteOr = (value, fallback) => {
+  const num = Number(value);
+  return Number.isFinite(num) ? num : fallback;
+};
+
 /**
  * Formats an elapsed duration in seconds into MM:SS.
- * Safely clamps negative or non-numeric inputs to 00:00.
+ * Safely clamps negative, NaN, or infinite inputs to 00:00.
  * @param {number} seconds
  * @returns {string}
  */
 export function formatElapsedTime(seconds = 0) {
-  const safeSeconds = Math.max(0, Math.floor(Number(seconds) || 0));
+  const safeSeconds = Math.max(0, Math.floor(finiteOr(seconds, 0)));
   const mins = Math.floor(safeSeconds / 60);
   const secs = safeSeconds % 60;
   return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
@@ -30,9 +35,12 @@ export function evaluateResponsePacing(
   optimalStartSeconds = DEFAULT_OPTIMAL_START_SECONDS,
   targetMaxSeconds = DEFAULT_TARGET_MAX_SECONDS
 ) {
-  const safeElapsed = Math.max(0, Math.floor(Number(elapsedSeconds) || 0));
-  const safeMax = Math.max(30, Number(targetMaxSeconds) || DEFAULT_TARGET_MAX_SECONDS);
-  const safeOptimalStart = Math.min(safeMax - 15, Math.max(15, Number(optimalStartSeconds) || DEFAULT_OPTIMAL_START_SECONDS));
+  const safeElapsed = Math.max(0, Math.floor(finiteOr(elapsedSeconds, 0)));
+  const safeMax = Math.max(30, finiteOr(targetMaxSeconds, DEFAULT_TARGET_MAX_SECONDS));
+  const safeOptimalStart = Math.min(
+    safeMax - 15,
+    Math.max(15, finiteOr(optimalStartSeconds, DEFAULT_OPTIMAL_START_SECONDS))
+  );
 
   const progressPercent = Math.min(100, Math.round((safeElapsed / safeMax) * 100));
   const mins = Math.floor(safeElapsed / 60);
