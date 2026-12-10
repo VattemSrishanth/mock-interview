@@ -3,6 +3,7 @@ package com.intervai.service;
 import com.intervai.dto.MultiRoundAssessmentDto;
 import com.intervai.dto.SimulatedOfferDto;
 import com.intervai.entity.PlacementCompanyTier;
+import com.intervai.exception.BadRequestException;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
@@ -20,9 +21,14 @@ public class SimulatedOfferService {
     }
 
     public SimulatedOfferDto generateOffer(MultiRoundAssessmentDto pipeline, String candidateName) {
+        if (pipeline == null) {
+            throw new BadRequestException("Assessment pipeline is required to generate an offer");
+        }
         PlacementCompanyTier tier = pipeline.getCompanyTier() != null ? pipeline.getCompanyTier() : PlacementCompanyTier.TIER_2_GROWTH;
-        String name = candidateName != null && !candidateName.isBlank() ? candidateName : "Qualified Candidate";
-        String company = pipeline.getCompanyName();
+        String name = candidateName != null && !candidateName.isBlank() ? candidateName.trim() : "Qualified Candidate";
+        String company = pipeline.getCompanyName() != null && !pipeline.getCompanyName().isBlank()
+                ? pipeline.getCompanyName().trim()
+                : "Technology Partner";
         double score = pipeline.getCumulativeScore();
 
         SimulatedOfferDto offer = new SimulatedOfferDto();
