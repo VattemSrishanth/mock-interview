@@ -1,6 +1,7 @@
 package com.intervai.controller;
 
 import com.intervai.dto.*;
+import com.intervai.exception.BadRequestException;
 import com.intervai.security.UserPrincipal;
 import com.intervai.service.PeerInterviewRoomService;
 import lombok.Data;
@@ -53,9 +54,16 @@ public class PeerInterviewController {
     @PostMapping("/join")
     public ResponseEntity<PeerInterviewRoomDto> joinRoom(
             @AuthenticationPrincipal UserPrincipal userPrincipal,
-            @RequestBody JoinPeerRoomRequest req) {
+            @RequestBody(required = false) JoinPeerRoomRequest req) {
+        if (req == null || req.getRoomCode() == null || req.getRoomCode().isBlank()) {
+            throw new BadRequestException("Room code is required to join a peer room");
+        }
         Long userId = userPrincipal != null ? userPrincipal.getId() : 1002L;
-        String userName = userPrincipal != null ? userPrincipal.getUsername() : (req.getParticipantName() != null ? req.getParticipantName() : "Peer Candidate");
+        String userName = userPrincipal != null
+                ? userPrincipal.getUsername()
+                : (req.getParticipantName() != null && !req.getParticipantName().isBlank()
+                        ? req.getParticipantName().trim()
+                        : "Peer Candidate");
 
         PeerInterviewRoomDto room = peerInterviewRoomService.joinRoom(req.getRoomCode(), userId, userName);
         return ResponseEntity.ok(room);
@@ -69,15 +77,19 @@ public class PeerInterviewController {
     @PutMapping("/{roomCode}/code")
     public ResponseEntity<PeerInterviewRoomDto> updateCode(
             @PathVariable String roomCode,
-            @RequestBody CodeUpdateRequest req) {
-        return ResponseEntity.ok(peerInterviewRoomService.updateCodeSnapshot(roomCode, req.getCode()));
+            @RequestBody(required = false) CodeUpdateRequest req) {
+        String code = req != null ? req.getCode() : "";
+        return ResponseEntity.ok(peerInterviewRoomService.updateCodeSnapshot(roomCode, code));
     }
 
     @PostMapping("/{roomCode}/rubric")
     public ResponseEntity<PeerInterviewRoomDto> submitRubric(
             @AuthenticationPrincipal UserPrincipal userPrincipal,
             @PathVariable String roomCode,
-            @RequestBody PeerRubricEvaluationDto rubric) {
+            @RequestBody(required = false) PeerRubricEvaluationDto rubric) {
+        if (rubric == null) {
+            throw new BadRequestException("Rubric evaluation payload is required");
+        }
         Long userId = userPrincipal != null ? userPrincipal.getId() : (rubric.getReviewerUserId() != null ? rubric.getReviewerUserId() : 1001L);
         return ResponseEntity.ok(peerInterviewRoomService.submitPeerEvaluation(roomCode, userId, rubric));
     }
