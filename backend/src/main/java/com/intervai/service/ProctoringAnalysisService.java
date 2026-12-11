@@ -1,6 +1,7 @@
 package com.intervai.service;
 
 import com.intervai.dto.*;
+import com.intervai.exception.BadRequestException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +19,9 @@ public class ProctoringAnalysisService {
      * Evaluates continuous client telemetry and generates an integrity audit report.
      */
     public ProctoringAuditReportDto evaluateSessionTelemetry(ProctoringTelemetryDto telemetry, String candidateName) {
+        if (telemetry == null) {
+            throw new BadRequestException("Proctoring telemetry payload is required");
+        }
         double score = 100.0;
         List<String> flags = new ArrayList<>();
 
@@ -37,12 +41,14 @@ public class ProctoringAnalysisService {
         // 2. Gaze tracking distribution
         GazeAttentionZoneDto gaze = telemetry.getGazeDistribution();
         if (gaze != null) {
-            if (gaze.getCenterScreenPercentage() < 70.0) {
-                double gazeDeduction = (70.0 - gaze.getCenterScreenPercentage()) * 0.5;
+            double centerPct = Math.max(0.0, Math.min(100.0, gaze.getCenterScreenPercentage()));
+            double downwardPct = Math.max(0.0, Math.min(100.0, gaze.getDownwardLookawayPercentage()));
+            if (centerPct < 70.0) {
+                double gazeDeduction = (70.0 - centerPct) * 0.5;
                 score -= gazeDeduction;
-                flags.add(String.format("Off-screen visual distraction detected (Center gaze: %.1f%%).", gaze.getCenterScreenPercentage()));
+                flags.add(String.format("Off-screen visual distraction detected (Center gaze: %.1f%%).", centerPct));
             }
-            if (gaze.getDownwardLookawayPercentage() > 20.0) {
+            if (downwardPct > 20.0) {
                 score -= 10.0;
                 flags.add("Prolonged downward visual fixation (possible secondary screen or notes).");
             }
@@ -51,6 +57,9 @@ public class ProctoringAnalysisService {
         // 3. Severe anomalies
         if (telemetry.getActiveAnomalies() != null) {
             for (ProctoringAnomalyType anomaly : telemetry.getActiveAnomalies()) {
+                if (anomaly == null) {
+                    continue;
+                }
                 switch (anomaly) {
                     case MULTIPLE_FACES -> {
                         score -= 25.0;
@@ -91,7 +100,7 @@ public class ProctoringAnalysisService {
                 .reportId("PROC-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase())
                 .sessionToken(telemetry.getSessionToken())
                 .candidateUserId(telemetry.getCandidateUserId())
-                .candidateName(candidateName != null ? candidateName : "Candidate")
+                .candidateName(candidateName != null && !candidateName.isBlank() ? candidateName.trim() : "Candidate")
                 .integrityScore(finalScore)
                 .verifiedClear(clear)
                 .proctoringVerdict(verdict)
