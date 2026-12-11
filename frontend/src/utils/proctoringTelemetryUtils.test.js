@@ -62,3 +62,35 @@ test('summarizeProctoringRisk classifies LOW, MODERATE, HIGH, and UNKNOWN states
   assert.deepEqual(summarizeProctoringRisk({ score: 78, isCleared: true }), { riskLevel: 'MODERATE', requiresReview: false });
   assert.deepEqual(summarizeProctoringRisk({ score: 50, isCleared: false }), { riskLevel: 'HIGH', requiresReview: true });
 });
+
+test('handles invalid gaze inputs, off-screen focus, and null anomalies safely', () => {
+  const offScreen = evaluateGazeDistribution({
+    centerDurationMs: 20000,
+    leftDurationMs: 20000,
+    rightDurationMs: 20000,
+    downDurationMs: 40000,
+  });
+  assert.equal(offScreen.primaryGazeFocus, 'OFF_SCREEN');
+
+  const clamped = evaluateGazeDistribution({
+    centerDurationMs: -100,
+    leftDurationMs: Number.NaN,
+    rightDurationMs: 0,
+    downDurationMs: 0,
+  });
+  assert.equal(clamped.centerScreenPercentage, 0);
+
+  const safeHealth = computeIntegrityHealthScore({
+    tabSwitches: -3,
+    windowBlurs: Number.NaN,
+    centerGazePct: 90,
+    anomalies: null,
+  });
+  assert.equal(safeHealth.score, 100);
+
+  const withAudioAnomaly = computeIntegrityHealthScore({
+    centerGazePct: 90,
+    anomalies: ['AUDIO_BACKGROUND_VOICES'],
+  });
+  assert.equal(withAudioAnomaly.score, 90);
+});
