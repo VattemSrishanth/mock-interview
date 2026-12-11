@@ -62,7 +62,10 @@ public class StarEvaluationService {
                 : "Use active 'I' statements rather than generic 'we' statements to clarify your contribution.";
 
         // 4. Result Analysis
-        boolean hasMetrics = lower.matches(".*\\b(\\d+%|\\d+ percent|increased|reduced|improved|boosted|saved|awarded|deployed|stars|users|ms|seconds)\\b.*");
+        boolean hasMetrics = java.util.regex.Pattern
+                .compile("(?<![a-z0-9_])(\\d+\\s*(?:%|percent|ms|seconds?|x)|increased|reduced|improved|boosted|saved|awarded|deployed|stars|users)(?![a-z0-9_])")
+                .matcher(lower)
+                .find();
         int resultScore = hasMetrics ? 9 : (lower.contains("result") || lower.contains("finally") || lower.contains("successfully") ? 6 : 4);
         String resultFeedback = hasMetrics
                 ? "Strong quantifiable business/technical impact demonstrated."
