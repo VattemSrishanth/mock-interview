@@ -76,11 +76,17 @@ public class TtsService {
                     .build()
     );
 
+    @org.springframework.beans.factory.annotation.Autowired
     public TtsService() {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(8000);
         factory.setReadTimeout(15000);
         this.restTemplate = new RestTemplate(factory);
+    }
+
+    TtsService(RestTemplate restTemplate, String openAiApiKey) {
+        this.restTemplate = restTemplate;
+        this.openAiApiKey = openAiApiKey;
     }
 
     public List<TtsPersonaDto> getAvailablePersonas() {
@@ -92,12 +98,12 @@ public class TtsService {
     }
 
     public byte[] synthesizeSpeech(TtsRequest request) {
-        if (!isCloudTtsEnabled()) {
-            log.debug("Cloud TTS is not configured (no OPENAI_API_KEY). Client will use Enhanced Natural Persona TTS.");
+        if (request == null || !StringUtils.hasText(request.getText())) {
             return null;
         }
 
-        if (!StringUtils.hasText(request.getText())) {
+        if (!isCloudTtsEnabled()) {
+            log.debug("Cloud TTS is not configured (no OPENAI_API_KEY). Client will use Enhanced Natural Persona TTS.");
             return null;
         }
 
@@ -112,7 +118,10 @@ public class TtsService {
                     .orElse("nova");
         }
 
-        String cacheKey = voice + ":" + request.getSpeed() + ":" + request.getText().trim();
+        double safeSpeed = request.getSpeed() != null && Double.isFinite(request.getSpeed())
+                ? Math.max(0.25, Math.min(4.0, request.getSpeed()))
+                : 1.0;
+        String cacheKey = voice + ":" + safeSpeed + ":" + request.getText().trim();
         if (audioCache.containsKey(cacheKey)) {
             return audioCache.get(cacheKey);
         }
@@ -122,7 +131,7 @@ public class TtsService {
             payload.put("model", "tts-1");
             payload.put("input", request.getText());
             payload.put("voice", voice);
-            payload.put("speed", request.getSpeed() != null ? request.getSpeed() : 1.0);
+            payload.put("speed", safeSpeed);
 
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
