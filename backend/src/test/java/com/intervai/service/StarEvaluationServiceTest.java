@@ -38,4 +38,20 @@ class StarEvaluationServiceTest {
         assertEquals("Exemplary STAR Structure", res.getStarVerdict());
         assertTrue(res.getActionableImprovements().isEmpty());
     }
+
+    @Test
+    void evaluateAnswer_DetectsPercentageAndMillisecondMetricsWithoutActionVerbs() {
+        String pctNarrative = "When our API stalled, my goal was to stabilize throughput for our checkout team. " +
+                "I refactored the worker pool to achieve 99% uptime.";
+        StarEvaluationResultDto pctResult = service.evaluateAnswer("Describe a reliability fix", pctNarrative);
+
+        assertTrue(pctResult.getDetectedStrengths().stream().anyMatch(s -> s.contains("quantifiable impact")));
+        assertEquals(9, pctResult.getResultScore());
+
+        String latencyNarrative = "When our cache warmed slowly, I tuned connection pooling and observed 40ms p95.";
+        StarEvaluationResultDto msResult = service.evaluateAnswer("Describe latency tuning", latencyNarrative);
+
+        assertTrue(msResult.getDetectedStrengths().stream().anyMatch(s -> s.contains("quantifiable impact")));
+        assertEquals(9, msResult.getResultScore());
+    }
 }
