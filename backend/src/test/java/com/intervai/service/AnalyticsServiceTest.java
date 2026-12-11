@@ -35,6 +35,8 @@ class AnalyticsServiceTest {
     @Test
     void resolveReadinessGrade_MapsScoreAndCompletionThresholds() {
         assertEquals("CALIBRATING", AnalyticsService.resolveReadinessGrade(92.0, 0));
+        assertEquals("CALIBRATING", AnalyticsService.resolveReadinessGrade(Double.NaN, 3));
+        assertEquals("CALIBRATING", AnalyticsService.resolveReadinessGrade(Double.POSITIVE_INFINITY, 2));
         assertEquals("PLACEMENT_READY", AnalyticsService.resolveReadinessGrade(86.5, 3));
         assertEquals("COMPETITIVE", AnalyticsService.resolveReadinessGrade(74.0, 2));
         assertEquals("FOUNDATIONAL", AnalyticsService.resolveReadinessGrade(61.5, 1));
