@@ -25,13 +25,18 @@ export const FILLER_WORDS = [
   'right'
 ];
 
+const safeNonNegativeInt = (value) => {
+  const num = Number(value);
+  return Number.isFinite(num) ? Math.max(0, Math.round(num)) : 0;
+};
+
 /**
  * Checks whether speaking pace falls in the optimal 120-160 WPM interview range.
  * @param {number} wordsPerMinute
  * @returns {boolean}
  */
 export function isOptimalPacing(wordsPerMinute) {
-  if (typeof wordsPerMinute !== 'number' || Number.isNaN(wordsPerMinute)) return false;
+  if (typeof wordsPerMinute !== 'number' || !Number.isFinite(wordsPerMinute)) return false;
   return wordsPerMinute >= 120 && wordsPerMinute <= 160;
 }
 
@@ -43,12 +48,13 @@ export function isOptimalPacing(wordsPerMinute) {
  * @returns {object} Speech telemetry analysis
  */
 export function analyzeSpeechTelemetry(text = '', durationSeconds = 0) {
-  if (!text || typeof text !== 'string') {
+  const safeDurationSeconds = safeNonNegativeInt(durationSeconds);
+  if (!text || typeof text !== 'string' || !text.trim()) {
     return {
       totalWords: 0,
       uniqueWords: 0,
       vocabularyDiversity: 0,
-      durationSeconds: Math.max(0, Math.round(durationSeconds)),
+      durationSeconds: safeDurationSeconds,
       wordsPerMinute: 0,
       pacingStatus: 'STANDBY',
       pacingLabel: 'Standby / Waiting for speech',
@@ -104,7 +110,7 @@ export function analyzeSpeechTelemetry(text = '', durationSeconds = 0) {
     }
   }
 
-  const duration = Math.max(1, Math.round(durationSeconds));
+  const duration = Math.max(1, safeDurationSeconds);
   const wordsPerMinute = totalWords > 0 && duration > 0 
     ? Math.round((totalWords / duration) * 60) 
     : 0;
@@ -208,7 +214,12 @@ export function analyzeSpeechTelemetry(text = '', durationSeconds = 0) {
 }
 
 export function classifySpeechClarityGrade(fillerPercentage = 0, wpm = 140) {
-  if (typeof fillerPercentage !== 'number' || typeof wpm !== 'number') {
+  if (
+    typeof fillerPercentage !== 'number' ||
+    !Number.isFinite(fillerPercentage) ||
+    typeof wpm !== 'number' ||
+    !Number.isFinite(wpm)
+  ) {
     return 'CALIBRATING';
   }
   if (fillerPercentage <= 2.5 && isOptimalPacing(wpm)) {
