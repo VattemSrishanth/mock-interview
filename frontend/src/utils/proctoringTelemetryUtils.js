@@ -3,18 +3,27 @@
  * Tracks window blur, tab switching, and simulated webcam gaze orientation.
  */
 
+const finiteOrZero = (val) => {
+  const num = Number(val);
+  return Number.isFinite(num) ? Math.max(0, num) : 0;
+};
+
 export function evaluateGazeDistribution({
   centerDurationMs = 85000,
   leftDurationMs = 5000,
   rightDurationMs = 6000,
   downDurationMs = 4000,
 } = {}) {
-  const total = Math.max(1, centerDurationMs + leftDurationMs + rightDurationMs + downDurationMs);
+  const safeCenter = finiteOrZero(centerDurationMs);
+  const safeLeft = finiteOrZero(leftDurationMs);
+  const safeRight = finiteOrZero(rightDurationMs);
+  const safeDown = finiteOrZero(downDurationMs);
+  const total = Math.max(1, safeCenter + safeLeft + safeRight + safeDown);
 
-  const centerScreenPercentage = Math.round((centerDurationMs / total) * 100 * 10) / 10;
-  const leftLookawayPercentage = Math.round((leftDurationMs / total) * 100 * 10) / 10;
-  const rightLookawayPercentage = Math.round((rightDurationMs / total) * 100 * 10) / 10;
-  const downwardLookawayPercentage = Math.round((downDurationMs / total) * 100 * 10) / 10;
+  const centerScreenPercentage = Math.round((safeCenter / total) * 100 * 10) / 10;
+  const leftLookawayPercentage = Math.round((safeLeft / total) * 100 * 10) / 10;
+  const rightLookawayPercentage = Math.round((safeRight / total) * 100 * 10) / 10;
+  const downwardLookawayPercentage = Math.round((safeDown / total) * 100 * 10) / 10;
 
   let primaryGazeFocus = 'CENTER';
   if (centerScreenPercentage < 65) {
@@ -40,38 +49,47 @@ export function computeIntegrityHealthScore({
   centerGazePct = 90,
   anomalies = [],
 } = {}) {
+  const safeTabs = finiteOrZero(tabSwitches);
+  const safeBlurs = finiteOrZero(windowBlurs);
+  const rawGaze = Number(centerGazePct);
+  const safeGaze = Number.isFinite(rawGaze) ? Math.max(0, Math.min(100, rawGaze)) : 90;
+  const safeAnomalies = Array.isArray(anomalies) ? anomalies : [];
+
   let score = 100;
   const deductionDetails = [];
 
   // Tab switch penalty (-6 per occurrence)
-  if (tabSwitches > 0) {
-    const tabPenalty = Math.min(30, tabSwitches * 6);
+  if (safeTabs > 0) {
+    const tabPenalty = Math.min(30, safeTabs * 6);
     score -= tabPenalty;
-    deductionDetails.push(`${tabSwitches} tab switch(es) detected (-${tabPenalty} pts)`);
+    deductionDetails.push(`${safeTabs} tab switch(es) detected (-${tabPenalty} pts)`);
   }
 
   // Window blur penalty (-4 per occurrence)
-  if (windowBlurs > 0) {
-    const blurPenalty = Math.min(20, windowBlurs * 4);
+  if (safeBlurs > 0) {
+    const blurPenalty = Math.min(20, safeBlurs * 4);
     score -= blurPenalty;
-    deductionDetails.push(`${windowBlurs} window unfocus event(s) (-${blurPenalty} pts)`);
+    deductionDetails.push(`${safeBlurs} window unfocus event(s) (-${blurPenalty} pts)`);
   }
 
   // Gaze penalty
-  if (centerGazePct < 75) {
-    const gazePenalty = Math.min(20, Math.round((75 - centerGazePct) * 0.6));
+  if (safeGaze < 75) {
+    const gazePenalty = Math.min(20, Math.round((75 - safeGaze) * 0.6));
     score -= gazePenalty;
-    deductionDetails.push(`Reduced center screen gaze: ${centerGazePct}% (-${gazePenalty} pts)`);
+    deductionDetails.push(`Reduced center screen gaze: ${safeGaze}% (-${gazePenalty} pts)`);
   }
 
   // Anomalies
-  for (const a of anomalies) {
+  for (const a of safeAnomalies) {
     if (a === 'MULTIPLE_FACES') {
       score -= 25;
       deductionDetails.push('Multiple faces detected in camera frame (-25 pts)');
     } else if (a === 'NO_FACE_DETECTED') {
       score -= 15;
       deductionDetails.push('Candidate absent from camera frame (-15 pts)');
+    } else if (a === 'AUDIO_BACKGROUND_VOICES') {
+      score -= 10;
+      deductionDetails.push('Background ambient speech detected (-10 pts)');
     }
   }
 
