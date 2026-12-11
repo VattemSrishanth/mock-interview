@@ -4,9 +4,11 @@ import com.intervai.dto.GazeAttentionZoneDto;
 import com.intervai.dto.ProctoringAnomalyType;
 import com.intervai.dto.ProctoringAuditReportDto;
 import com.intervai.dto.ProctoringTelemetryDto;
+import com.intervai.exception.BadRequestException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -67,5 +69,22 @@ class ProctoringAnalysisServiceTest {
         assertEquals("INTEGRITY_BREACH", report.getProctoringVerdict());
         assertTrue(report.getIntegrityScore() < 65.0);
         assertEquals("Candidate", report.getCandidateName());
+    }
+
+    @Test
+    void evaluateSessionTelemetry_RejectsNullTelemetryAndIgnoresNullAnomalies() {
+        assertThrows(BadRequestException.class, () -> service.evaluateSessionTelemetry(null, "Srishanth"));
+
+        ProctoringTelemetryDto telemetry = ProctoringTelemetryDto.builder()
+                .sessionToken("sess-flag-1")
+                .tabSwitchCount(3)
+                .activeAnomalies(Arrays.asList(null, ProctoringAnomalyType.NO_FACE_DETECTED))
+                .build();
+
+        ProctoringAuditReportDto report = service.evaluateSessionTelemetry(telemetry, "   ");
+        assertEquals("Candidate", report.getCandidateName());
+        assertEquals("FLAGGED_FOR_REVIEW", report.getProctoringVerdict());
+        assertFalse(report.isVerifiedClear());
+        assertEquals(67.0, report.getIntegrityScore());
     }
 }
