@@ -81,6 +81,19 @@ test('classifySpeechClarityGrade categorizes EXECUTIVE, PROFICIENT, and NEEDS_FO
   assert.equal(classifySpeechClarityGrade(5.0, 110), 'PROFICIENT');
   assert.equal(classifySpeechClarityGrade(9.0, 200), 'NEEDS_FOCUS');
   assert.equal(classifySpeechClarityGrade(null, 140), 'CALIBRATING');
+  assert.equal(classifySpeechClarityGrade(Number.NaN, 140), 'CALIBRATING');
+});
+
+test('clamps whitespace transcripts and non-finite durations safely', () => {
+  const blank = analyzeSpeechTelemetry('   \n\t  ', Infinity);
+  assert.equal(blank.totalWords, 0);
+  assert.equal(blank.durationSeconds, 0);
+  assert.equal(blank.pacingStatus, 'STANDBY');
+
+  const nanDuration = analyzeSpeechTelemetry('clean structured system answer', Number.NaN);
+  assert.equal(nanDuration.durationSeconds, 1);
+  assert.ok(Number.isFinite(nanDuration.wordsPerMinute));
+  assert.equal(isOptimalPacing(Infinity), false);
 });
 
 
