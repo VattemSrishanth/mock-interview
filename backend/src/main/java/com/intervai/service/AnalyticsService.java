@@ -157,7 +157,7 @@ public class AnalyticsService {
     }
 
     static String resolveReadinessGrade(double averageScore, long completedInterviews) {
-        if (completedInterviews <= 0) {
+        if (completedInterviews <= 0 || !Double.isFinite(averageScore)) {
             return "CALIBRATING";
         }
         if (averageScore >= 85.0) {
