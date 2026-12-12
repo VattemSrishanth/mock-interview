@@ -18,6 +18,8 @@ describe('billingUtils — UPI Micro-Transaction & Referral Math', () => {
     assert.equal(formatPaiseToRupees(0), '₹0');
     assert.equal(formatPaiseToRupees(-500), '₹0');
     assert.equal(formatPaiseToRupees(null), '₹0');
+    assert.equal(formatPaiseToRupees(Infinity), '₹0');
+    assert.equal(formatPaiseToRupees(Number.NaN), '₹0');
   });
 
   it('computes tier-specific campus referral discounts correctly', () => {
@@ -64,6 +66,12 @@ describe('billingUtils — UPI Micro-Transaction & Referral Math', () => {
     assert.equal(computePerInterviewCostRupees(29900, 30), 10);
     assert.equal(computePerInterviewCostRupees(4900, 1), 49);
     assert.equal(computePerInterviewCostRupees(4900, 0), 0);
+    assert.equal(computePerInterviewCostRupees(-4900, 5), 0);
+    assert.equal(computePerInterviewCostRupees(Infinity, 5), 0);
+    assert.equal(
+      buildUpiDeepLink({ amountPaise: -200, orderId: 'NEG' }),
+      'upi://pay?pa=intervai@upi&pn=IntervAI&am=0.00&cu=INR&tn=IntervAI_NEG'
+    );
   });
 
   it('computes referral savings percentage across plan tiers', () => {
