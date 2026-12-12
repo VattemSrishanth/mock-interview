@@ -46,9 +46,18 @@ describe('bookmarkDeckUtils — Revision Deck Persistence', () => {
     assert.equal(updated.find((q) => q.id === 'q_102').status, 'MASTERED');
   });
 
-  test('handles null and invalid parameters gracefully', () => {
+  test('handles null, invalid statuses, and corrupted storage values gracefully', () => {
     assert.equal(isQuestionBookmarked(null), false);
     assert.deepEqual(toggleBookmarkQuestion(null), []);
+
+    global.localStorage.setItem('intervai_question_bookmarks', 'null');
+    assert.deepEqual(getStoredBookmarks(), []);
+
+    toggleBookmarkQuestion({ id: 'q_safe', questionText: 'Event loop phases' });
+    assert.equal(toggleBookmarkQuestion(null).length, 1);
+
+    const unchanged = updateBookmarkStatus('q_safe', 'INVALID_STATE');
+    assert.equal(unchanged[0].status, 'NEEDS_REVISION');
   });
 
   test('counts bookmarked questions grouped by mastery status', () => {
