@@ -124,6 +124,25 @@ test('MicAudioTester clamps high levels to 100 and ignores close errors during s
 
     assert.doesNotThrow(() => tester.stop());
     assert.equal(getMetrics().closedCount, 1);
+    assert.equal(tester.analyser, null);
     assert.deepEqual(levels, [100, 0]);
+  });
+});
+
+test('MicAudioTester rejects and cleans up stream when AudioContext throws during setup', async () => {
+  await withMockAudioEnv({ byteValue: 64 }, async ({ getMetrics }) => {
+    globalThis.window = {
+      AudioContext: class BrokenAudioContext {
+        constructor() {
+          throw new Error('AudioContext init failure');
+        }
+      },
+    };
+    const levels = [];
+    const tester = new MicAudioTester((lvl) => levels.push(lvl));
+    await assert.rejects(() => tester.start(), /AudioContext init failure/);
+    assert.equal(getMetrics().stoppedTracks, 1);
+    assert.equal(tester.mediaStream, null);
+    assert.deepEqual(levels, [0]);
   });
 });
