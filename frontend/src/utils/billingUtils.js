@@ -24,7 +24,7 @@ export const PLAN_TIERS = {
 };
 
 export function formatPaiseToRupees(paise) {
-  if (typeof paise !== 'number' || Number.isNaN(paise) || paise < 0) {
+  if (typeof paise !== 'number' || !Number.isFinite(paise) || paise < 0) {
     return '₹0';
   }
   const rupees = Math.round(paise / 100);
@@ -52,14 +52,20 @@ export function isValidReferralCodeFormat(code) {
 }
 
 export function buildUpiDeepLink({ vpa = 'intervai@upi', payeeName = 'IntervAI', amountPaise, orderId }) {
-  const rupees = ((amountPaise || 0) / 100).toFixed(2);
-  const encodedName = encodeURIComponent(payeeName);
+  const safePaise = typeof amountPaise === 'number' && Number.isFinite(amountPaise) ? Math.max(0, amountPaise) : 0;
+  const rupees = (safePaise / 100).toFixed(2);
+  const encodedName = encodeURIComponent(payeeName || 'IntervAI');
   const encodedNote = encodeURIComponent(`IntervAI_${orderId || 'ORDER'}`);
   return `upi://pay?pa=${vpa}&pn=${encodedName}&am=${rupees}&cu=INR&tn=${encodedNote}`;
 }
 
 export function computePerInterviewCostRupees(finalAmountPaise, credits) {
-  if (!credits || credits <= 0) return 0;
+  if (typeof finalAmountPaise !== 'number' || !Number.isFinite(finalAmountPaise) || finalAmountPaise < 0) {
+    return 0;
+  }
+  if (typeof credits !== 'number' || !Number.isFinite(credits) || credits <= 0) {
+    return 0;
+  }
   return Math.round((finalAmountPaise / 100) / credits);
 }
 
