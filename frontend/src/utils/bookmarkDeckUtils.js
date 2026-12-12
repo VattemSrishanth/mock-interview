@@ -3,11 +3,14 @@
  */
 
 const STORAGE_KEY = 'intervai_question_bookmarks';
+const VALID_STATUSES = new Set(['NEEDS_REVISION', 'MASTERED']);
 
 export function getStoredBookmarks() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
   } catch (e) {
     console.error('Failed to parse question bookmarks', e);
     return [];
@@ -16,15 +19,16 @@ export function getStoredBookmarks() {
 
 export function saveStoredBookmarks(bookmarks) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(bookmarks));
+    const safeList = Array.isArray(bookmarks) ? bookmarks : [];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(safeList));
   } catch (e) {
     console.error('Failed to save question bookmarks', e);
   }
 }
 
 export function toggleBookmarkQuestion(questionObj) {
-  if (!questionObj || !questionObj.id) return [];
   const list = getStoredBookmarks();
+  if (!questionObj || !questionObj.id) return list;
   const existingIdx = list.findIndex((q) => q.id === questionObj.id);
 
   if (existingIdx >= 0) {
@@ -42,6 +46,9 @@ export function toggleBookmarkQuestion(questionObj) {
 
 export function updateBookmarkStatus(id, newStatus) {
   const list = getStoredBookmarks();
+  if (!id || !VALID_STATUSES.has(newStatus)) {
+    return list;
+  }
   const item = list.find((q) => q.id === id);
   if (item) {
     item.status = newStatus;
