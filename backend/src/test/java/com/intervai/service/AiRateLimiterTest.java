@@ -56,4 +56,37 @@ class AiRateLimiterTest {
 
         assertEquals(maxRequests, acquired.get());
     }
+
+    @Test
+    void resetsWindowAfterExpiryAndEvictsStaleTrackedUsers() {
+        final java.util.concurrent.atomic.AtomicReference<Instant> current =
+                new java.util.concurrent.atomic.AtomicReference<>(Instant.parse("2026-01-01T00:00:00Z"));
+        Clock mutableClock = new Clock() {
+            @Override
+            public java.time.ZoneId getZone() {
+                return ZoneOffset.UTC;
+            }
+
+            @Override
+            public Clock withZone(java.time.ZoneId zone) {
+                return this;
+            }
+
+            @Override
+            public Instant instant() {
+                return current.get();
+            }
+        };
+
+        AiRateLimiter limiter = new AiRateLimiter(1, 60, 1, mutableClock);
+        assertTrue(limiter.tryAcquire(10));
+        assertFalse(limiter.tryAcquire(10));
+        assertFalse(limiter.tryAcquire(20));
+
+        // Advance past the 60s window so expired entry for user 10 is evicted and user 20 fits
+        current.set(current.get().plusSeconds(61));
+        assertEquals(1, limiter.remainingQuota(10));
+        assertTrue(limiter.tryAcquire(20));
+        assertEquals(1, limiter.getTrackedUserCount());
+    }
 }
