@@ -2,6 +2,7 @@ package com.intervai.service;
 
 import com.intervai.dto.HintLadderRequest;
 import com.intervai.dto.HintLadderResponse;
+import com.intervai.exception.BadRequestException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -38,5 +39,20 @@ class AdaptiveHintServiceTest {
         HintLadderResponse clampedHigh = adaptiveHintService.generateHint(new HintLadderRequest("Graph traversal", 99, "", "DSA"));
         assertEquals(3, clampedHigh.getHintTier());
         assertEquals(25, clampedHigh.getScorePenaltyPercent());
+
+        HintLadderResponse clampedLow = adaptiveHintService.generateHint(new HintLadderRequest("Array sum", 0, "", "DSA"));
+        assertEquals(1, clampedLow.getHintTier());
+        assertEquals(5, clampedLow.getScorePenaltyPercent());
+    }
+
+    @Test
+    void generateHint_RejectsNullRequestAndTailorsTierTwoArchitectureSqlHints() {
+        assertThrows(BadRequestException.class, () -> adaptiveHintService.generateHint(null));
+
+        HintLadderResponse designTierTwo = adaptiveHintService.generateHint(new HintLadderRequest("Scale Redis cache", 2, "", "SYSTEM_DESIGN"));
+        assertTrue(designTierTwo.getHintContent().contains("Redis"));
+
+        HintLadderResponse sqlTierTwo = adaptiveHintService.generateHint(new HintLadderRequest("Optimize SQL index", 2, "", "SQL"));
+        assertTrue(sqlTierTwo.getHintContent().contains("composite B-Tree index"));
     }
 }
