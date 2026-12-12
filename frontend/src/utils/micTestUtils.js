@@ -11,43 +11,55 @@ export class MicAudioTester {
   }
 
   async start() {
+    if (this.mediaStream || this.audioContext || this.analyser || this.animationId) {
+      this.stop();
+    }
     if (!navigator.mediaDevices?.getUserMedia) {
       throw new Error('Web Audio media devices not supported in this browser.');
     }
 
-    this.mediaStream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: true,
-        noiseSuppression: true,
-        autoGainControl: true,
-      },
-    });
-
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    this.audioContext = new AudioContextClass();
-    const source = this.audioContext.createMediaStreamSource(this.mediaStream);
-    this.analyser = this.audioContext.createAnalyser();
-    this.analyser.fftSize = 256;
-    source.connect(this.analyser);
+    if (!AudioContextClass) {
+      throw new Error('Web Audio API is not supported in this browser.');
+    }
 
-    const buffer = new Uint8Array(this.analyser.frequencyBinCount);
+    try {
+      this.mediaStream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+        },
+      });
 
-    const tick = () => {
-      if (!this.analyser) return;
-      this.analyser.getByteFrequencyData(buffer);
-      let sum = 0;
-      for (let i = 0; i < buffer.length; i++) {
-        sum += buffer[i];
-      }
-      const avg = sum / buffer.length;
-      const normalized = Math.min(100, Math.round((avg / 128) * 100));
-      if (this.onLevelChange) {
-        this.onLevelChange(normalized);
-      }
-      this.animationId = requestAnimationFrame(tick);
-    };
+      this.audioContext = new AudioContextClass();
+      const source = this.audioContext.createMediaStreamSource(this.mediaStream);
+      this.analyser = this.audioContext.createAnalyser();
+      this.analyser.fftSize = 256;
+      source.connect(this.analyser);
 
-    tick();
+      const buffer = new Uint8Array(this.analyser.frequencyBinCount);
+
+      const tick = () => {
+        if (!this.analyser) return;
+        this.analyser.getByteFrequencyData(buffer);
+        let sum = 0;
+        for (let i = 0; i < buffer.length; i++) {
+          sum += buffer[i];
+        }
+        const avg = sum / buffer.length;
+        const normalized = Math.min(100, Math.round((avg / 128) * 100));
+        if (this.onLevelChange) {
+          this.onLevelChange(normalized);
+        }
+        this.animationId = requestAnimationFrame(tick);
+      };
+
+      tick();
+    } catch (err) {
+      this.stop();
+      throw err;
+    }
   }
 
   stop() {
@@ -59,6 +71,7 @@ export class MicAudioTester {
       this.mediaStream.getTracks().forEach((track) => track.stop());
       this.mediaStream = null;
     }
+    this.analyser = null;
     if (this.audioContext && this.audioContext.state !== 'closed') {
       try {
         this.audioContext.close();
