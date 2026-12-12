@@ -2,16 +2,21 @@ package com.intervai.service;
 
 import com.intervai.dto.HintLadderRequest;
 import com.intervai.dto.HintLadderResponse;
+import com.intervai.exception.BadRequestException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class AdaptiveHintService {
 
     public HintLadderResponse generateHint(HintLadderRequest request) {
+        if (request == null) {
+            throw new BadRequestException("Hint request must not be null");
+        }
         int tier = Math.max(1, Math.min(3, request.getHintTier()));
-        String q = request.getQuestion() != null ? request.getQuestion().toLowerCase() : "";
+        String q = request.getQuestion() != null ? request.getQuestion().toLowerCase(Locale.ROOT) : "";
 
         return switch (tier) {
             case 1 -> new HintLadderResponse(
@@ -65,6 +70,10 @@ public class AdaptiveHintService {
             return "Use a standard Deque/Queue for BFS with a visited Set<Node> to avoid cycles, or an adjacency list representation with recursion.";
         } else if (question.contains("string") || question.contains("palindrome")) {
             return "Use an integer array of size 26 or 128 (ASCII) for O(1) space frequency mapping, or a Two-Pointer left/right pointer strategy.";
+        } else if (question.contains("design") || question.contains("cache") || question.contains("scale")) {
+            return "Combine a distributed cache (Redis with consistent hashing or LRU eviction) with read replicas and asynchronous write-behind queues.";
+        } else if (question.contains("sql") || question.contains("database") || question.contains("index")) {
+            return "Use a composite B-Tree index aligned to leftmost equality/range predicates, and verify execution plans to avoid full table scans.";
         } else {
             return "Apply dynamic programming memoization (table of subproblem states) or an explicit Stack/Queue to manage pending state transitions.";
         }
