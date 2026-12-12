@@ -9,4 +9,6 @@ test('classifyLatencyTier categorizes network ping latencies cleanly', () => {
   assert.equal(classifyLatencyTier(5000), 'COLD_START');
   assert.equal(classifyLatencyTier(-5), 'UNKNOWN');
   assert.equal(classifyLatencyTier(null), 'UNKNOWN');
+  assert.equal(classifyLatencyTier(Infinity), 'UNKNOWN');
+  assert.equal(classifyLatencyTier(Number.NaN), 'UNKNOWN');
 });
