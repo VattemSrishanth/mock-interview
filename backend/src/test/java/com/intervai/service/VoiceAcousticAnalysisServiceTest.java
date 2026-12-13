@@ -53,4 +53,17 @@ class VoiceAcousticAnalysisServiceTest {
         assertEquals("CONFIDENT", emotion.getPrimaryEmotion());
         assertTrue(emotion.getComposureIndex() >= 85.0);
     }
+
+    @Test
+    void analyzePacingAndEvaluateAcoustics_HandleNonFiniteInputsSafely() {
+        PacingWpmAnalysisDto nanPacing = service.analyzePacingAndCadence("Sample speech text", Double.NaN);
+        assertEquals(0, nanPacing.getTotalSpokenWords());
+        assertEquals(0.0, nanPacing.getDurationSeconds());
+        assertEquals(0.0, nanPacing.getWordsPerMinute());
+
+        VoiceAcousticMetricDto nanAcoustics = service.evaluateAcoustics(Double.NaN, Double.POSITIVE_INFINITY, -1.0, Double.NaN);
+        assertEquals("MONOTONIC", nanAcoustics.getVoiceSteadiness());
+        assertEquals(100.0, nanAcoustics.getPitchStabilityScore());
+        assertTrue(Double.isFinite(nanAcoustics.getConfidenceIndex()));
+    }
 }
