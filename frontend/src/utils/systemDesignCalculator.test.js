@@ -36,6 +36,14 @@ test('calculateCapacityMetrics handles fallback bounds safely', () => {
   assert.ok(fallback.totalDailyRequests >= 20000);
   assert.ok(fallback.avgQps > 0);
   assert.ok(fallback.peakQps > 0);
+
+  const nonFinite = calculateCapacityMetrics({
+    dau: Infinity,
+    readWriteRatio: Infinity,
+    avgPayloadKb: Number.NaN,
+  });
+  assert.equal(Number.isFinite(nonFinite.avgQps), true);
+  assert.equal(Number.isFinite(nonFinite.annualStorageTb), true);
 });
 
 test('classifyTrafficTier correctly segments volume bands', () => {
@@ -43,6 +51,8 @@ test('classifyTrafficTier correctly segments volume bands', () => {
   assert.equal(classifyTrafficTier(2500).tier, 'MODERATE_TRAFFIC');
   assert.equal(classifyTrafficTier(25000).tier, 'HIGH_TRAFFIC');
   assert.equal(classifyTrafficTier(100000).tier, 'HYPERSCALE');
+  assert.equal(classifyTrafficTier(Number.NaN).tier, 'LOW_TRAFFIC');
+  assert.equal(classifyTrafficTier(Infinity).tier, 'LOW_TRAFFIC');
 });
 
 test('ARCHITECTURE_PRESETS provides verified node topologies', () => {
@@ -63,4 +73,5 @@ test('estimateShardCount computes partition counts cleanly', () => {
   assert.equal(estimateShardCount(450, 500), 1);
   assert.equal(estimateShardCount(1200, 500), 3);
   assert.equal(estimateShardCount(-10, 500), 1);
+  assert.equal(estimateShardCount(Infinity, Infinity), 1);
 });
