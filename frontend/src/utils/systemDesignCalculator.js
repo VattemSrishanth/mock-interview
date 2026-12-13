@@ -4,16 +4,21 @@
  * annual storage accumulation, and 80/20 RAM cache sizing.
  */
 
+const finitePositiveOr = (value, min, fallback) => {
+  const num = Number(value);
+  return Number.isFinite(num) ? Math.max(min, num || fallback) : fallback;
+};
+
 export function calculateCapacityMetrics({
   dau = 1000000,
   readWriteRatio = 10,
   avgPayloadKb = 2,
   dailyInteractionsPerUser = 20,
 } = {}) {
-  const safeDau = Math.max(1000, Number(dau) || 1000000);
-  const safeRatio = Math.max(1, Number(readWriteRatio) || 10);
-  const safePayload = Math.max(0.1, Number(avgPayloadKb) || 2);
-  const safeInteractions = Math.max(1, Number(dailyInteractionsPerUser) || 20);
+  const safeDau = Number.isFinite(Number(dau)) ? Math.max(1000, Number(dau) || 1000000) : 1000000;
+  const safeRatio = finitePositiveOr(readWriteRatio, 1, 10);
+  const safePayload = finitePositiveOr(avgPayloadKb, 0.1, 2);
+  const safeInteractions = finitePositiveOr(dailyInteractionsPerUser, 1, 20);
 
   const totalDailyRequests = safeDau * safeInteractions;
   const secondsPerDay = 86400;
@@ -54,9 +59,10 @@ export function calculateCapacityMetrics({
 }
 
 export function classifyTrafficTier(qps = 0) {
-  if (qps < 500) return { tier: 'LOW_TRAFFIC', label: 'Single Node / Standard', color: 'text-emerald-400' };
-  if (qps < 5000) return { tier: 'MODERATE_TRAFFIC', label: 'Clustered Microservices', color: 'text-blue-400' };
-  if (qps < 50000) return { tier: 'HIGH_TRAFFIC', label: 'Distributed Multi-Region', color: 'text-amber-400' };
+  const safeQps = typeof qps === 'number' && Number.isFinite(qps) ? Math.max(0, qps) : 0;
+  if (safeQps < 500) return { tier: 'LOW_TRAFFIC', label: 'Single Node / Standard', color: 'text-emerald-400' };
+  if (safeQps < 5000) return { tier: 'MODERATE_TRAFFIC', label: 'Clustered Microservices', color: 'text-blue-400' };
+  if (safeQps < 50000) return { tier: 'HIGH_TRAFFIC', label: 'Distributed Multi-Region', color: 'text-amber-400' };
   return { tier: 'HYPERSCALE', label: 'Global Edge Sharded', color: 'text-purple-400' };
 }
 
@@ -112,8 +118,10 @@ export const ARCHITECTURE_PRESETS = {
 };
 
 export function estimateShardCount(dailyStorageGb = 0, maxShardSizeGb = 500) {
-  const safeStorage = Math.max(0, Number(dailyStorageGb) || 0);
-  const safeMaxShard = Math.max(10, Number(maxShardSizeGb) || 500);
+  const rawStorage = Number(dailyStorageGb);
+  const safeStorage = Number.isFinite(rawStorage) ? Math.max(0, rawStorage) : 0;
+  const rawMaxShard = Number(maxShardSizeGb);
+  const safeMaxShard = Number.isFinite(rawMaxShard) ? Math.max(10, rawMaxShard || 500) : 500;
   if (safeStorage === 0) return 1;
   return Math.max(1, Math.ceil(safeStorage / safeMaxShard));
 }
