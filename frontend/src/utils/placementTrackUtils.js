@@ -32,25 +32,41 @@ export function getTierLabel(tier) {
 }
 
 export function isCandidateEligibleForOffer(candidateScore, cutOffPercentage) {
-  if (typeof candidateScore !== 'number' || typeof cutOffPercentage !== 'number') return false;
+  if (
+    typeof candidateScore !== 'number' ||
+    typeof cutOffPercentage !== 'number' ||
+    !Number.isFinite(candidateScore) ||
+    !Number.isFinite(cutOffPercentage)
+  ) {
+    return false;
+  }
   return candidateScore >= cutOffPercentage;
 }
 
 export function computeReadinessGap(candidateScore, cutOffPercentage) {
-  if (typeof candidateScore !== 'number' || typeof cutOffPercentage !== 'number') return 0;
+  if (
+    typeof candidateScore !== 'number' ||
+    typeof cutOffPercentage !== 'number' ||
+    !Number.isFinite(candidateScore) ||
+    !Number.isFinite(cutOffPercentage)
+  ) {
+    return 0;
+  }
   const gap = cutOffPercentage - candidateScore;
   return gap > 0 ? Math.round(gap * 10) / 10 : 0;
 }
 
 export function filterCompaniesByQuery(companies, query) {
   if (!Array.isArray(companies)) return [];
-  if (!query || !query.trim()) return companies;
+  if (typeof query !== 'string' || !query.trim()) return companies;
   const q = query.toLowerCase().trim();
   return companies.filter(
     (c) =>
-      c.companyName?.toLowerCase().includes(q) ||
-      c.targetRole?.toLowerCase().includes(q) ||
-      c.primaryFocus?.toLowerCase().includes(q) ||
-      (c.commonTopics && c.commonTopics.some((t) => t.toLowerCase().includes(q)))
+      c &&
+      (c.companyName?.toLowerCase().includes(q) ||
+        c.targetRole?.toLowerCase().includes(q) ||
+        c.primaryFocus?.toLowerCase().includes(q) ||
+        (Array.isArray(c.commonTopics) &&
+          c.commonTopics.some((t) => typeof t === 'string' && t.toLowerCase().includes(q))))
   );
 }
