@@ -76,8 +76,11 @@ public class CodeExecutionService {
     }
 
     public CodeExecutionResponse executeCode(CodeExecutionRequest request) {
-        if (!StringUtils.hasText(request.getCode())) {
+        if (request == null || !StringUtils.hasText(request.getCode())) {
             throw new BadRequestException("Code snippet cannot be empty");
+        }
+        if (!StringUtils.hasText(request.getLanguage())) {
+            throw new BadRequestException("Programming language cannot be empty");
         }
 
         String rawLang = request.getLanguage().toLowerCase(Locale.ROOT).trim();
