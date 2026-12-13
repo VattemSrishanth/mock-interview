@@ -22,10 +22,11 @@ public class VoiceAcousticAnalysisService {
      * Analyzes speech pacing and filler frequency from transcript and duration.
      */
     public PacingWpmAnalysisDto analyzePacingAndCadence(String transcript, double durationSeconds) {
-        if (transcript == null || transcript.isBlank() || durationSeconds <= 0) {
+        if (transcript == null || transcript.isBlank() || !Double.isFinite(durationSeconds) || durationSeconds <= 0) {
+            double safeDuration = Double.isFinite(durationSeconds) && durationSeconds > 0 ? durationSeconds : 0.0;
             return PacingWpmAnalysisDto.builder()
                     .totalSpokenWords(0)
-                    .durationSeconds(durationSeconds)
+                    .durationSeconds(safeDuration)
                     .wordsPerMinute(0)
                     .pacingTier("TOO_SLOW")
                     .pauseCount(0)
@@ -91,21 +92,26 @@ public class VoiceAcousticAnalysisService {
      * Evaluates acoustic pitch stability and jitter from raw metrics.
      */
     public VoiceAcousticMetricDto evaluateAcoustics(double avgPitchHz, double pitchStdDev, double jitterPct, double shimmerPct) {
-        double stabilityScore = Math.max(20.0, Math.min(100.0, 100.0 - (pitchStdDev * 0.8) - (jitterPct * 5.0)));
+        double safeAvgPitch = Double.isFinite(avgPitchHz) && avgPitchHz >= 0 ? avgPitchHz : 0.0;
+        double safeStdDev = Double.isFinite(pitchStdDev) && pitchStdDev >= 0 ? pitchStdDev : 0.0;
+        double safeJitter = Double.isFinite(jitterPct) && jitterPct >= 0 ? jitterPct : 0.0;
+        double safeShimmer = Double.isFinite(shimmerPct) && shimmerPct >= 0 ? shimmerPct : 0.0;
+
+        double stabilityScore = Math.max(20.0, Math.min(100.0, 100.0 - (safeStdDev * 0.8) - (safeJitter * 5.0)));
         stabilityScore = Math.round(stabilityScore * 10.0) / 10.0;
 
         String steadiness;
-        if (pitchStdDev < 12.0) {
+        if (safeStdDev < 12.0) {
             steadiness = "MONOTONIC";
-        } else if (pitchStdDev <= 35.0) {
+        } else if (safeStdDev <= 35.0) {
             steadiness = "BALANCED";
-        } else if (pitchStdDev <= 65.0) {
+        } else if (safeStdDev <= 65.0) {
             steadiness = "ENGAGING";
         } else {
             steadiness = "VOLATILE";
         }
 
-        double confidenceIndex = Math.round((stabilityScore * 0.6 + (100.0 - Math.min(100.0, shimmerPct * 10.0)) * 0.4) * 10.0) / 10.0;
+        double confidenceIndex = Math.round((stabilityScore * 0.6 + (100.0 - Math.min(100.0, safeShimmer * 10.0)) * 0.4) * 10.0) / 10.0;
         confidenceIndex = Math.max(10.0, Math.min(99.0, confidenceIndex));
 
         List<String> observations = new ArrayList<>();
@@ -117,15 +123,15 @@ public class VoiceAcousticAnalysisService {
             observations.add("High pitch variance detected, possibly reflecting vocal tension or microphone distance fluctuation.");
         }
 
-        if (jitterPct > 2.5) {
+        if (safeJitter > 2.5) {
             observations.add("Slight micro-tremor detected in vocal frequency; steady breathing before answering will enhance vocal authority.");
         }
 
         return VoiceAcousticMetricDto.builder()
-                .averagePitchHz(Math.round(avgPitchHz * 10.0) / 10.0)
+                .averagePitchHz(Math.round(safeAvgPitch * 10.0) / 10.0)
                 .pitchStabilityScore(stabilityScore)
-                .jitterPercentage(Math.round(jitterPct * 100.0) / 100.0)
-                .shimmerPercentage(Math.round(shimmerPct * 100.0) / 100.0)
+                .jitterPercentage(Math.round(safeJitter * 100.0) / 100.0)
+                .shimmerPercentage(Math.round(safeShimmer * 100.0) / 100.0)
                 .voiceSteadiness(steadiness)
                 .confidenceIndex(confidenceIndex)
                 .acousticObservations(observations)
