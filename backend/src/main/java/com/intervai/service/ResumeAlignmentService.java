@@ -5,6 +5,7 @@ import com.intervai.dto.ResumeAlignmentResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.regex.Pattern;
 
 /**
  * Service that analyzes candidate resume text, maps tech competencies,
@@ -39,10 +40,10 @@ public class ResumeAlignmentService {
                 ? request.getTargetRole().toLowerCase(Locale.ROOT)
                 : "full stack";
 
-        // Extract identified skills
+        // Extract identified skills using token boundaries to avoid substring false positives
         List<String> identified = new ArrayList<>();
         for (String skill : COMMON_TECH_SKILLS) {
-            if (resume.contains(skill)) {
+            if (containsSkillToken(resume, skill)) {
                 identified.add(skill);
             }
         }
@@ -114,5 +115,14 @@ public class ResumeAlignmentService {
                 .executiveSummary(summary)
                 .suggestedInterviewDifficulty(difficulty)
                 .build();
+    }
+
+    private static boolean containsSkillToken(String resumeLower, String skill) {
+        if (resumeLower == null || resumeLower.isEmpty() || skill == null || skill.isEmpty()) {
+            return false;
+        }
+        return Pattern.compile("(?<![a-z0-9_+#])" + Pattern.quote(skill) + "(?![a-z0-9_+#])")
+                .matcher(resumeLower)
+                .find();
     }
 }
