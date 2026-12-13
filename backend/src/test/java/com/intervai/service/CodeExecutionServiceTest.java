@@ -213,5 +213,16 @@ class CodeExecutionServiceTest {
         assertEquals(0, response.getExitCode());
         assertTrue(response.getStdout().contains("ECHO: Hello IntervAI"));
     }
+
+    @Test
+    void rejectsNullRequestAndBlankLanguage() {
+        assertThrows(BadRequestException.class, () -> service.executeCode(null));
+
+        CodeExecutionRequest missingLangReq = CodeExecutionRequest.builder()
+                .language("   ")
+                .code("print('hi')")
+                .build();
+        assertThrows(BadRequestException.class, () -> service.executeCode(missingLangReq));
+    }
 }
 
