@@ -40,4 +40,19 @@ class ResumeAlignmentServiceTest {
         assertEquals("Foundational Preparation Track", res.getAlignmentTier());
         assertFalse(res.getRecommendedInterviewTracks().isEmpty());
     }
+
+    @Test
+    void alignResume_AvoidsSubstringFalsePositivesForJavaAndC() {
+        ResumeAlignmentRequest req = ResumeAlignmentRequest.builder()
+                .targetRole("Backend Developer")
+                .resumeText("Built React and JavaScript single-page applications.")
+                .build();
+
+        ResumeAlignmentResponse res = service.alignResume(req);
+
+        assertFalse(res.getIdentifiedSkills().contains("java"));
+        assertFalse(res.getIdentifiedSkills().contains("c"));
+        assertTrue(res.getIdentifiedSkills().contains("javascript"));
+        assertTrue(res.getIdentifiedSkills().contains("react"));
+    }
 }
